@@ -1,0 +1,2 @@
+# Contributing
+Read AGENTS.md and governance before work. Discuss task and scope before PR. Submit small changes with test evidence and attribution. Content contributions remain drafts until qualified review; never submit unlicensed media or private data. Be respectful; report security issues privately to maintainers (contact pending). Code license and contributor terms pending; do not solicit external contributions until approved.

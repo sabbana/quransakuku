@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #204638;
+  background: #f7f5ed;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(50rem, 100% - 2rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 9vw, 6rem);
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.75rem, 8vw, 5rem);
+  font-weight: 500;
+  margin: 0;
+}
+
+p {
+  color: #3d554c;
+  line-height: 1.6;
+  margin: 0.5rem 0 0;
+}
+
+ul {
+  padding-inline-start: 0;
+  list-style: none;
+  margin-block: 2.5rem 0;
+  border-top: 1px solid #c2cec3;
+}
+
+li {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid #c2cec3;
+}
+
+h2 {
+  font-size: 1.125rem;
+  margin: 0;
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prototipe Baca · Qur’an Saku</title>
+  <link rel="stylesheet" href="/reader.css">
+  <script type="module" src="/reader.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="page-top">
+        <p class="project">Qur’an Saku</p>
+        <a class="page-link" href="/perpustakaan">Perpustakaan</a>
+      </div>
+      <h1>Prototipe Baca</h1>
+      <p class="notice">Data dummy untuk uji navigasi. Tidak memuat ayat Al-Qur’an atau terjemahannya.</p>
+    </header>
+    <div class="offline-panel">
+      <button type="button" id="download-pack" disabled>Unduh untuk luring</button>
+      <p id="offline-status" class="storage-status" role="status">Menyiapkan akses luring…</p>
+    </div>
+    <fieldset id="controls" disabled>
+      <legend>Navigasi baca</legend>
+      <div class="modes">
+        <button type="button" id="page-mode" aria-pressed="true">Per halaman</button>
+        <button type="button" id="verse-mode" aria-pressed="false">Per ayat</button>
+      </div>
+      <div class="pickers">
+        <div>
+          <label for="page-select">Halaman</label>
+          <select id="page-select"></select>
+        </div>
+        <div>
+          <label for="juz-select">Juz</label>
+          <select id="juz-select"></select>
+        </div>
+      </div>
+    </fieldset>
+    <p id="position" role="status">Memuat paket dummy…</p>
+    <p id="storage-status" class="storage-status" role="status" hidden></p>
+    <noscript><p>Aktifkan JavaScript untuk menggunakan prototipe.</p></noscript>
+    <section id="reading" aria-labelledby="reading-title" hidden>
+      <div class="reading-heading">
+        <h2 id="reading-title" tabindex="-1">Bacaan dummy</h2>
+        <div class="entry-actions">
+          <button type="button" id="bookmark-toggle" aria-pressed="false">Tandai entri</button>
+          <button type="button" id="open-note" aria-haspopup="dialog">Catatan</button>
+        </div>
+      </div>
+      <ol id="entries"></ol>
+      <p id="bookmark-status" class="storage-status" role="status"></p>
+      <nav class="reader-actions" aria-label="Aksi baca">
+        <div class="reader-tools">
+          <button type="button" id="open-search" aria-haspopup="dialog">Cari surah</button>
+          <button type="button" id="open-bookmarks" aria-haspopup="dialog">Bookmark</button>
+          <button type="button" id="open-history" aria-haspopup="dialog">Riwayat</button>
+        </div>
+        <div class="reader-steps">
+          <button type="button" id="previous">Sebelumnya</button>
+          <button class="primary" type="button" id="next">Berikutnya</button>
+        </div>
+      </nav>
+    </section>
+    <dialog id="search-dialog" aria-labelledby="search-title">
+      <div class="dialog-heading">
+        <h2 id="search-title">Cari surah dummy</h2>
+        <form method="dialog"><button type="submit">Tutup</button></form>
+      </div>
+      <label for="surah-search">Nama atau nomor surah</label>
+      <input id="surah-search" type="search" autocomplete="off" aria-controls="search-results">
+      <p id="search-status" role="status"></p>
+      <ul id="search-results" class="dialog-results"></ul>
+    </dialog>
+    <dialog id="bookmarks-dialog" aria-labelledby="bookmarks-title">
+      <div class="dialog-heading">
+        <h2 id="bookmarks-title">Bookmark</h2>
+        <form method="dialog"><button type="submit">Tutup</button></form>
+      </div>
+      <p id="bookmarks-empty" class="storage-status" hidden></p>
+      <ul id="bookmarks-list" class="dialog-results"></ul>
+    </dialog>
+    <dialog id="history-dialog" aria-labelledby="history-title">
+      <div class="dialog-heading">
+        <h2 id="history-title">Riwayat baca</h2>
+        <form method="dialog"><button type="submit">Tutup</button></form>
+      </div>
+      <p id="history-status" class="storage-status" role="status"></p>
+      <ul id="history-list" class="dialog-results"></ul>
+      <div class="history-actions">
+        <button type="button" id="clear-history" disabled>Hapus riwayat</button>
+      </div>
+    </dialog>
+    <dialog id="note-dialog" aria-labelledby="note-title" aria-describedby="note-reference">
+      <div class="dialog-heading">
+        <h2 id="note-title">Catatan pribadi</h2>
+        <button type="button" id="close-note">Tutup</button>
+      </div>
+      <p id="note-reference" class="storage-status"></p>
+      <form id="note-form" method="dialog">
+        <label for="note-text">Catatan</label>
+        <textarea id="note-text" rows="5" maxlength="2000" aria-describedby="note-help" disabled></textarea>
+        <p id="note-help" class="storage-status">Tersimpan di browser ini. Maksimal 2.000 karakter.</p>
+        <p id="note-status" class="storage-status" role="status"></p>
+        <div class="note-actions">
+          <button type="button" id="delete-note" disabled>Hapus catatan</button>
+          <button type="submit" id="save-note" class="primary" disabled>Simpan catatan</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

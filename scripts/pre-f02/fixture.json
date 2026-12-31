@@ -1,0 +1,14 @@
+{
+  "kind": "dummy",
+  "edition": "dummy-edition",
+  "version": 1,
+  "verseCounts": [2, 2],
+  "records": [
+    { "surah": 1, "ayah": 1, "text": "DUMMY TEKS 1:1", "reference": "DUMMY REFERENSI 1:1" },
+    { "surah": 1, "ayah": 2, "text": "DUMMY TEKS 1:2", "reference": "DUMMY REFERENSI 1:2" },
+    { "surah": 2, "ayah": 1, "text": "DUMMY TEKS 2:1", "reference": "DUMMY REFERENSI 2:1" },
+    { "surah": 2, "ayah": 2, "text": "DUMMY TEKS 2:2", "reference": "DUMMY REFERENSI 2:2" }
+  ],
+  "pageStarts": ["1:1", "1:2", "2:2"],
+  "juzStarts": ["1:1", "2:1"]
+}

@@ -1,0 +1,214 @@
+# Progress ledger
+The F01 PWA shell has been verified locally. Corpus validation, religious review, and deployment are pending.
+
+| Task | Status | Evidence | Blocker |
+|---|---|---|---|
+| F00 | Complete | [Assessment](f00-assessment.md) and owner approval on 2026-12-31 | None |
+| F01 | Complete locally | [ADR 001](../adr/001-f01-static-pwa.md), clean install, lint, typecheck, build, 2 tests and browser checks | Hosted CI awaits a connected repository |
+| Pre-F02 | Complete locally | [ADR 003](../adr/003-pre-f02-dummy-development.md), dummy pack, 5 tests and Brave IndexedDB checks | None |
+| Pre-F02 reader | Complete locally | Local dummy reader with search and last-read, 9 tests and Brave design and navigation checks | None |
+| Pre-F02 reader offline | Complete locally | 10 tests and Brave bookmark and offline reopen checks | None |
+| Pre-F02 reader notes | Complete locally | 10 tests and Brave note creation, offline editing, deletion and conflict checks | None |
+| Pre-F02 reader history | Complete locally | 12 tests and Brave history ordering, offline restore and clear checks | None |
+| Pre-F02 library | Complete locally | 13 tests and Brave checks for the three collections, offline reopening and links | None |
+| Pre-F02 library search | Complete locally | 15 tests and Brave checks for combined search and filters, offline use and independent storage errors | None |
+| Pre-F02 library sort | Complete locally | 17 tests and Brave checks for cross-collection ordering, legacy records and offline use | None |
+| Pre-F02 library backup | Complete locally | 20 tests and Brave checks for offline export/import, validation, merge and retry | None |
+| Pre-F02 library backup preview | Complete locally (browser re-check pending) | 25 tests, HTTP smoke checks and earlier Brave checks for preview; per-item conflict choices wired, awaiting browser verification | Interactive browser verification for conflict dropdowns |
+| Local Tanzil corpus validation | Complete locally | [ADR 004](../adr/004-private-tanzil-dev-corpus.md), SHA-256 manifest, 28 tests, verbatim validation (114/6,236/30/604) and PWA isolation | F02 completion and public release remain gated on reviewer + LPMQ |
+| Local Tanzil reader | Complete locally | Verified pack (`pack.json`), 32 tests, exact 6,236-verse round-trip, HTTP 200 smoke checks on `127.0.0.1:3002`, PWA isolation, and owner-reported Brave E2E checks (points 1–7) | F02 completion and public release remain gated on reviewer + LPMQ |
+| Local Tanzil reader offline & library | Complete locally | 36 tests, SW shell-only check, `verifyPackBytes`, transpilation, PWA isolation, and owner-reported Brave E2E checks (points 1–7) | F02 completion and public release remain gated on reviewer + LPMQ |
+| Local Tanzil /perpustakaan | Complete locally | 39 tests, transpilation, SW shell-only list, PWA isolation, and owner-reported Brave E2E checks (points 1–7) | F02 completion and public release remain gated on reviewer + LPMQ |
+| Local Tanzil library backup | Complete locally | 44 tests, transpilation, SW shell-only list, PWA isolation, and owner-reported Brave E2E checks (points 1–7) | F02 completion and public release remain gated on reviewer + LPMQ |
+| Local Tanzil reader reading prefs & quick jump | Complete locally (browser check pending) | 47 tests, transpilation, SW shell-only list and PWA isolation | Restart active `reader:local` server and check theme contrast / font sizes / quick jump in Brave |
+| Local Tanzil Arabic verse search | Complete locally (browser check pending) | 50 tests, real-corpus benchmark (34.1 ms build / <3.2 ms query), SW shell-only list and PWA isolation | Restart active `reader:local` server and test **Cari ayat** in Brave |
+| F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
+| F03–F11 | Not started | None | Dependencies |
+
+## F00 — 2026-12-31
+
+- Changed `docs/development/f00-assessment.md` and this ledger.
+- Reviewed the root guidance and all documentation under `docs/` using `rg --files` and `cat`.
+- Commit unavailable. `git status --short --branch` reported that the directory is outside a Git repository.
+- Application tests unavailable because this workspace has no application or test runner. Source validation, religious approval and deployment have not taken place.
+- The owner approved the baseline and D05 split on 2026-12-31. The remaining production decisions under D05 and all other decisions are tracked in the decision register.
+
+## F01 — 2026-12-31
+
+- Added the Indonesian Next.js PWA shell in `app/`, manifest and provisional icons in `public/`, static service worker build and tests in `scripts/`, pinned tooling and lockfile, and the GitHub Actions workflow. Updated the README, F00 assessment, decision register and ledger, and recorded ADR 001.
+- On Node.js 24.24.0, `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` passed. Both Node tests passed. The workflow YAML parsed and includes all five commands.
+- Brave 152 on loopback reported no manifest or installability errors. Verified the 390 px layout, offline reload served by the active worker, reconnect, and guest rendering with JavaScript and service workers disabled.
+- No commit or hosted CI run. This workspace has no Git metadata or connected repository.
+- Next task is F02 after the owner approves D01 and D02 and provides or identifies the verified sources and rights records.
+
+## F02 preparation — 2026-12-31
+
+- Reviewed publisher documentation and inspected the Tanzil metadata XML for edition counts and boundaries. Recorded the [source and rights proposal](d01-d02-source-proposal.md) and linked it in the decision register.
+- No application code, content imports or tests in this research step. No commit available in this workspace.
+- The owner approved the source route and F02 scope on 2026-12-31. Recorded that approval in ADR 002 and updated the decision register, source proposal and ledger.
+- Drafted the LPMQ request. Next step is owner review of the draft and confirmation of the applicable source and rights evidence. The request has not been sent.
+- Prepared the unsent email as a local `.eml` draft and verified the To and Cc fields and embedded PDF. Sender details remain to be completed before sending. F02 has not started.
+
+## Pre-F02 — 2026-12-31
+
+- The owner approved dummy-only development and deferred the LPMQ request. Recorded the scope and gates in ADR 003.
+- Added the fixture, validator, pack generator, IndexedDB download and recovery prototype, and tests in `scripts/pre-f02/`. Updated the PWA shell test, npm scripts, TypeScript config, ignore rules, README and roadmap.
+- `npm run lint`, `npm run typecheck`, `npm run pack:dummy`, `npm run build` and `npm test` passed on Node.js 24.24.0. All five tests passed. `shasum -a 256` matched the generated manifest. The fixture pack was absent from the production export.
+- A local Brave browser test confirmed successful download and update, offline reads from IndexedDB, reconnect and retry, and preservation of the previous pack after checksum failure, interrupted download, HTTP failure, forced transaction abort, and stale or conflicting versions. The prototype has no public PWA entry point.
+- No commit available in this workspace. F02 remains unstarted. The next step is to confirm the qualified reviewer and obtain the applicable source and rights evidence before importing real content. The LPMQ request remains deferred and unsent.
+
+## Pre-F02 reader — 2026-12-31
+
+- Added the Indonesian reader, navigation logic, navigation tests and loopback-only server in `scripts/dummy-reader/`. Updated npm scripts, TypeScript config, the shell test, README, ADR 003 and the roadmap.
+- `npm run reader:dummy` generated and verified the dummy pack and served the prototype on `127.0.0.1:3001`. `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` passed on Node.js 24.24.0. All seven tests passed, including the production shell isolation check.
+- Brave verified page and juz selectors, a juz start in the middle of a page, active position after switching views, traversal boundaries, keyboard focus, 320 px and 390 px layouts, and the package-load error state.
+- The reader prototype uses the verified local dummy pack over HTTP. IndexedDB remains part of the separate Pre-F02 storage prototype. No commit is available. F02 and F03 remain unstarted until their gates are met.
+
+## Pre-F02 reader design and search — 2026-12-31
+
+- Updated `scripts/dummy-reader/` with the reader type and spacing scales, semantic colors, mobile bottom navigation, press and focus feedback, and reduced-motion handling. Added dummy surah search by name or number and last-read restoration with a single browser-local record. Updated the reader documentation, roadmap and ADR 003.
+- `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` passed on Node.js 24.24.0. All nine tests passed. The eight main text/background pairs checked had contrast ratios between 6.21:1 and 14.46:1.
+- Brave verified 320 px and 390 px mobile layouts, the desktop layout, 48 px controls, the bottom action bar, keyboard operation, reduced motion, search and its empty state, reload restoration, invalid saved positions and blocked storage. Page and juz navigation checks still pass.
+- The local server is running on `127.0.0.1:3001`. F02 and F03 remain unstarted. No commit or hosted CI run is available in this workspace.
+
+## Pre-F02 reader offline — 2026-12-31
+
+- Added reader bookmark controls, an edition-keyed browser-local bookmark store, package download and status controls, and a local-only shell service worker. Reused the Pre-F02 pack verification and IndexedDB storage. Updated the browser layout, unit and isolation tests, README, roadmap and ADR 003.
+- `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` passed on Node.js 24.24.0. All ten tests passed. The production export passed the shell isolation check.
+- Brave confirmed explicit download, a shell-only cache, add/remove/jump bookmarks, closing and reopening the reader offline, offline reload and navigation, reconnect, a failed update preserving the previous pack, and the offline state before any pack is downloaded. Search, last-read, keyboard and mobile layout checks also passed.
+- The local server remains available on `127.0.0.1:3001`. No commit or hosted CI run is available. Production F02, F03 and F05 remain gated.
+
+## Pre-F02 reader notes — 2026-12-31
+
+- Added the note editor, private per-entry IndexedDB storage, loopback routes for the cached editor code, and a production shell isolation assertion. Updated the README, ADR 003 and roadmap.
+- `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` passed on Node.js 24.24.0. All ten tests passed.
+- Brave verified distinct notes by entry, reopening and editing after network disconnect, deletion and cancel confirmation, concurrent edits, and blocked notes storage. Observed browser requests contained no note text and performed no network writes. The earlier offline, bookmark, search, navigation and design browser checks also passed.
+- The local server is running on `127.0.0.1:3001`. No commit or hosted CI run is available. Production F02, F03 and F05 remain gated.
+
+## Pre-F02 reader history — 2026-12-31
+
+- Added the local history store, reader dialog and thumb-zone shortcut. The history keeps up to 30 distinct entries per edition, records entry ID, view mode and time, and clears independently of bookmarks, notes and last read. Updated the loopback shell cache, reader controls, unit and isolation tests, README, roadmap and ADR 003.
+- `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` passed on Node.js 24.24.0. All 12 tests passed.
+- Brave verified deduplication and recent ordering, immediate reload after a committed visit, mode restoration, offline recording and reopening, clear confirmation and isolation, reading with history storage blocked, and no network writes. Existing bookmark, note, search, navigation and mobile checks passed.
+- The local server remains running on `127.0.0.1:3001`. No commit or hosted CI run is available. Production F02, F03 and F05 remain gated.
+
+## Pre-F02 library — 2026-12-31
+
+- Added the dummy Library route, mobile layouts, a bulk local note reader, and fragment links from bookmarks, notes and history to the reader. Updated the loopback shell cache, README, roadmap, ADR 003 and production isolation tests.
+- `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` passed on Node.js 24.24.0. All 13 tests passed.
+- Brave verified all three collections, empty views, independent notes storage failure, entry and note-editor navigation, history mode restoration, offline reopening and editing, browser Back, and the 320 px layout. Requests contained no private note text and performed no network writes. Existing reader, offline, bookmark, history, note and search checks passed.
+- The local server is serving `127.0.0.1:3001/perpustakaan`. No commit or hosted CI run is available. Production F02, F03 and F05 remain gated.
+
+## Pre-F02 library sort — 2026-12-31
+
+- Added newest and numeric surah/ayah ordering, one ranked list for cross-collection searches, and local timestamps for new bookmarks and note saves. Existing bookmark markers and plaintext notes remain readable. Updated the controls, tests, README, roadmap and ADR 003.
+- `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` passed on Node.js 24.24.0. All 17 tests passed.
+- Brave verified sorting across collection types and within filtered results, undated records last, numeric surah/ayah ordering, timestamp changes after editing a note, reset, and offline sorting without network requests. Existing Library and reader checks passed.
+- The local server is serving `127.0.0.1:3001/perpustakaan`. No commit or hosted CI run is available. Production F02, F03 and F05 remain gated.
+
+## Pre-F02 library search — 2026-12-31
+
+- Added the Library search controls and collection filter, local query matching, replaceable result views, no-result feedback, and responsive styles. Updated the shell cache, tests, README, roadmap and ADR 003.
+- `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` passed on Node.js 24.24.0. All 15 tests passed.
+- Brave verified combined search and category filters, matches beyond the visible note preview, reset, empty results, independent storage errors, and offline search and note navigation at 320 px and 390 px widths. Search and filtering produced no network requests. Earlier Library and reader checks passed.
+- The local server is serving `127.0.0.1:3001/perpustakaan`. No commit or hosted CI run is available. Production F02, F03 and F05 remain gated.
+
+## Pre-F02 library backup — 2026-12-31
+
+- Added Library backup controls, a versioned JSON validator, a full local export, and a merge import for bookmarks, notes and history. Updated the cache routes, production isolation check, unit tests, README, roadmap and ADR 003.
+- `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` passed on Node.js 24.24.0. All 20 tests passed.
+- Brave verified export with a search filter active, offline download and restore, refusal of invalid data before writing, cancellation, preservation of existing local notes, repeat import, partial storage failure and retry, and the 320 px layout. Backup operations sent no data over the network. Existing Library and reader checks passed.
+- The local server is serving `127.0.0.1:3001/perpustakaan`. No commit or hosted CI run is available. Production F02, F03 and F05 remain gated.
+
+## Pre-F02 library backup preview — 2026-12-31
+
+- Added the import preview dialog, local collection comparison, conflict and retention summaries, and reconfirmation when the comparison changes. Updated the loopback shell cache, unit and isolation tests, README, roadmap and ADR 003.
+- `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` passed on Node.js 24.24.0. All 22 tests passed.
+- Brave verified offline preview and merge, keyboard scrolling and cancel, no writes before confirmation, updated preview after another tab changed a note, retention of local notes, history conflict decisions, and skipped stores when a comparison was unavailable. Existing Library and reader regression checks passed.
+- The local server is serving `127.0.0.1:3001/perpustakaan`. No commit or hosted CI run is available. Production F02, F03 and F05 remain gated.
+
+## Pre-F02 library backup conflict resolution follow-up — 2026-12-31
+
+- Completed the in-progress per-item conflict resolution wiring in `scripts/dummy-reader/library-backup-panel.mts` so the preview passes `choices` to `renderBackupPreview`, snapshots selected choices on submit, resets choices when local collections change after preview, and calls `restoreLibraryBackup(edition, current, selected)` without duplicating unavailable-store labels.
+- Updated `scripts/dummy-reader/bookmarks.mts` to validate all expected bookmark values before writing any override. Added unit tests in `scripts/dummy-reader/library-backup.test.mts` and `scripts/dummy-reader/bookmarks.test.mts` covering per-item conflict choices, history retention recalculation and expected-value checks. Updated `README.md` and `docs/adr/003-pre-f02-dummy-development.md`.
+- Note: `.nvmrc` (`26.13.1`), `package.json` (`engines.node: "26.x"`), `package-lock.json`, `scripts/dummy-reader/{history,notes,library-backup,library-backup-preview}.mts`, and `reader.css` were already updated before this session.
+- Fixed history retention double-counting in `scripts/dummy-reader/library-backup.mts`: `excludedHistory` now counts only new (`local === undefined`) backup visits outside the 30-entry cap, and `planBackupImport` exposes `keptHistory`. Updated `scripts/dummy-reader/library-backup-preview.mts` to refresh non-conflict history row labels (`add`/`excluded`) live when conflict choices change, and extended `scripts/dummy-reader/library-backup.test.mts` to cover promoted, replaced-and-dropped, and mixed retention cases.
+- On Node.js 26.13.1, `npm run lint` (36 files, 0 warnings), `npm run typecheck`, `npm run build`, and `npm test` (25/25 tests) passed. Smoke-checked `npm run reader:dummy`: HTTP 200 on `/perpustakaan`, `/library-backup-panel.mjs`, `/library-backup-preview.mjs`, `/library-backup.mjs`, `/bookmarks.mjs`, `/notes.mjs`, `/history.mjs`, `/reader.css`, and `/reader-sw.js`, then stopped the temporary server.
+- No commit available (not a Git repository). Interactive browser verification of the new conflict dropdowns, keyboard operation, concurrent-tab reconfirmation reset, and offline merge could not run in this session because no browser automation tool is available.
+- Next step: run manual Brave checks on `/perpustakaan` for per-item conflict resolution (online and offline), then address F02 gates (D01/D02 reviewer confirmation and LPMQ permission request) before importing real content.
+
+## Local private Tanzil corpus — 2026-12-31
+
+- Owner approved ADR 004 for private local-only development using unaltered Tanzil Uthmani v1.1 (`outType=txt-2`) and Tanzil Quran Metadata v1.0 (`quran-data.xml` + `quran-data.js` license header) under `CC BY 3.0`, strictly outside the public PWA export and without LPMQ translation/tafsir.
+- Added [ADR 004](../adr/004-private-tanzil-dev-corpus.md), updated `.gitignore` (`.local-corpus/`), `docs/decisions.md`, `docs/development/tasks.md`, `README.md`, `package.json` (`corpus:verify` and test glob), and `scripts/shell.test.mjs` isolation assertions.
+- Added `scripts/local-corpus/validate.mts`, `scripts/local-corpus/verify.mts`, and `scripts/local-corpus/validate.test.mts`. Downloaded official upstream files verbatim to `.local-corpus/raw/` and verified byte-for-byte verse text equivalence between plain `txt` and numbered `txt-2` (kept numbered `txt-2` + metadata XML + JS license header).
+- Real-corpus validation confirmed `114` surahs, `6,236` ayat, `30` juz starts, `604` page starts, exact `CC BY 3.0` notices, and `112` surahs starting with Basmala excluding 1 and 9 — including the upstream Tanzil Uthmani v1.1 shadda-on-Ba variant (`U+0651`) specifically on surahs `95` and `97`. SHA-256 digests matched `shasum -a 256` and `.local-corpus/manifest.json`:
+  - `raw/quran-uthmani-numbered.txt`: `bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8` (`1,370,878 B`)
+  - `raw/quran-data.xml`: `8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a` (`77,234 B`)
+  - `raw/quran-data.js.head`: `9e9930c592aaa34b5c7a79ff4e99ffdc782263a266090bfe2c49e4ed4bac4ca4` (`25,096 B`)
+- On Node.js 26.13.1, `npm run lint` (39 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (28/28 tests), and `npm run corpus:verify -- --check` passed.
+- No commit available (not a Git repository). F02 completion and public release remain gated on qualified reviewer sign-off and LPMQ confirmation/permissions.
+- Next step: package the verified `.local-corpus/` data into a local-only reader mode (keeping `out/` isolated and retaining `CC BY 3.0` attribution offline) or run the pending manual Brave check on `/perpustakaan`.
+
+## Local Tanzil reader — 2026-12-31
+
+- Added `scripts/local-corpus/build-pack.mts` to verify raw manifest checksums, validate the corpus, and generate `.local-corpus/pack.json` (`1,430,394 B`, SHA-256 `ac3d7c0a0e9549db22e95e7f5b570f5679642e2074618cabcb89a3360eb5a5a7`) plus `.local-corpus/pack.manifest.json`.
+- Added the standalone loopback-only Arabic RTL reader in `scripts/local-reader/` (`navigation.mts`, `navigation.test.mts`, `index.html`, `reader.css`, `reader.mts`, `serve.mts`) on `127.0.0.1:3002` — separate from `out/` and the dummy reader on `3001`. Supports 114 surahs / 30 juz / 604 pages, page/verse mode switching preserving active entry, surah search (number, Arabic, transliteration, English), edition-scoped last-read, verbatim `lang="ar" dir="rtl"` display, and full visible `CC BY 3.0` attribution.
+- Updated `package.json` (`corpus:pack`, `reader:local`, test glob), `scripts/shell.test.mjs` (isolation assertions for `pack.json`, `pack.manifest.json`, `corpus-pack.json`), `README.md`, and `docs/development/tasks.md`.
+- On Node.js 26.13.1, `npm run corpus:pack`, `shasum -a 256 .local-corpus/pack.json`, `npm run lint` (46 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (32/32 tests), and `npm run corpus:verify -- --check` passed. Verified exact verse-by-verse round-trip across all `6,236` verses (`Juz 2` starts at `2:142` on page `22`). Smoke-checked `scripts/local-reader/serve.mts`: HTTP `200` on `/`, `/reader.css`, `/reader.mjs`, `/navigation.mjs`, `/corpus-pack.json`, and `404` on `/missing`.
+- No commit available (not a Git repository). Interactive browser visual verification of Arabic font shaping/rendering and mobile layout could not run in this session (no browser automation tool).
+- Next step: run a manual Brave check on `http://127.0.0.1:3002` (Arabic shaping, RTL alignment, mode switch, surah search, mobile 320/390 px), and consider adding offline IndexedDB download or local bookmarks/notes to the Tanzil local reader.
+
+## Local Tanzil reader offline & library — 2026-12-31
+
+- Added `scripts/local-reader/storage.mts` and `scripts/local-reader/storage.test.mts` with SHA-256 pack verification (`verifyPackBytes`), atomic IndexedDB pack persistence (`quran-saku-local-corpus`), edition-scoped `localStorage` bookmarks (`quran-saku:local-bookmark:*`), private per-entry IndexedDB notes (`quran-saku-local-notes`, 2,000-char limit and `NoteConflictError`), and reading history (`quran-saku-local-history`, deduplicated, 30-entry cap, independent clear).
+- Updated `scripts/local-reader/index.html`, `reader.css`, `reader.mts`, and `serve.mts` with the offline bar, **Tandai ayat**, **Bookmark**, **Catatan**, and **Riwayat** dialogs, plus `/local-reader-sw.js` (shell-only cache via `renderShellWorker` with prefix `quran-saku-local-reader-`) and uncached `/corpus-pack.json` and `/corpus-pack-manifest.json`.
+- Updated `scripts/shell.test.mjs` to assert `corpus-pack-manifest.json`, `local-reader-sw.js`, and `storage.mjs` are absent from `out/`, plus `README.md` and `docs/development/tasks.md`.
+- On Node.js 26.13.1, `npm run lint` (48 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (36/36 tests), and `npm run corpus:verify -- --check` passed. Verified transpilation of `navigation.mts`, `storage.mts`, and `reader.mts`, shell-only SW path list (`["/","/reader.css","/reader.mjs","/navigation.mjs","/storage.mjs"]`), and `verifyPackBytes` against `.local-corpus/pack.json` (6,236 verses).
+- Note: skipped restarting port `3002` because PID `2423` was already running `node scripts/local-reader/serve.mts` on `ttys003`; user should restart `npm run reader:local` to pick up the new routes. No commit available (not a Git repository). Interactive Brave verification of offline reload, bookmarks, notes conflict detection, and history could not run in this session.
+- Next step: restart `npm run reader:local` and test offline download, bookmarks, notes, history, and Arabic RTL rendering in Brave; or consider adding a local `/perpustakaan` view with search/sort/JSON backup for the Tanzil reader.
+
+## Local Tanzil /perpustakaan — 2026-12-31
+
+- Added `scripts/local-reader/library.html`, `library.mts`, `library-search.mts`, and `library-search.test.mts` to combine bookmarks, private notes, and reading history with local search (reference, surah number/Arabic/transliteration, page, juz, full note text), collection filter, sorting (`Terbaru` with undated last / numeric `Urutan surah`), and independent per-store error handling.
+- Added `readNotes` in `scripts/local-reader/storage.mts`, `readerLink` / `parseReaderLink` in `scripts/local-reader/navigation.mts` (with unit tests in `navigation.test.mts`), fragment-link handling on load and `hashchange` in `scripts/local-reader/reader.mts`, header **Perpustakaan** link in `index.html`, responsive library styles in `reader.css`, and `/perpustakaan`, `/library.mjs`, `/library-search.mjs` in `serve.mts` `shellRoutes` (precached by `/local-reader-sw.js`).
+- Updated `README.md` and `docs/development/tasks.md`. Isolation assertions in `scripts/shell.test.mjs` already cover `perpustakaan.html`, `library.mjs`, and `library-search.mjs`.
+- On Node.js 26.13.1, `npm run lint` (52 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (39/39 tests), and `npm run corpus:verify -- --check` passed. Verified transpilation of all five browser modules and SW shell-only precache list (`["/","/perpustakaan","/reader.css","/reader.mjs","/library.mjs","/library-search.mjs","/navigation.mjs","/storage.mjs"]`).
+- Note: port `3002` remained in use (not touched); restart `npm run reader:local` to load the new `/perpustakaan` route and updated SW. No commit available (not a Git repository). Interactive Brave verification could not run in this session.
+- Next step: restart `npm run reader:local`, test `/`, `/perpustakaan`, search/filter/sort, fragment links to note editor, and offline reopening in Brave; or add local JSON backup/export/import with conflict preview to `/perpustakaan` on port `3002`.
+
+## Local Tanzil library backup — 2026-12-31
+
+- Added `scripts/local-reader/library-backup.mts`, `library-backup-preview.mts`, `library-backup-panel.mts`, and `library-backup.test.mts` using format `quran-saku-local-library` (version 1, 1 MB cap), with strict validation, independent per-store comparison, per-item conflict choices (`Pertahankan lokal` / `Gunakan cadangan`), non-double-counting history retention calculation (`keptHistory`), live `add`/`excluded` row updates, choice snapshot on commit, and reconfirmation with reset when local state changes after preview.
+- Extended `scripts/local-reader/storage.mts` with `mergeHistory`, `importBookmarks` (validating all expected entries before writing), `importNotes`, and `importHistory`.
+- Updated `scripts/local-reader/library.html`, `library.mts`, `reader.css`, `serve.mts` (added `/library-backup-panel.mjs`, `/library-backup-preview.mjs`, `/library-backup.mjs` to `shellRoutes`), `scripts/shell.test.mjs` (added `library-backup-panel.mjs` isolation check), `README.md`, and `docs/development/tasks.md`.
+- On Node.js 26.13.1, `npm run lint` (56 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (44/44 tests), and `npm run corpus:verify -- --check` passed. Verified transpilation of all eight browser modules and SW shell-only precache list (`["/","/perpustakaan","/reader.css","/reader.mjs","/library.mjs","/library-backup-panel.mjs","/library-backup-preview.mjs","/library-backup.mjs","/library-search.mjs","/navigation.mjs","/storage.mjs"]`).
+- Note: port `3002` remained in use (skipped live bind, did not stop user server); restart `npm run reader:local` to load the updated routes and SW. No commit available (not a Git repository). Interactive Brave verification could not run in this session.
+- Next step: restart `npm run reader:local` and run manual Brave checks across `/` and `/perpustakaan` (Arabic RTL, offline download, bookmarks, notes conflict detection, history, search/sort, and JSON backup conflict preview); or review F02 gates (D01/D02 & LPMQ).
+
+## Local Tanzil reader E2E Brave verification — 2026-12-31
+
+- Owner reported all points `1–7` of the manual Brave E2E checklist on `http://127.0.0.1:3002` passed: Arabic RTL rendering/Basmala samples/CC BY 3.0 attribution, 114/30/604 navigation and mode switching, offline download/SW shell-only isolation, bookmarks/notes conflict detection/history, `/perpustakaan` search/filter/sort and direct verse/note links, JSON backup export/import with per-item conflict resolution and reconfirmation reset, and 320/390 px + keyboard layout.
+- Updated statuses for the four `Local Tanzil` rows in this ledger. No code changes in this turn; no automated tests re-run since the verified state (`44/44` tests, lint, typecheck, build, `corpus:verify -- --check`).
+- Blockers remaining: `Pre-F02 library backup preview` browser re-check on the dummy reader (`3001`), F02 gates (D01 qualified reviewer + LPMQ pentashihan confirmation, D02 written offline permission for Indonesian translation/tafsir), D03 (audio), D04 (code license before GitHub/public repo), and D05 (production hosting/backend/budget).
+- Next step: choose whether to (a) complete and review the LPMQ letter (`docs/development/lpmq-offline-permission-request.md`), (b) prepare a private-local Git repository / resolve D04 license choice, or (c) add another local-reader feature (e.g., Arabic text search / verse jump or font-size controls for comfortable reading).
+
+## Local Tanzil reader reading prefs & quick jump — 2026-12-31
+
+- Added `scripts/local-reader/preferences.mts` and `preferences.test.mts` for validated, storage-fault-tolerant Arabic font size (`sm` / `md` / `lg` / `xl`) and theme (`light` / `sepia` / `dark`) preferences persisted under `quran-saku:local-reader:prefs` and applied on both `/` and `/perpustakaan`.
+- Added `parseVerseJump` in `scripts/local-reader/navigation.mts` (with unit tests in `navigation.test.mts`) supporting `surah:ayah` (e.g., `2:255`), alternate separators, and single surah numbers with clear Indonesian validation errors.
+- Updated `scripts/local-reader/index.html`, `reader.css`, `reader.mts`, `library.mts`, `serve.mts` (added `/preferences.mjs` to `shellRoutes`), `scripts/shell.test.mjs` (added `preferences.mjs` isolation check), `README.md`, and `docs/development/tasks.md`.
+- On Node.js 26.13.1, `npm run lint` (58 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (47/47 tests), and `npm run corpus:verify -- --check` passed. Verified transpilation of all nine browser modules and SW shell-only precache list (`["/","/perpustakaan","/reader.css","/reader.mjs","/library.mjs","/library-backup-panel.mjs","/library-backup-preview.mjs","/library-backup.mjs","/library-search.mjs","/navigation.mjs","/preferences.mjs","/storage.mjs"]`).
+- Note: port `3002` remained in use (skipped live bind, did not stop user server); restart `npm run reader:local` to load `/preferences.mjs` and updated SW. No commit available (not a Git repository). Interactive Brave check for the new themes, font sizes, and jump form could not run in this session.
+- Next step: restart `npm run reader:local` and test themes (`Terang`/`Sepia`/`Gelap`), Arabic font sizes, and quick jump (`2:255`, `36`, invalid input) in Brave; or consider initializing a private local Git repository (without LICENSE until D04) / completing the LPMQ letter.
+
+## Local Tanzil Arabic verse search — 2026-12-31
+
+- Added `scripts/local-reader/arabic-search.mts` and `arabic-search.test.mts` using a derived in-memory index (separate from verbatim display text) that strips harakat/tashkeel/Quranic marks, normalizes alef/ya/hamza variants, and indexes both stripped and alef-expanded forms of Uthmani dagger alif (`U+0670`) so standard keyboard queries like `الرحمن`, `الحمد`, `موسى`, `الكتاب`, `ابراهيم`, and `مالك` all match cleanly without modifying canonical text.
+- Wired the **Cari ayat** button and dialog into `scripts/local-reader/index.html`, `reader.css`, and `reader.mts` with an **Abaikan harakat & variasi huruf Arab** toggle (on by default), 50-result render cap with full match count, verbatim RTL snippets, and history recording on click.
+- Updated `scripts/local-reader/serve.mts` (added `/arabic-search.mjs` to `shellRoutes`), `scripts/shell.test.mjs` (added `arabic-search.mjs` isolation check), `README.md`, and `docs/development/tasks.md`.
+- On Node.js 26.13.1, `npm run lint` (60 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (50/50 tests), and `npm run corpus:verify -- --check` passed. Real-corpus benchmark built the 6,236-verse index in `34.1 ms` with queries in `1.84–3.20 ms` (`الرحمن`: `159`, `الحمد`: `28`, `موسى`: `131`, `الكتاب`: `162`, `ابراهيم`: `51`, `مالك`: `13` loose matches; `0` exact unvowelized). Verified transpilation of all ten browser modules and SW shell-only precache list.
+- Note: port `3002` remained in use (not touched); restart `npm run reader:local` to load `/arabic-search.mjs` and updated SW. No commit available (not a Git repository). Interactive Brave check for **Cari ayat** could not run in this session.
+- Next step: restart `npm run reader:local` and test **Cari ayat**, themes, font sizes, and quick jump in Brave; or consider initializing a private local Git repository (without LICENSE until D04) / completing the LPMQ letter.
+
+Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.

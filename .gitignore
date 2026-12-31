@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+.pre-f02/
+.local-corpus/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store

@@ -1,0 +1,32 @@
+{
+  "name": "quran-saku",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "lint": "biome lint --error-on-warnings app scripts next.config.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "build": "next build && node scripts/build-service-worker.mjs",
+    "test": "node --test scripts/shell.test.mjs scripts/pre-f02/pack.test.mts scripts/local-corpus/*.test.mts scripts/local-reader/*.test.mts scripts/dummy-reader/*.test.mts",
+    "pack:dummy": "node scripts/pre-f02/build-dummy-pack.mts",
+    "corpus:verify": "node scripts/local-corpus/verify.mts",
+    "corpus:pack": "node scripts/local-corpus/build-pack.mts",
+    "reader:local": "npm run corpus:pack && node scripts/local-reader/serve.mts",
+    "reader:dummy": "npm run pack:dummy && node scripts/dummy-reader/serve.mts"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

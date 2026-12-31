@@ -1,0 +1,11 @@
+# Business rules
+- BR01 canonical verse identity is edition + surah + ayah; never use display page as identity. Basmala and numbering follow approved edition.
+- BR02 sacred text read-only at runtime; correction requires verified corpus release, checksum and audit.
+- BR03 translation, tafsir and creative media are distinct layers; every reference has provenance and license.
+- BR04 one content item may map to one verse, contiguous range or multiple ranges; thematic mapping must not imply unsupported interpretation.
+- BR05 only approved published versions visible publicly; withdrawal removes from catalog and invalidates cached manifests on next connection.
+- BR06 no visual for Allah; avoid depictions of prophets and messengers; uncertain scenes require reviewer decision. Do not depict speculative unseen matters as fact.
+- BR07 no forced autoplay, ads, paywalls or mandatory login. Donation never gates content.
+- BR08 audio timing belongs to recording version and qari; no reuse of timestamps across recordings without validation.
+- BR09 guest notes private and local; no analytics by default. Account sync requires separate consent and design.
+- BR10 offline content carries version and last verification date; cannot guarantee immediate withdrawal on disconnected devices.

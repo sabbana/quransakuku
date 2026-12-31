@@ -1,0 +1,6 @@
+# Adaptive visual standard
+Choose style by context: scientific/cosmic (accurate documentary), historical (clearly illustrative reconstruction), nature, artistic storytelling, human/social, abstract/symbolic. Use photorealistic or artistic as appropriate; hybrid stills + motion + generated clips to manage cost. Avoid unnecessary spectacle, flashing, inaccurate astronomy, intrusive overlays. Keep Arabic and subtitles legible, separate from generated imagery; no generated text embedded in frames. Provide captions/transcript and reduced motion. Cinematic mode prioritizes recitation; Learn may use reviewed narration.
+## POC Al-Anbiya 21:33
+Proposed scenes: day/night Earth, Sun, Moon, orbital motion, reflective wide space. Review exact verse/translation from approved corpus, distinguish rotation from orbit and avoid claiming verse specifies modern solar-system mechanics. Label not-to-scale visualization where applicable. No depiction of divine agency. Timing derived from licensed recording, not arbitrary storyboard seconds. Validate user comprehension with small voluntary feedback; do not claim learning benefit without evidence.
+## Review checklist
+Source and range correct; style appropriate; scientific/historical claims checked; no prohibited imagery; rights recorded; audio/subtitles verified; accessible controls; reviewer identity and decision recorded.

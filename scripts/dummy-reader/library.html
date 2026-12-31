@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Perpustakaan · Qur’an Saku</title>
+  <link rel="stylesheet" href="/reader.css">
+  <script type="module" src="/library.mjs"></script>
+</head>
+<body>
+  <main class="library">
+    <header>
+      <div class="page-top">
+        <p class="project">Qur’an Saku</p>
+        <a class="page-link" href="/">Kembali ke Baca</a>
+      </div>
+      <h1>Perpustakaan</h1>
+      <p class="notice">Prototipe data dummy. Koleksi tersimpan di browser ini.</p>
+    </header>
+    <p id="library-status" class="storage-status" role="status">Memuat perpustakaan…</p>
+    <noscript><p>Aktifkan JavaScript untuk membuka perpustakaan.</p></noscript>
+    <div id="library-collections" hidden>
+      <details class="library-backup">
+        <summary>Cadangan data</summary>
+        <p class="storage-status">Berkas JSON berisi bookmark, catatan pribadi, dan riwayat baca.</p>
+        <div class="backup-actions">
+          <button type="button" id="library-export">Ekspor JSON</button>
+          <button type="button" id="library-import">Impor JSON</button>
+        </div>
+        <input type="file" id="library-backup-file" accept=".json,application/json" aria-label="Berkas cadangan JSON" hidden>
+        <p id="library-backup-status" class="storage-status" role="status"></p>
+      </details>
+      <search aria-label="Cari di perpustakaan">
+        <form id="library-filters" class="library-filters" autocomplete="off">
+          <div class="library-search-field">
+            <label for="library-query">Cari di perpustakaan</label>
+            <div class="library-query-row">
+              <input type="search" id="library-query" placeholder="Entri, surah, halaman, juz, atau isi catatan">
+              <button type="button" id="library-reset" disabled>Reset</button>
+            </div>
+          </div>
+          <div>
+            <label for="library-category">Koleksi</label>
+            <select id="library-category">
+              <option value="all">Semua koleksi</option>
+              <option value="bookmark">Bookmark</option>
+              <option value="catatan">Catatan pribadi</option>
+              <option value="riwayat">Riwayat baca</option>
+            </select>
+          </div>
+          <div>
+            <label for="library-order">Urutkan</label>
+            <select id="library-order">
+              <option value="newest">Terbaru</option>
+              <option value="surah">Urutan surah</option>
+            </select>
+          </div>
+        </form>
+      </search>
+      <p id="library-results-status" class="storage-status" role="status"></p>
+      <section id="library-combined" aria-labelledby="library-combined-heading" hidden>
+        <h2 id="library-combined-heading">Hasil pencarian</h2>
+        <ul class="library-list"></ul>
+      </section>
+      <section id="bookmark" aria-labelledby="library-bookmark-heading">
+        <h2 id="library-bookmark-heading">Bookmark</h2>
+        <p class="storage-status">Memuat bookmark…</p>
+        <ul class="library-list"></ul>
+      </section>
+      <section id="catatan" aria-labelledby="library-note-heading">
+        <h2 id="library-note-heading">Catatan pribadi</h2>
+        <p class="storage-status">Memuat catatan…</p>
+        <ul class="library-list"></ul>
+      </section>
+      <section id="riwayat" aria-labelledby="library-history-heading">
+        <h2 id="library-history-heading">Riwayat baca</h2>
+        <p class="storage-status">Memuat riwayat…</p>
+        <ul class="library-list"></ul>
+      </section>
+    </div>
+    <dialog id="library-backup-preview" aria-labelledby="backup-preview-heading" aria-describedby="backup-preview-source">
+      <h2 id="backup-preview-heading" tabindex="-1">Pratinjau impor</h2>
+      <p id="backup-preview-source" class="storage-status"></p>
+      <p id="backup-preview-status" class="storage-status" role="status"></p>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to focus and scroll the preview. -->
+      <section id="backup-preview-content" aria-label="Rincian cadangan" tabindex="0"></section>
+      <div class="backup-preview-actions">
+        <button type="button" id="backup-preview-cancel">Batal</button>
+        <button type="button" class="primary" id="backup-preview-apply" disabled>Gabungkan cadangan</button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

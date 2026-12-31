@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reader Lokal Tanzil · Qur’an Saku</title>
+  <link rel="stylesheet" href="/reader.css">
+  <script type="module" src="/reader.mjs"></script>
+</head>
+<body>
+  <main class="local-reader">
+    <header class="reader-header">
+      <div class="header-top">
+        <div>
+          <p class="project">Qur’an Saku · Pratinjau Lokal (ADR 004)</p>
+          <h1>Bacaan Arab (Tanzil)</h1>
+        </div>
+        <div class="header-actions">
+          <a class="nav-link" href="/perpustakaan">Perpustakaan</a>
+          <button type="button" id="open-search" disabled>Cari surah</button>
+          <button type="button" id="open-verse-search" disabled>Cari ayat</button>
+        </div>
+      </div>
+      <p class="notice">
+        Khusus pengembangan lokal privat. Memuat teks Arab Uthmani v1.1 saja — terjemahan/tafsir LPMQ menunggu izin tertulis (D02). Belum untuk rilis publik.
+      </p>
+      <div class="offline-bar">
+        <p id="offline-status" class="status" role="status">Menyiapkan akses luring…</p>
+        <button type="button" id="download-offline" disabled>Unduh untuk luring</button>
+      </div>
+      <p id="status" class="status" role="status">Memuat paket lokal Tanzil…</p>
+    </header>
+
+    <noscript><p>Aktifkan JavaScript untuk membuka reader lokal ini.</p></noscript>
+
+    <section id="controls" class="controls" aria-label="Navigasi bacaan" hidden>
+      <div class="control-grid">
+        <label>
+          <span>Surah</span>
+          <select id="surah-select"></select>
+        </label>
+        <label>
+          <span>Juz</span>
+          <select id="juz-select"></select>
+        </label>
+        <label>
+          <span>Halaman</span>
+          <select id="page-select"></select>
+        </label>
+      </div>
+      <form id="jump-form" class="jump-form" autocomplete="off">
+        <label for="jump-input">Lompat cepat (surah:ayat)</label>
+        <div class="jump-row">
+          <input type="text" id="jump-input" inputmode="text" placeholder="Contoh: 2:255 atau 36">
+          <button type="submit" id="jump-submit">Lompat</button>
+        </div>
+        <p id="jump-status" class="status" role="status"></p>
+      </form>
+      <div class="prefs-grid">
+        <label>
+          <span>Ukuran Arab</span>
+          <select id="arabic-size-select">
+            <option value="sm">Kecil</option>
+            <option value="md" selected>Normal</option>
+            <option value="lg">Besar</option>
+            <option value="xl">Sangat besar</option>
+          </select>
+        </label>
+        <label>
+          <span>Tema</span>
+          <select id="theme-select">
+            <option value="light" selected>Terang</option>
+            <option value="sepia">Sepia</option>
+            <option value="dark">Gelap</option>
+          </select>
+        </label>
+      </div>
+      <div class="toolbar">
+        <fieldset class="mode-toggle" aria-label="Mode baca">
+          <button type="button" id="mode-page" aria-pressed="true">Per halaman</button>
+          <button type="button" id="mode-verse" aria-pressed="false">Per ayat</button>
+        </fieldset>
+        <p id="active-meta" class="active-meta" aria-live="polite"></p>
+      </div>
+      <div class="library-actions">
+        <button type="button" id="toggle-bookmark" aria-pressed="false">Tandai ayat</button>
+        <button type="button" id="open-bookmarks">Bookmark</button>
+        <button type="button" id="open-note">Catatan</button>
+        <button type="button" id="open-history">Riwayat</button>
+      </div>
+      <p id="library-feedback" class="status" role="status"></p>
+    </section>
+
+    <section id="reader-content" class="reader-content" aria-label="Teks Al-Qur’an" hidden>
+      <ol id="verse-list" class="verse-list"></ol>
+      <nav class="step-nav" aria-label="Perpindahan halaman atau ayat">
+        <button type="button" id="prev-btn">Sebelumnya</button>
+        <button type="button" id="next-btn" class="primary">Berikutnya</button>
+      </nav>
+    </section>
+
+    <footer id="attribution" class="attribution" hidden>
+      <h2>Atribusi &amp; lisensi sumber</h2>
+      <p id="attribution-summary"></p>
+      <details>
+        <summary>Lihat teks lisensi lengkap (CC BY 3.0)</summary>
+        <pre id="attribution-full"></pre>
+      </details>
+    </footer>
+  </main>
+
+  <dialog id="search-dialog" aria-labelledby="search-heading">
+    <div class="dialog-head">
+      <h2 id="search-heading">Cari surah</h2>
+      <button type="button" id="close-search">Tutup</button>
+    </div>
+    <label for="surah-search-input">Nama Arab, transliterasi, Inggris, atau nomor (1–114)</label>
+    <input type="search" id="surah-search-input" placeholder="Contoh: Al-Fatihah, Kahf, الفاتحة, atau 36" autocomplete="off">
+    <p id="search-status" class="status" role="status"></p>
+    <ul id="search-results" class="search-results"></ul>
+  </dialog>
+
+  <dialog id="verse-search-dialog" aria-labelledby="verse-search-heading">
+    <div class="dialog-head">
+      <h2 id="verse-search-heading">Cari teks Arab</h2>
+      <button type="button" id="close-verse-search">Tutup</button>
+    </div>
+    <label for="verse-search-input">Kata atau frasa Arab</label>
+    <input type="search" id="verse-search-input" class="arabic-input" lang="ar" dir="rtl" placeholder="مثال: الرحمن atau الحمد" autocomplete="off">
+    <label class="checkbox-row">
+      <input type="checkbox" id="verse-search-ignore-harakat" checked>
+      <span>Abaikan harakat &amp; variasi huruf Arab (disarankan)</span>
+    </label>
+    <p class="status">Pencarian memakai indeks terpisah; teks ayat yang ditampilkan tetap utuh tanpa perubahan.</p>
+    <p id="verse-search-status" class="status" role="status"></p>
+    <ul id="verse-search-results" class="search-results verse-search-results"></ul>
+  </dialog>
+
+  <dialog id="bookmark-dialog" aria-labelledby="bookmark-heading">
+    <div class="dialog-head">
+      <h2 id="bookmark-heading">Bookmark lokal</h2>
+      <button type="button" id="close-bookmarks">Tutup</button>
+    </div>
+    <p id="bookmark-status" class="status" role="status"></p>
+    <ul id="bookmark-results" class="search-results"></ul>
+  </dialog>
+
+  <dialog id="note-dialog" aria-labelledby="note-heading">
+    <div class="dialog-head">
+      <h2 id="note-heading">Catatan pribadi</h2>
+      <button type="button" id="close-note">Tutup</button>
+    </div>
+    <p id="note-entry-ref" class="status"></p>
+    <label for="note-input">Catatan tersimpan di browser ini saja (maks. 2.000 karakter)</label>
+    <textarea id="note-input" rows="5" maxlength="2000" placeholder="Tulis refleksi atau catatan pribadi…"></textarea>
+    <p id="note-status" class="status" role="status"></p>
+    <div class="dialog-actions">
+      <button type="button" id="delete-note" class="danger">Hapus catatan</button>
+      <button type="button" id="save-note" class="primary">Simpan catatan</button>
+    </div>
+  </dialog>
+
+  <dialog id="history-dialog" aria-labelledby="history-heading">
+    <div class="dialog-head">
+      <h2 id="history-heading">Riwayat baca</h2>
+      <button type="button" id="close-history">Tutup</button>
+    </div>
+    <p id="history-status" class="status" role="status"></p>
+    <ul id="history-results" class="search-results"></ul>
+    <div class="dialog-actions">
+      <button type="button" id="clear-history" class="danger">Hapus riwayat</button>
+    </div>
+  </dialog>
+</body>
+</html>

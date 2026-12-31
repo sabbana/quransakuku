@@ -1,0 +1,22 @@
+import { globSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { renderShellWorker } from "./render-shell-worker.mts";
+
+const output = new URL("../out/", import.meta.url);
+const assets = [
+  "/",
+  "/manifest.webmanifest",
+  "/icon-192.png",
+  "/icon-512.png",
+  ...globSync("_next/static/**/*", { cwd: output })
+    .map((path) => path.replaceAll("\\", "/"))
+    .filter((path) => statSync(new URL(path, output)).isFile())
+    .map((path) => `/${path}`)
+    .sort(),
+];
+
+writeFileSync(
+  new URL("sw.js", output),
+  renderShellWorker("quran-saku-shell-", new Map(assets.map((path) => [
+    path, readFileSync(new URL(path === "/" ? "index.html" : path.slice(1), output)),
+  ]))),
+);
