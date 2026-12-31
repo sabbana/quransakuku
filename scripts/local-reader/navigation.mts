@@ -219,3 +219,25 @@ export function parseVerseJump(raw: string, index: NavigationIndex): VerseJumpRe
   }
   return { ok: true, entry };
 }
+
+/**
+ * Display-only Basmala separator for ayah 1 of surahs 2..114 (except surah 9).
+ * Leaves canonical entry.text untouched: basmala + " " + verse === entry.text.
+ */
+export function splitBasmalaForDisplay(
+  entry: Entry,
+  canonicalBasmala: string,
+): { basmala: string | null; verse: string } {
+  if (entry.ayah !== 1 || entry.surah === 1 || entry.surah === 9 || !canonicalBasmala) {
+    return { basmala: null, verse: entry.text };
+  }
+  const shaddaVariant = `\u0628\u0651${canonicalBasmala.slice(1)}`;
+  const prefix = entry.surah === 95 || entry.surah === 97 ? shaddaVariant : canonicalBasmala;
+  if (entry.text.startsWith(`${prefix} `) && entry.text.length > prefix.length + 1) {
+    return {
+      basmala: prefix,
+      verse: entry.text.slice(prefix.length + 1),
+    };
+  }
+  return { basmala: null, verse: entry.text };
+}

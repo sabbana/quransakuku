@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Reader Lokal Tanzil · Qur’an Saku</title>
+  <link rel="stylesheet" href="/tokens.css">
   <link rel="stylesheet" href="/reader.css">
   <script type="module" src="/reader.mjs"></script>
 </head>
@@ -35,7 +36,7 @@
         <div class="quick-tools">
           <button type="button" id="font-dec" class="compact-btn" aria-label="Perkecil ukuran Arab">A−</button>
           <button type="button" id="font-inc" class="compact-btn" aria-label="Perbesar ukuran Arab">A+</button>
-          <button type="button" id="theme-cycle" class="compact-btn" aria-label="Ganti tema baca">Terang</button>
+          <button type="button" id="theme-cycle" class="compact-btn" aria-label="Ganti mode warna">Sistem</button>
           <button type="button" id="open-verse-search" class="compact-btn" disabled>Cari ayat</button>
         </div>
       </div>
@@ -97,8 +98,19 @@
             <label>
               <span>Tema</span>
               <select id="theme-select">
-                <option value="light" selected>Terang</option>
-                <option value="sepia">Sepia</option>
+                <option value="sakinah" selected>Sakinah</option>
+                <option value="sandstone">Sandstone</option>
+                <option value="olive-garden">Olive Garden</option>
+                <option value="ocean-mist">Ocean Mist</option>
+                <option value="pearl-mauve">Pearl &amp; Mauve</option>
+                <option value="midnight-emerald">Midnight Emerald</option>
+              </select>
+            </label>
+            <label>
+              <span>Mode warna</span>
+              <select id="color-mode-select">
+                <option value="system" selected>Sistem</option>
+                <option value="light">Terang</option>
                 <option value="dark">Gelap</option>
               </select>
             </label>

@@ -37,6 +37,7 @@ const audioFixtures = buildSyntheticAudioFixtures();
 const shellRoutes = new Map<string, { type: string; body: string | Uint8Array }>([
   ["/", { type: "text/html", body: await readFile(new URL("index.html", directory), "utf8") }],
   ["/perpustakaan", { type: "text/html", body: await readFile(new URL("library.html", directory), "utf8") }],
+  ["/tokens.css", { type: "text/css", body: await readFile(new URL("../../app/styles/tokens.css", directory), "utf8") }],
   ["/reader.css", { type: "text/css", body: await readFile(new URL("reader.css", directory), "utf8") }],
   ["/reader.mjs", { type: "text/javascript", body: await browserModule("reader.mts") }],
   ["/audio.mjs", { type: "text/javascript", body: await browserModule("audio.mts") }],

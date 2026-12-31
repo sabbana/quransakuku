@@ -11,6 +11,12 @@ import { applyReaderPrefs, readReaderPrefs } from "./preferences.mts";
 import { listBookmarkedIds, readHistory, readNotes, readSavedPack } from "./storage.mts";
 
 applyReaderPrefs(readReaderPrefs());
+if (typeof window.matchMedia === "function") {
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    const current = readReaderPrefs();
+    if (current.colorMode === "system") applyReaderPrefs(current);
+  });
+}
 
 const dateFormat = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short" });
 

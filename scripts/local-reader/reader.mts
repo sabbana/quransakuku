@@ -11,16 +11,19 @@ import {
   parseReaderLink,
   parseVerseJump,
   searchSurahs,
+  splitBasmalaForDisplay,
   stepPage,
   stepVerse,
 } from "./navigation.mts";
 import {
   type ArabicFont,
   type ArabicSize,
+  type ColorModePref,
   type ReaderTheme,
   applyReaderPrefs,
   arabicSizes,
-  cycleReaderTheme,
+  colorModeLabel,
+  cycleColorMode,
   readReaderPrefs,
   saveReaderPrefs,
   stepArabicSize,
@@ -110,6 +113,7 @@ const jumpStatusEl = document.getElementById("jump-status");
 const arabicFontSelect = document.querySelector<HTMLSelectElement>("#arabic-font-select");
 const arabicSizeSelect = document.querySelector<HTMLSelectElement>("#arabic-size-select");
 const themeSelect = document.querySelector<HTMLSelectElement>("#theme-select");
+const colorModeSelect = document.querySelector<HTMLSelectElement>("#color-mode-select");
 
 let readerPrefs = readReaderPrefs();
 const syncPrefsUi = () => {
@@ -117,15 +121,25 @@ const syncPrefsUi = () => {
   if (arabicFontSelect) arabicFontSelect.value = readerPrefs.arabicFont;
   if (arabicSizeSelect) arabicSizeSelect.value = readerPrefs.arabicSize;
   if (themeSelect) themeSelect.value = readerPrefs.theme;
+  if (colorModeSelect) colorModeSelect.value = readerPrefs.colorMode;
   if (fontDecBtn) fontDecBtn.disabled = readerPrefs.arabicSize === arabicSizes[0];
   if (fontIncBtn) fontIncBtn.disabled = readerPrefs.arabicSize === arabicSizes[arabicSizes.length - 1];
   if (themeCycleBtn) {
-    const label = themeLabel(readerPrefs.theme);
-    themeCycleBtn.textContent = label;
-    themeCycleBtn.setAttribute("aria-label", `Tema: ${label}. Klik untuk mengganti.`);
+    const modeText = colorModeLabel(readerPrefs.colorMode);
+    const paletteText = themeLabel(readerPrefs.theme);
+    themeCycleBtn.textContent = modeText;
+    themeCycleBtn.setAttribute(
+      "aria-label",
+      `Tema ${paletteText}, mode ${modeText}. Klik untuk mengganti mode warna.`,
+    );
   }
 };
 syncPrefsUi();
+if (typeof window.matchMedia === "function") {
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (readerPrefs.colorMode === "system") syncPrefsUi();
+  });
+}
 arabicFontSelect?.addEventListener("change", () => {
   readerPrefs = { ...readerPrefs, arabicFont: arabicFontSelect.value as ArabicFont };
   syncPrefsUi();
@@ -141,6 +155,11 @@ themeSelect?.addEventListener("change", () => {
   syncPrefsUi();
   saveReaderPrefs(readerPrefs);
 });
+colorModeSelect?.addEventListener("change", () => {
+  readerPrefs = { ...readerPrefs, colorMode: colorModeSelect.value as ColorModePref };
+  syncPrefsUi();
+  saveReaderPrefs(readerPrefs);
+});
 fontDecBtn?.addEventListener("click", () => {
   readerPrefs = { ...readerPrefs, arabicSize: stepArabicSize(readerPrefs.arabicSize, -1) };
   syncPrefsUi();
@@ -152,7 +171,7 @@ fontIncBtn?.addEventListener("click", () => {
   saveReaderPrefs(readerPrefs);
 });
 themeCycleBtn?.addEventListener("click", () => {
-  readerPrefs = { ...readerPrefs, theme: cycleReaderTheme(readerPrefs.theme) };
+  readerPrefs = { ...readerPrefs, colorMode: cycleColorMode(readerPrefs.colorMode) };
   syncPrefsUi();
   saveReaderPrefs(readerPrefs);
 });
@@ -208,9 +227,22 @@ function renderSurahBanner(nav: NavigationIndex, surahNumber: number): HTMLLIEle
   return banner;
 }
 
+function renderSurahBasmala(basmala: string): HTMLLIElement {
+  const item = document.createElement("li");
+  item.className = "surah-basmala-row";
+  const text = document.createElement("p");
+  text.className = "surah-basmala";
+  text.lang = "ar";
+  text.dir = "rtl";
+  text.textContent = basmala;
+  item.append(text);
+  return item;
+}
+
 function renderVerseCard(
   nav: NavigationIndex,
   entry: Entry,
+  displayText: string,
   isActive: boolean,
   onSelect: (chosen: Entry) => void,
 ): HTMLLIElement {
@@ -231,7 +263,7 @@ function renderVerseCard(
   arabic.className = "arabic-text";
   arabic.lang = "ar";
   arabic.dir = "rtl";
-  arabic.textContent = entry.text;
+  arabic.textContent = displayText;
 
   card.append(meta, arabic);
   card.onclick = () => onSelect(entry);
@@ -414,6 +446,7 @@ if (
 
       activeMetaEl.textContent = `${activeEntry.surah}:${activeEntry.ayah} · Hal. ${activeEntry.page} · Juz ${activeEntry.juz}`;
 
+      const canonicalBasmala = nav.entries[0]?.text ?? "";
       const items = mode === "page" ? (nav.byPage.get(activeEntry.page) ?? [activeEntry]) : [activeEntry];
       const nodes: HTMLLIElement[] = [];
       let lastBannerSurah = 0;
@@ -422,7 +455,11 @@ if (
           nodes.push(renderSurahBanner(nav, item.surah));
           lastBannerSurah = item.surah;
         }
-        nodes.push(renderVerseCard(nav, item, item.id === activeEntry.id, (chosen) => {
+        const parts = splitBasmalaForDisplay(item, canonicalBasmala);
+        if (parts.basmala !== null) {
+          nodes.push(renderSurahBasmala(parts.basmala));
+        }
+        nodes.push(renderVerseCard(nav, item, parts.verse, item.id === activeEntry.id, (chosen) => {
           activeEntry = chosen;
           showFeedback("");
           recordVisitSafely(chosen, mode);

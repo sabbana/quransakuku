@@ -3,11 +3,24 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const readerCss = readFileSync(new URL("./reader.css", import.meta.url), "utf8");
+const shellTokensCss = readFileSync(new URL("../../app/styles/tokens.css", import.meta.url), "utf8");
 const shellCss = readFileSync(new URL("../../app/styles.css", import.meta.url), "utf8");
 
-function parseBlockVars(css: string, selectorPattern: RegExp): Record<string, string> {
-  const match = css.match(selectorPattern);
-  assert.ok(match, `Missing CSS block matching ${selectorPattern}`);
+function parseBlockVars(css: string, selector: string): Record<string, string> {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = css.match(new RegExp(`${escaped}\\s*\\{([^}]+)\\}`));
+  assert.ok(match, `Missing CSS block for ${selector}`);
+  const vars: Record<string, string> = {};
+  for (const [, name, value] of match[1].matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+    vars[name] = value.trim();
+  }
+  return vars;
+}
+
+function tryParseBlockVars(css: string, selector: string): Record<string, string> {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = css.match(new RegExp(`${escaped}\\s*\\{([^}]+)\\}`));
+  if (!match) return {};
   const vars: Record<string, string> = {};
   for (const [, name, value] of match[1].matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
     vars[name] = value.trim();
@@ -36,54 +49,67 @@ function relativeLuminance(hex: string): number {
 function contrastRatio(first: string, second: string): number {
   const l1 = relativeLuminance(first);
   const l2 = relativeLuminance(second);
-  const lighter = Math.max(l1, l2);
-  const darker = Math.min(l1, l2);
-  return (lighter + 0.05) / (darker + 0.05);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-test("reader CSS defines spacing scale, type scale, motion tokens and >=48px tap targets", () => {
-  const root = parseBlockVars(readerCss, /:root\s*\{([^}]+)\}/);
-  for (const token of [
-    "--space-1", "--space-2", "--space-3", "--space-4",
-    "--space-5", "--space-6", "--space-8", "--space-12",
-    "--type-display", "--type-section", "--type-body", "--type-small", "--type-micro",
-    "--radius-sm", "--radius", "--radius-lg",
-    "--tap", "--motion-fast", "--motion-base", "--ease-out",
-  ]) {
-    assert.ok(root[token], `Missing required token ${token}`);
+test("reader CSS consumes shared tokens with zero hardcoded colors and links /tokens.css", () => {
+  const indexHtml = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+  const libraryHtml = readFileSync(new URL("./library.html", import.meta.url), "utf8");
+  assert.match(indexHtml, /<link rel="stylesheet" href="\/tokens\.css">/);
+  assert.match(libraryHtml, /<link rel="stylesheet" href="\/tokens\.css">/);
+
+  for (const pattern of [/#[0-9a-fA-F]{3,8}\b/, /\brgba?\s*\(/i, /\bhsla?\s*\(/i]) {
+    const match = readerCss.match(pattern);
+    assert.equal(match, null, `Hardcoded color "${match?.[0]}" found in reader.css`);
   }
+
+  const root = parseBlockVars(shellTokensCss, ":root");
   const tapPx = Number.parseFloat(root["--tap"]);
   assert.ok(root["--tap"].endsWith("px") && tapPx >= 48, `Expected --tap >= 48px, got ${root["--tap"]}`);
 });
 
-test("reader CSS themes (light, sepia, dark) meet WCAG AA 4.5:1 contrast", () => {
-  const light = parseBlockVars(readerCss, /:root\s*\{([^}]+)\}/);
-  const sepia = parseBlockVars(readerCss, /:root\[data-theme="sepia"\]\s*\{([^}]+)\}/);
-  const dark = parseBlockVars(readerCss, /:root\[data-theme="dark"\]\s*\{([^}]+)\}/);
+test("shared tokens across all 12 reader palettes meet WCAG AA 4.5:1 contrast", () => {
+  const root = parseBlockVars(shellTokensCss, ":root");
+  const themes = [
+    "sakinah",
+    "sandstone",
+    "olive-garden",
+    "ocean-mist",
+    "pearl-mauve",
+    "midnight-emerald",
+  ] as const;
 
-  const pairs: [string, string][] = [
+  const pairs: readonly (readonly [string, string])[] = [
     ["--ink", "--canvas"],
     ["--ink", "--surface"],
-    ["--ink", "--selected"],
-    ["--muted", "--canvas"],
-    ["--muted", "--surface"],
-    ["--muted", "--selected"],
-    ["--action-ink", "--action"],
-    ["--action", "--surface"],
-    ["--action", "--selected"],
-    ["--notice-ink", "--notice-bg"],
-    ["--error-ink", "--surface"],
-    ["--error-ink", "--error-bg"],
-    ["--success-ink", "--success-bg"],
+    ["--ink", "--surface-muted"],
+    ["--ink-secondary", "--canvas"],
+    ["--ink-secondary", "--surface"],
+    ["--ink-secondary", "--surface-muted"],
+    ["--on-primary", "--primary"],
+    ["--primary", "--surface"],
+    ["--primary", "--surface-muted"],
+    ["--accent", "--accent-bg"],
+    ["--danger", "--surface"],
+    ["--danger", "--danger-bg"],
+    ["--success", "--success-bg"],
   ];
 
-  for (const [themeName, tokens] of [["light", light], ["sepia", sepia], ["dark", dark]] as const) {
-    for (const [fg, bg] of pairs) {
-      const ratio = contrastRatio(tokens[fg], tokens[bg]);
-      assert.ok(
-        ratio >= 4.5,
-        `${themeName} contrast failed for ${fg} (${tokens[fg]}) on ${bg} (${tokens[bg]}): ${ratio.toFixed(2)}:1`,
+  for (const theme of themes) {
+    const base = tryParseBlockVars(shellTokensCss, `:root[data-theme="${theme}"]`);
+    for (const mode of ["light", "dark"] as const) {
+      const override = tryParseBlockVars(
+        shellTokensCss,
+        `:root[data-theme="${theme}"][data-color-mode="${mode}"]`,
       );
+      const resolved = { ...root, ...base, ...override };
+      for (const [fg, bg] of pairs) {
+        const ratio = contrastRatio(resolved[fg], resolved[bg]);
+        assert.ok(
+          ratio >= 4.5,
+          `${theme}/${mode} contrast failed for ${fg} (${resolved[fg]}) on ${bg} (${resolved[bg]}): ${ratio.toFixed(2)}:1`,
+        );
+      }
     }
   }
 });
@@ -93,7 +119,7 @@ test("reader CSS implements mobile thumb zone, bottom sheets and reduced-motion 
   assert.ok(mobileMatch, "Missing mobile thumb-zone media query");
   const mobileBlock = mobileMatch[1];
   assert.match(mobileBlock, /\.quick-toolbar\s*\{[^}]*position:\s*fixed;/);
-  assert.match(mobileBlock, /safe-area-inset-bottom/);
+  assert.match(mobileBlock, /--safe-bottom/);
   assert.match(mobileBlock, /dialog\s*\{[^}]*margin:\s*auto 0 0;/);
 
   const reducedMatch = readerCss.match(/@media \(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*?)\n\}/);
@@ -105,14 +131,14 @@ test("reader CSS implements mobile thumb zone, bottom sheets and reduced-motion 
 });
 
 test("public shell CSS maintains WCAG AA contrast and reduced-motion safeguards", () => {
-  const root = parseBlockVars(shellCss, /:root\s*\{([^}]+)\}/);
+  const root = parseBlockVars(shellTokensCss, ":root");
   for (const [fg, bg] of [
     ["--ink", "--canvas"],
     ["--ink", "--surface"],
-    ["--muted", "--canvas"],
-    ["--muted", "--surface"],
-    ["--action", "--canvas"],
-    ["--action", "--selected"],
+    ["--ink-secondary", "--canvas"],
+    ["--ink-secondary", "--surface"],
+    ["--primary", "--canvas"],
+    ["--primary", "--surface-muted"],
   ] as const) {
     const ratio = contrastRatio(root[fg], root[bg]);
     assert.ok(ratio >= 4.5, `Shell contrast failed for ${fg} on ${bg}: ${ratio.toFixed(2)}:1`);

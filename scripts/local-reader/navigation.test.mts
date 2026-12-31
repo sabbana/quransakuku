@@ -8,6 +8,7 @@ import {
   parseVerseJump,
   readerLink,
   searchSurahs,
+  splitBasmalaForDisplay,
   stepPage,
   stepVerse,
 } from "./navigation.mts";
@@ -137,4 +138,44 @@ test("parseVerseJump resolves surah:ayah, alternate separators and single surah 
   assert.equal(badAyah.ok, false);
   const badFormat = parseVerseJump("abc", nav);
   assert.equal(badFormat.ok, false);
+});
+
+test("splitBasmalaForDisplay separates Basmala cleanly without altering canonical text", () => {
+  const basmala = "\u0628\u0650SYNTH-B";
+  const shaddaBasmala = "\u0628\u0651\u0650SYNTH-B";
+  const base = (surah: number, ayah: number, text: string) => ({
+    id: `synth:${surah}:${ayah}`,
+    index: 0,
+    surah,
+    ayah,
+    page: 1,
+    juz: 1,
+    text,
+  });
+
+  // Surah 1: Basmala IS ayah 1
+  assert.deepEqual(splitBasmalaForDisplay(base(1, 1, basmala), basmala), {
+    basmala: null,
+    verse: basmala,
+  });
+  // Surah 9: no Basmala
+  assert.deepEqual(splitBasmalaForDisplay(base(9, 1, "S9-A1"), basmala), {
+    basmala: null,
+    verse: "S9-A1",
+  });
+  // Standard surah ayah 1: lossless split
+  const s2 = base(2, 1, `${basmala} S2-A1`);
+  const split2 = splitBasmalaForDisplay(s2, basmala);
+  assert.deepEqual(split2, { basmala, verse: "S2-A1" });
+  assert.equal(`${split2.basmala} ${split2.verse}`, s2.text);
+  // Surah 95/97 Tanzil shadda variant: lossless split
+  const s95 = base(95, 1, `${shaddaBasmala} S95-A1`);
+  const split95 = splitBasmalaForDisplay(s95, basmala);
+  assert.deepEqual(split95, { basmala: shaddaBasmala, verse: "S95-A1" });
+  assert.equal(`${split95.basmala} ${split95.verse}`, s95.text);
+  // Non-ayah-1 untouched
+  assert.deepEqual(splitBasmalaForDisplay(base(2, 2, `${basmala} S2-A2`), basmala), {
+    basmala: null,
+    verse: `${basmala} S2-A2`,
+  });
 });
