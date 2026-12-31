@@ -22,6 +22,7 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | Local Tanzil library backup | Complete locally | 44 tests, transpilation, SW shell-only list, PWA isolation, and owner-reported Brave E2E checks (points 1–7) | F02 completion and public release remain gated on reviewer + LPMQ |
 | Local Tanzil reader reading prefs & quick jump | Complete locally | 51 tests, transpilation, SW shell-only list, PWA isolation, and owner-reported Brave check for toolbar/A−A+/themes | Quick jump input not reported separately; F02 completion remains gated on reviewer + LPMQ |
 | Local Tanzil Arabic verse search | Complete locally | 51 tests, real-corpus benchmark (34.1 ms build / <3.2 ms query), SW shell-only list, PWA isolation, and owner-reported Brave check for **Cari ayat** | F02 completion and public release remain gated on reviewer + LPMQ |
+| D04 code license & contribution policy | Complete | [ADR 005](../adr/005-d04-agpl-license.md), verbatim [LICENSE](../../LICENSE) (AGPL-3.0), [CONTRIBUTING.md](../../CONTRIBUTING.md) (DCO, security contact) | None |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
 
@@ -225,5 +226,13 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - On Node.js 26.13.1, `npm run lint` (60 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (51/51 tests), and `npm run corpus:verify -- --check` passed. Verified transpilation of `preferences.mts` and `reader.mts`.
 - Owner confirmed the compact layout looks good and manual Brave checks passed for the sticky quick toolbar, themes, `A−`/`A+`, and **Cari ayat** on 2026-12-31. Committed locally on branch `main`.
 - Next step: run a quick spot-check on `Lompat cepat` (`2:255`) or move on to pending project gates (D01/D02 LPMQ letter and reviewer, D04 license choice before public repo, or D03 audio source planning).
+
+## D04 resolved (AGPL-3.0, LICENSE, CONTRIBUTING) — 2026-12-31
+
+- Owner confirmed all D04 terms: copyright holder `Sabbana Azmi` (`2026`), contribution policy **DCO (`inbound=outbound`)**, and private security contact `sabbana.a7@gmail.com`.
+- Added official verbatim GNU **AGPL-3.0** text to `LICENSE` (from `https://www.gnu.org/licenses/agpl-3.0.txt`, `661` lines, `34,523 B`), updated `CONTRIBUTING.md`, `docs/adr/005-d04-agpl-license.md`, `docs/decisions.md`, and `README.md`.
+- Scope boundary preserved: AGPL-3.0 applies to application source code only, never to third-party Quran/reference/media content.
+- No application code changes; run repository checks and commit cleanly to local branch `main` (no push/remote).
+- Next step: proceed with remaining gates when ready (D01/D02 LPMQ letter and reviewer, D03 qari audio sources, or D05 production hosting/budget).
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.
