@@ -351,4 +351,12 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - Owner approved the recommended D05 target bundle on 2026-12-31, recorded in [ADR 007](../adr/007-d05-static-hosting-and-r2-cdn.md) (Cloudflare Pages + R2, `*.pages.dev` first, `$0` target + mandatory billing alert, DB/backend deferred to F08). Updated [decisions.md](../decisions.md) and proposal status. Committed and pushed to `origin/main`.
 - Next step: proceed with external gates when ready (D01/D02 LPMQ submission & reviewer, D03 2+ Hafs qari & rights/timing, D06/D07 reviewer/sound policy/visual provider/POC budget), or prepare static security headers (`_headers`) & manifest caching config for Cloudflare Pages.
 
+## Cloudflare Pages security & cache headers (`public/_headers`) — 2026-12-31
+
+- Added [public/_headers](../../public/_headers) (copied verbatim to `out/_headers` on `next build`) aligned with [ADR 007](../adr/007-d05-static-hosting-and-r2-cdn.md): global security headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Permissions-Policy`, `Cross-Origin-Opener-Policy: same-origin`, and strict `Content-Security-Policy` with `default-src 'self'`, `connect-src 'self'`, `font-src 'self'`, `worker-src 'self'`; honestly documents `'unsafe-inline'` for Next.js static hydration + `THEME_INIT_SCRIPT`), safe HTML default (`max-age=0, must-revalidate`), and detached `! Cache-Control` overrides for `/sw.js` (`no-cache, no-store, must-revalidate`), `/manifest.webmanifest` (`max-age=3600, must-revalidate`), `/_next/static/*` (`max-age=31536000, immutable`), and `/icon-*.png` (`max-age=86400`).
+- Extended [scripts/shell.test.mjs](../../scripts/shell.test.mjs) to parse and assert exact `public/_headers` ↔ `out/_headers` parity, rule order (`/*` first), single-space `! Cache-Control` detachment, CSP directives, 2,000-character Cloudflare line cap, and `/_headers` exclusion from `sw.js`.
+- On Node.js 26.13.1, `npm run lint` (85 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (69/69 tests), and `npm run corpus:verify -- --check` passed.
+- **No deployment or infrastructure provisioning.** Committed and pushed to `origin/main`.
+- Next step: continue resolving external gates when ready (D01/D02 LPMQ submission & reviewer, D03 2+ Hafs qari rights/timing, D06/D07 reviewer/sound policy/visual provider/budget).
+
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.

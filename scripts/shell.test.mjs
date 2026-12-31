@@ -125,6 +125,76 @@ test("service worker precaches the shell and skips private and cross-origin requ
     assert.ok(cache.has(origin + path), `Missing precached asset ${path}`);
   }
   assert.equal(fetch(`${origin}/editorial`), undefined);
+  assert.equal(fetch(`${origin}/_headers`), undefined);
   assert.equal(fetch(`${origin}/`, "POST"), undefined);
   assert.equal(fetch("https://example.test/"), undefined);
+});
+
+function parseCloudflareHeaders(content) {
+  const rules = [];
+  let current = null;
+  for (const rawLine of content.split(/\r?\n/)) {
+    const trimmed = rawLine.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    if (!rawLine.startsWith(" ") && !rawLine.startsWith("\t")) {
+      current = { path: trimmed, lines: [] };
+      rules.push(current);
+      continue;
+    }
+    assert.ok(current, `Header line appeared before path rule: ${rawLine}`);
+    current.lines.push(trimmed);
+  }
+  return rules;
+}
+
+test("Cloudflare Pages _headers defines security headers and detached cache rules", () => {
+  const publicHeaders = readFileSync(new URL("../public/_headers", import.meta.url), "utf8");
+  const outHeaders = read("_headers").toString();
+  assert.equal(outHeaders, publicHeaders);
+
+  const rules = parseCloudflareHeaders(outHeaders);
+  const byPath = new Map(rules.map((rule, index) => [rule.path, { ...rule, index }]));
+
+  const globalRule = byPath.get("/*");
+  assert.ok(globalRule, "Missing global /* rule");
+  assert.equal(globalRule.index, 0, "/* rule must appear first so narrower rules can detach headers");
+  assert.ok(globalRule.lines.includes("X-Content-Type-Options: nosniff"));
+  assert.ok(globalRule.lines.includes("Referrer-Policy: strict-origin-when-cross-origin"));
+  assert.ok(globalRule.lines.includes("X-Frame-Options: DENY"));
+  assert.ok(globalRule.lines.includes("Cross-Origin-Opener-Policy: same-origin"));
+  assert.ok(globalRule.lines.some((line) => line.startsWith("Permissions-Policy:")));
+  assert.ok(globalRule.lines.includes("Cache-Control: public, max-age=0, must-revalidate"));
+
+  const csp = globalRule.lines.find((line) => line.startsWith("Content-Security-Policy:"));
+  assert.ok(csp, "Missing Content-Security-Policy");
+  for (const directive of [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "connect-src 'self'",
+    "font-src 'self'",
+    "worker-src 'self'",
+  ]) {
+    assert.ok(csp.includes(directive), `CSP missing directive: ${directive}`);
+  }
+  assert.doesNotMatch(csp, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
+
+  for (const [path, expectedCache] of [
+    ["/sw.js", "Cache-Control: no-cache, no-store, must-revalidate"],
+    ["/manifest.webmanifest", "Cache-Control: public, max-age=3600, must-revalidate"],
+    ["/_next/static/*", "Cache-Control: public, max-age=31536000, immutable"],
+    ["/icon-*.png", "Cache-Control: public, max-age=86400"],
+  ]) {
+    const rule = byPath.get(path);
+    assert.ok(rule, `Missing rule for ${path}`);
+    assert.ok(rule.index > globalRule.index, `${path} must appear after /*`);
+    assert.equal(rule.lines[0], "! Cache-Control", `${path} must detach Cache-Control with single space`);
+    assert.equal(rule.lines[1], expectedCache, `Unexpected Cache-Control for ${path}`);
+  }
+
+  for (const line of outHeaders.split(/\r?\n/)) {
+    assert.ok(line.length <= 2000, "Cloudflare Pages header line exceeds 2000-character limit");
+  }
+  assert.doesNotMatch(read("sw.js").toString(), /"_headers"/);
 });
