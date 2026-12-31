@@ -322,4 +322,11 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - Owner confirmed keeping `docs/design-system/references/Quran_Saku_UI_Prototype.html` tracked in Git and reported Milestone B & C Brave visual checks passed on 2026-12-31. Committed and pushed to `origin/main`.
 - Next step: choose the next priority — pending governance gates (D01/D02 LPMQ letter & reviewer, D03 real Hafs qari rights & timing, D06/D07 Al-Anbiya `21:33` cinematic POC approvals) or next local reader/PWA enhancement.
 
+## F02 readiness refinement (D01/D02 & LPMQ draft) — 2026-12-31
+
+- Tightened [lpmq-offline-permission-request.md](lpmq-offline-permission-request.md) (still **unsent**; owner personal placeholders preserved intact): explicitly clarifies **GNU AGPL-3.0** applies to code only (LPMQ content excluded and stored separately), pins **Tanzil Uthmani v1.1** + **Quran Metadata v1.0**, notes SHA-256 offline verification & zero AI modification, and asks for the official correction/edition notification contact and Mushaf Standar Indonesia guidance.
+- Added [f02-d01-d02-readiness-checklist.md](f02-d01-d02-readiness-checklist.md) (all gates explicitly `Pending`, zero invented names/approvals) covering pre-send checks, D01 qualified reviewer independence/edition/Basmala (`1:1`, `9:1`, `95:1`, `97:1`)/mid-page juz/OFL font checks, D02 separate translation vs tafsir rights evidence table, and F02 sign-off table + contingency trigger. Linked from `docs/development/tasks.md`.
+- Owner populated sender details (`D.I. Yogyakarta`, `31 Desember 2026`, `Sabbana Azmi, S.Kom`, `Product Owner`, `sabbana.a7@gmail.com`), opted to mention the ADR 004 private local development copy and link `https://github.com/sabbana/quransakuku`, and kept `[Nomor telepon]` redacted out of Git history for privacy. Committed and pushed to `origin/main` (still **unsent**).
+- Next step: owner confirms official LPMQ submission channel, inserts phone number privately when sending, designates a qualified D01 reviewer, and logs reply references in `f02-d01-d02-readiness-checklist.md`.
+
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.
