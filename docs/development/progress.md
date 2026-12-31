@@ -359,4 +359,12 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - **No deployment or infrastructure provisioning.** Committed and pushed to `origin/main`.
 - Next step: continue resolving external gates when ready (D01/D02 LPMQ submission & reviewer, D03 2+ Hafs qari rights/timing, D06/D07 reviewer/sound policy/visual provider/budget).
 
+## F06 v1 manifest validator (`scripts/f06/`) — 2026-12-31
+
+- Added pure TypeScript validator [scripts/f06/manifest.mts](../../scripts/f06/manifest.mts) and unit tests [scripts/f06/manifest.test.mts](../../scripts/f06/manifest.test.mts), wired into `package.json` `"test"` (`scripts/f06/*.test.mts`). **No assets generated, no media downloaded, no tafsir claims, and `out/` untouched.**
+- Enforces schema v1 invariants aligned with [f06-anbiya-21-33-spec.md](f06-anbiya-21-33-spec.md) and **BR01–BR08**: integer ms cues, non-negative/monotonic/non-overlapping/`<= duration_ms`, complete coverage of declared `verse_ranges`, `embedded_text === false`, valid `still_fallback_id` referencing `kind: "still"`, `subtitles[].mode === "separate-overlay-never-baked-into-frames"`, rejection of `PENDING` values/default D06 sound policy outside `draft`, independent reviewer approval (`reviewer_id !== author_id`, ISO timestamp, `decision: "approved"`), `withdrawn` rationale, and BR08 rejection of identical timing arrays reused across distinct non-draft recordings. Includes `resolveCueForTime` (with `reducedMotion` still fallback) and `resolveSwitchCueTime` (verse-preserving switch).
+- On Node.js 26.13.1, `npm run lint` (87 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (74/74 tests), and `npm run corpus:verify -- --check` passed.
+- Committed and pushed to `origin/main` (no deploy).
+- Next step: remaining public-release progress awaits external gates (D01/D02 LPMQ & reviewer, D03 2+ Hafs qari rights/timing, D06/D07 reviewer/sound policy/visual provider/budget).
+
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.
