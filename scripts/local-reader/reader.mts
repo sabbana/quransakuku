@@ -17,8 +17,12 @@ import {
   type ArabicSize,
   type ReaderTheme,
   applyReaderPrefs,
+  arabicSizes,
+  cycleReaderTheme,
   readReaderPrefs,
   saveReaderPrefs,
+  stepArabicSize,
+  themeLabel,
 } from "./preferences.mts";
 import {
   NoteConflictError,
@@ -56,6 +60,11 @@ const activeMetaEl = document.getElementById("active-meta");
 const verseListEl = document.querySelector<HTMLOListElement>("#verse-list");
 const prevBtn = document.querySelector<HTMLButtonElement>("#prev-btn");
 const nextBtn = document.querySelector<HTMLButtonElement>("#next-btn");
+const quickPrevBtn = document.querySelector<HTMLButtonElement>("#quick-prev");
+const quickNextBtn = document.querySelector<HTMLButtonElement>("#quick-next");
+const fontDecBtn = document.querySelector<HTMLButtonElement>("#font-dec");
+const fontIncBtn = document.querySelector<HTMLButtonElement>("#font-inc");
+const themeCycleBtn = document.querySelector<HTMLButtonElement>("#theme-cycle");
 const openSearchBtn = document.querySelector<HTMLButtonElement>("#open-search");
 const searchDialog = document.querySelector<HTMLDialogElement>("#search-dialog");
 const closeSearchBtn = document.querySelector<HTMLButtonElement>("#close-search");
@@ -100,17 +109,42 @@ const arabicSizeSelect = document.querySelector<HTMLSelectElement>("#arabic-size
 const themeSelect = document.querySelector<HTMLSelectElement>("#theme-select");
 
 let readerPrefs = readReaderPrefs();
-applyReaderPrefs(readerPrefs);
-if (arabicSizeSelect) arabicSizeSelect.value = readerPrefs.arabicSize;
-if (themeSelect) themeSelect.value = readerPrefs.theme;
+const syncPrefsUi = () => {
+  applyReaderPrefs(readerPrefs);
+  if (arabicSizeSelect) arabicSizeSelect.value = readerPrefs.arabicSize;
+  if (themeSelect) themeSelect.value = readerPrefs.theme;
+  if (fontDecBtn) fontDecBtn.disabled = readerPrefs.arabicSize === arabicSizes[0];
+  if (fontIncBtn) fontIncBtn.disabled = readerPrefs.arabicSize === arabicSizes[arabicSizes.length - 1];
+  if (themeCycleBtn) {
+    const label = themeLabel(readerPrefs.theme);
+    themeCycleBtn.textContent = label;
+    themeCycleBtn.setAttribute("aria-label", `Tema: ${label}. Klik untuk mengganti.`);
+  }
+};
+syncPrefsUi();
 arabicSizeSelect?.addEventListener("change", () => {
   readerPrefs = { ...readerPrefs, arabicSize: arabicSizeSelect.value as ArabicSize };
-  applyReaderPrefs(readerPrefs);
+  syncPrefsUi();
   saveReaderPrefs(readerPrefs);
 });
 themeSelect?.addEventListener("change", () => {
   readerPrefs = { ...readerPrefs, theme: themeSelect.value as ReaderTheme };
-  applyReaderPrefs(readerPrefs);
+  syncPrefsUi();
+  saveReaderPrefs(readerPrefs);
+});
+fontDecBtn?.addEventListener("click", () => {
+  readerPrefs = { ...readerPrefs, arabicSize: stepArabicSize(readerPrefs.arabicSize, -1) };
+  syncPrefsUi();
+  saveReaderPrefs(readerPrefs);
+});
+fontIncBtn?.addEventListener("click", () => {
+  readerPrefs = { ...readerPrefs, arabicSize: stepArabicSize(readerPrefs.arabicSize, 1) };
+  syncPrefsUi();
+  saveReaderPrefs(readerPrefs);
+});
+themeCycleBtn?.addEventListener("click", () => {
+  readerPrefs = { ...readerPrefs, theme: cycleReaderTheme(readerPrefs.theme) };
+  syncPrefsUi();
   saveReaderPrefs(readerPrefs);
 });
 
@@ -366,7 +400,7 @@ if (
       modeVerseBtn.setAttribute("aria-pressed", mode === "verse" ? "true" : "false");
       updateBookmarkButton();
 
-      activeMetaEl.textContent = `${entryLabel(nav, activeEntry)} · Hal. ${activeEntry.page}/${nav.pageCount} · Juz ${activeEntry.juz}/${nav.juzCount}`;
+      activeMetaEl.textContent = `${activeEntry.surah}:${activeEntry.ayah} · Hal. ${activeEntry.page} · Juz ${activeEntry.juz}`;
 
       const items = mode === "page" ? (nav.byPage.get(activeEntry.page) ?? [activeEntry]) : [activeEntry];
       const nodes: HTMLLIElement[] = [];
@@ -385,10 +419,14 @@ if (
       }
       verseListEl.replaceChildren(...nodes);
 
-      prevBtn.disabled = mode === "page" ? activeEntry.page <= 1 : activeEntry.index <= 0;
-      nextBtn.disabled = mode === "page"
+      const atStart = mode === "page" ? activeEntry.page <= 1 : activeEntry.index <= 0;
+      const atEnd = mode === "page"
         ? activeEntry.page >= nav.pageCount
         : activeEntry.index >= nav.entries.length - 1;
+      prevBtn.disabled = atStart;
+      nextBtn.disabled = atEnd;
+      if (quickPrevBtn) quickPrevBtn.disabled = atStart;
+      if (quickNextBtn) quickNextBtn.disabled = atEnd;
 
       if (scrollToActive) {
         const activeCard = verseListEl.querySelector<HTMLElement>('[data-active="true"]');
@@ -434,8 +472,12 @@ if (
       mode = "verse";
       updateView(true);
     };
-    prevBtn.onclick = () => goTo(mode === "page" ? stepPage(nav, activeEntry, -1) : stepVerse(nav, activeEntry, -1));
-    nextBtn.onclick = () => goTo(mode === "page" ? stepPage(nav, activeEntry, 1) : stepVerse(nav, activeEntry, 1));
+    const stepBackward = () => goTo(mode === "page" ? stepPage(nav, activeEntry, -1) : stepVerse(nav, activeEntry, -1));
+    const stepForward = () => goTo(mode === "page" ? stepPage(nav, activeEntry, 1) : stepVerse(nav, activeEntry, 1));
+    prevBtn.onclick = stepBackward;
+    nextBtn.onclick = stepForward;
+    if (quickPrevBtn) quickPrevBtn.onclick = stepBackward;
+    if (quickNextBtn) quickNextBtn.onclick = stepForward;
 
     const renderSearch = () => {
       const matches = searchSurahs(nav.suras, searchInput.value);

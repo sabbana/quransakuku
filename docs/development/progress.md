@@ -20,8 +20,8 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | Local Tanzil reader offline & library | Complete locally | 36 tests, SW shell-only check, `verifyPackBytes`, transpilation, PWA isolation, and owner-reported Brave E2E checks (points 1–7) | F02 completion and public release remain gated on reviewer + LPMQ |
 | Local Tanzil /perpustakaan | Complete locally | 39 tests, transpilation, SW shell-only list, PWA isolation, and owner-reported Brave E2E checks (points 1–7) | F02 completion and public release remain gated on reviewer + LPMQ |
 | Local Tanzil library backup | Complete locally | 44 tests, transpilation, SW shell-only list, PWA isolation, and owner-reported Brave E2E checks (points 1–7) | F02 completion and public release remain gated on reviewer + LPMQ |
-| Local Tanzil reader reading prefs & quick jump | Complete locally (browser check pending) | 47 tests, transpilation, SW shell-only list and PWA isolation | Restart active `reader:local` server and check theme contrast / font sizes / quick jump in Brave |
-| Local Tanzil Arabic verse search | Complete locally (browser check pending) | 50 tests, real-corpus benchmark (34.1 ms build / <3.2 ms query), SW shell-only list and PWA isolation | Restart active `reader:local` server and test **Cari ayat** in Brave |
+| Local Tanzil reader reading prefs & quick jump | Complete locally | 51 tests, transpilation, SW shell-only list, PWA isolation, and owner-reported Brave check for toolbar/A−A+/themes | Quick jump input not reported separately; F02 completion remains gated on reviewer + LPMQ |
+| Local Tanzil Arabic verse search | Complete locally | 51 tests, real-corpus benchmark (34.1 ms build / <3.2 ms query), SW shell-only list, PWA isolation, and owner-reported Brave check for **Cari ayat** | F02 completion and public release remain gated on reviewer + LPMQ |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
 
@@ -217,5 +217,13 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - Confirmed `.gitignore` excludes `.local-corpus/`, `.pre-f02/`, `node_modules/`, `.next/`, `out/`, `next-env.d.ts`, `*.tsbuildinfo`, and `.DS_Store`. Scanned staged files for common secret patterns (none found).
 - Created root commit `4ed3810` (`Initial local baseline: PWA shell, pre-F02 dummy and private Tanzil reader`, 96 files). No code changes or test re-runs in this step.
 - Next step: run manual Brave checks for the latest local Tanzil reader features (**Cari ayat**, themes, font sizes, quick jump), or review/decide D04 license and D01/D02 LPMQ letter.
+
+## Local Tanzil reader compact layout — 2026-12-31
+
+- Refactored `scripts/local-reader/index.html`, `reader.css`, and `reader.mts` to keep focus on Quran text: compact header, single-row sticky quick toolbar (`‹`, active ref/page/juz, `›`, `A−`, `A+`, theme cycle button, **Cari ayat**), and a collapsed-by-default `<details>` panel (**Navigasi lengkap & pengaturan**) holding offline download, surah/juz/page selectors, quick jump, full size/theme selects, reading mode, surah search, and bookmark/note/history buttons.
+- Added `stepArabicSize`, `cycleReaderTheme`, and `themeLabel` helpers in `scripts/local-reader/preferences.mts` with unit tests in `preferences.test.mts`.
+- On Node.js 26.13.1, `npm run lint` (60 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (51/51 tests), and `npm run corpus:verify -- --check` passed. Verified transpilation of `preferences.mts` and `reader.mts`.
+- Owner confirmed the compact layout looks good and manual Brave checks passed for the sticky quick toolbar, themes, `A−`/`A+`, and **Cari ayat** on 2026-12-31. Committed locally on branch `main`.
+- Next step: run a quick spot-check on `Lompat cepat` (`2:255`) or move on to pending project gates (D01/D02 LPMQ letter and reviewer, D04 license choice before public repo, or D03 audio source planning).
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.

@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  cycleReaderTheme,
   defaultReaderPrefs,
   parseReaderPrefs,
   prefsStorageKey,
   readReaderPrefs,
   saveReaderPrefs,
+  stepArabicSize,
+  themeLabel,
 } from "./preferences.mts";
 
 test("parseReaderPrefs validates theme and Arabic font size with safe defaults", () => {
@@ -41,4 +44,15 @@ test("reader preferences persist safely and tolerate blocked storage", () => {
   };
   assert.deepEqual(readReaderPrefs(blocked), defaultReaderPrefs);
   assert.doesNotThrow(() => saveReaderPrefs({ arabicSize: "xl", theme: "dark" }, blocked));
+});
+
+test("stepArabicSize and cycleReaderTheme respect boundaries and order", () => {
+  assert.equal(stepArabicSize("sm", -1), "sm");
+  assert.equal(stepArabicSize("sm", 1), "md");
+  assert.equal(stepArabicSize("lg", 1), "xl");
+  assert.equal(stepArabicSize("xl", 1), "xl");
+  assert.equal(cycleReaderTheme("light"), "sepia");
+  assert.equal(cycleReaderTheme("sepia"), "dark");
+  assert.equal(cycleReaderTheme("dark"), "light");
+  assert.equal(themeLabel("sepia"), "Sepia");
 });

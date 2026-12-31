@@ -83,7 +83,87 @@ body {
 .local-reader {
   max-width: 52rem;
   margin-inline: auto;
-  padding: 1.25rem 1rem 3rem;
+  padding: 0.9rem 1rem 3rem;
+}
+
+.subtitle-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.controls-shell {
+  margin-block-start: 0.75rem;
+}
+
+.quick-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.quick-step-group,
+.quick-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.quick-tools {
+  flex-wrap: wrap;
+}
+
+.icon-btn {
+  min-width: var(--tap);
+  padding: 0.35rem 0.55rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.compact-btn {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.controls-panel {
+  margin-block-start: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.controls-panel summary {
+  min-height: var(--tap);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.summary-hint {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.controls-panel-body {
+  padding: 0 0.9rem 0.9rem;
+  border-block-start: 1px solid var(--border);
 }
 
 .header-top {
@@ -125,6 +205,11 @@ h1 {
   margin: 0.15rem 0 0.5rem;
   font-size: 1.65rem;
   line-height: 1.2;
+}
+
+.compact-header h1 {
+  font-size: 1.35rem;
+  margin: 0.05rem 0 0;
 }
 
 h2 {
@@ -512,12 +597,14 @@ button:disabled {
 
 .active-meta {
   margin: 0;
-  font-size: 0.9rem;
-  color: var(--muted);
+  padding-inline: 0.25rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .reader-content {
-  margin-block-start: 1.25rem;
+  margin-block-start: 0.85rem;
 }
 
 .verse-list {
@@ -731,6 +818,29 @@ dialog::backdrop {
 @media (max-width: 40rem) {
   .control-grid {
     grid-template-columns: 1fr;
+  }
+
+  .quick-toolbar {
+    justify-content: stretch;
+  }
+
+  .quick-step-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .quick-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .quick-tools .compact-btn {
+    flex: 1;
+    padding-inline: 0.4rem;
+  }
+
+  .summary-hint {
+    display: none;
   }
 
   .library-filters {

@@ -9,86 +9,109 @@
 </head>
 <body>
   <main class="local-reader">
-    <header class="reader-header">
+    <header class="reader-header compact-header">
       <div class="header-top">
-        <div>
-          <p class="project">Qur’an Saku · Pratinjau Lokal (ADR 004)</p>
+        <div class="brand-block">
+          <p class="project">Qur’an Saku · Lokal (ADR 004)</p>
           <h1>Bacaan Arab (Tanzil)</h1>
         </div>
         <div class="header-actions">
           <a class="nav-link" href="/perpustakaan">Perpustakaan</a>
-          <button type="button" id="open-search" disabled>Cari surah</button>
-          <button type="button" id="open-verse-search" disabled>Cari ayat</button>
         </div>
       </div>
-      <p class="notice">
-        Khusus pengembangan lokal privat. Memuat teks Arab Uthmani v1.1 saja — terjemahan/tafsir LPMQ menunggu izin tertulis (D02). Belum untuk rilis publik.
-      </p>
-      <div class="offline-bar">
-        <p id="offline-status" class="status" role="status">Menyiapkan akses luring…</p>
-        <button type="button" id="download-offline" disabled>Unduh untuk luring</button>
-      </div>
+      <p class="subtitle-note">Arab Uthmani v1.1 saja · tanpa terjemahan/tafsir LPMQ (D02) · belum untuk rilis publik.</p>
       <p id="status" class="status" role="status">Memuat paket lokal Tanzil…</p>
     </header>
 
     <noscript><p>Aktifkan JavaScript untuk membuka reader lokal ini.</p></noscript>
 
-    <section id="controls" class="controls" aria-label="Navigasi bacaan" hidden>
-      <div class="control-grid">
-        <label>
-          <span>Surah</span>
-          <select id="surah-select"></select>
-        </label>
-        <label>
-          <span>Juz</span>
-          <select id="juz-select"></select>
-        </label>
-        <label>
-          <span>Halaman</span>
-          <select id="page-select"></select>
-        </label>
-      </div>
-      <form id="jump-form" class="jump-form" autocomplete="off">
-        <label for="jump-input">Lompat cepat (surah:ayat)</label>
-        <div class="jump-row">
-          <input type="text" id="jump-input" inputmode="text" placeholder="Contoh: 2:255 atau 36">
-          <button type="submit" id="jump-submit">Lompat</button>
+    <section id="controls" class="controls-shell" aria-label="Navigasi dan pengaturan bacaan" hidden>
+      <div class="quick-toolbar" role="toolbar" aria-label="Kontrol cepat">
+        <div class="quick-step-group">
+          <button type="button" id="quick-prev" class="icon-btn" aria-label="Sebelumnya">‹</button>
+          <p id="active-meta" class="active-meta" aria-live="polite"></p>
+          <button type="button" id="quick-next" class="icon-btn" aria-label="Berikutnya">›</button>
         </div>
-        <p id="jump-status" class="status" role="status"></p>
-      </form>
-      <div class="prefs-grid">
-        <label>
-          <span>Ukuran Arab</span>
-          <select id="arabic-size-select">
-            <option value="sm">Kecil</option>
-            <option value="md" selected>Normal</option>
-            <option value="lg">Besar</option>
-            <option value="xl">Sangat besar</option>
-          </select>
-        </label>
-        <label>
-          <span>Tema</span>
-          <select id="theme-select">
-            <option value="light" selected>Terang</option>
-            <option value="sepia">Sepia</option>
-            <option value="dark">Gelap</option>
-          </select>
-        </label>
+        <div class="quick-tools">
+          <button type="button" id="font-dec" class="compact-btn" aria-label="Perkecil ukuran Arab">A−</button>
+          <button type="button" id="font-inc" class="compact-btn" aria-label="Perbesar ukuran Arab">A+</button>
+          <button type="button" id="theme-cycle" class="compact-btn" aria-label="Ganti tema baca">Terang</button>
+          <button type="button" id="open-verse-search" class="compact-btn" disabled>Cari ayat</button>
+        </div>
       </div>
-      <div class="toolbar">
-        <fieldset class="mode-toggle" aria-label="Mode baca">
-          <button type="button" id="mode-page" aria-pressed="true">Per halaman</button>
-          <button type="button" id="mode-verse" aria-pressed="false">Per ayat</button>
-        </fieldset>
-        <p id="active-meta" class="active-meta" aria-live="polite"></p>
-      </div>
-      <div class="library-actions">
-        <button type="button" id="toggle-bookmark" aria-pressed="false">Tandai ayat</button>
-        <button type="button" id="open-bookmarks">Bookmark</button>
-        <button type="button" id="open-note">Catatan</button>
-        <button type="button" id="open-history">Riwayat</button>
-      </div>
-      <p id="library-feedback" class="status" role="status"></p>
+
+      <details id="controls-panel" class="controls-panel">
+        <summary>
+          <span>Navigasi lengkap &amp; pengaturan</span>
+          <span class="summary-hint">Surah, Juz, Halaman, Lompat, Luring, Catatan</span>
+        </summary>
+        <div class="controls-panel-body">
+          <div class="offline-bar">
+            <p id="offline-status" class="status" role="status">Menyiapkan akses luring…</p>
+            <button type="button" id="download-offline" disabled>Unduh untuk luring</button>
+          </div>
+
+          <div class="control-grid">
+            <label>
+              <span>Surah</span>
+              <select id="surah-select"></select>
+            </label>
+            <label>
+              <span>Juz</span>
+              <select id="juz-select"></select>
+            </label>
+            <label>
+              <span>Halaman</span>
+              <select id="page-select"></select>
+            </label>
+          </div>
+
+          <form id="jump-form" class="jump-form" autocomplete="off">
+            <label for="jump-input">Lompat cepat (surah:ayat)</label>
+            <div class="jump-row">
+              <input type="text" id="jump-input" inputmode="text" placeholder="Contoh: 2:255 atau 36">
+              <button type="submit" id="jump-submit">Lompat</button>
+            </div>
+            <p id="jump-status" class="status" role="status"></p>
+          </form>
+
+          <div class="prefs-grid">
+            <label>
+              <span>Ukuran Arab</span>
+              <select id="arabic-size-select">
+                <option value="sm">Kecil</option>
+                <option value="md" selected>Normal</option>
+                <option value="lg">Besar</option>
+                <option value="xl">Sangat besar</option>
+              </select>
+            </label>
+            <label>
+              <span>Tema</span>
+              <select id="theme-select">
+                <option value="light" selected>Terang</option>
+                <option value="sepia">Sepia</option>
+                <option value="dark">Gelap</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="toolbar">
+            <fieldset class="mode-toggle" aria-label="Mode baca">
+              <button type="button" id="mode-page" aria-pressed="true">Per halaman</button>
+              <button type="button" id="mode-verse" aria-pressed="false">Per ayat</button>
+            </fieldset>
+            <button type="button" id="open-search" disabled>Cari surah</button>
+          </div>
+
+          <div class="library-actions">
+            <button type="button" id="toggle-bookmark" aria-pressed="false">Tandai ayat</button>
+            <button type="button" id="open-bookmarks">Bookmark</button>
+            <button type="button" id="open-note">Catatan</button>
+            <button type="button" id="open-history">Riwayat</button>
+          </div>
+          <p id="library-feedback" class="status" role="status"></p>
+        </div>
+      </details>
     </section>
 
     <section id="reader-content" class="reader-content" aria-label="Teks Al-Qur’an" hidden>

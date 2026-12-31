@@ -4,9 +4,31 @@ export type ReaderPrefs = { arabicSize: ArabicSize; theme: ReaderTheme };
 
 export const prefsStorageKey = "quran-saku:local-reader:prefs";
 export const defaultReaderPrefs: ReaderPrefs = { arabicSize: "md", theme: "light" };
+export const arabicSizes: readonly ArabicSize[] = ["sm", "md", "lg", "xl"];
+export const readerThemes: readonly ReaderTheme[] = ["light", "sepia", "dark"];
 
-const validSizes = new Set<string>(["sm", "md", "lg", "xl"]);
-const validThemes = new Set<string>(["light", "sepia", "dark"]);
+const validSizes = new Set<string>(arabicSizes);
+const validThemes = new Set<string>(readerThemes);
+const themeLabels: Record<ReaderTheme, string> = {
+  light: "Terang",
+  sepia: "Sepia",
+  dark: "Gelap",
+};
+
+export function stepArabicSize(current: ArabicSize, delta: -1 | 1): ArabicSize {
+  const index = arabicSizes.indexOf(current);
+  const next = Math.max(0, Math.min(arabicSizes.length - 1, (index === -1 ? 1 : index) + delta));
+  return arabicSizes[next];
+}
+
+export function cycleReaderTheme(current: ReaderTheme): ReaderTheme {
+  const index = readerThemes.indexOf(current);
+  return readerThemes[(index + 1) % readerThemes.length];
+}
+
+export function themeLabel(theme: ReaderTheme): string {
+  return themeLabels[theme];
+}
 
 type PrefsStorage = Pick<Storage, "getItem" | "setItem">;
 
