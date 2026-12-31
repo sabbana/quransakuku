@@ -1,7 +1,7 @@
 # F06 Preparation — Cinematic timeline spec & Al-Anbiya 21:33 storyboard skeleton
 
 **Status:** Draft specification only. **No assets generated, no real audio timing, no tafsir claims, and no publication.**  
-**Depends on:** F04 (licensed recordings), D01/D02 (approved verse & translation text), D06 (qualified reviewer & sound policy), D07 (AI providers, asset rights & budget).
+**Depends on:** F04 (licensed recordings), D01/D02 (approved verse & translation text), D06 (qualified reviewer & sound policy), D07 (AI providers, asset rights & budget). See [d06-d07-f06-review-checklist.md](d06-d07-f06-review-checklist.md).
 
 This draft translates [cinematic-timeline.md](../architecture/cinematic-timeline.md), [visual-standard.md](../governance/visual-standard.md), [business-rules.md](../product/business-rules.md), and [content-policy.md](../governance/content-policy.md) into an implementation-ready technical spec and neutral storyboard skeleton for the proposed **Al-Anbiya `21:33`** proof of concept.
 

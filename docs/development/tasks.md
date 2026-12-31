@@ -23,9 +23,9 @@
 | Local F04 synthetic audio prototype | Exercise gapless playback, timing cues, qari switching and fallback on port 3002 | [ADR 006](../adr/006-f04-synthetic-audio-prototype.md) | two synthetic tracks with different durations, verse-preserving switch, unavailable fallback, unit tests and PWA isolation |
 | F02 | Corpus import and validation | F01,D01,D02 | [readiness checklist](f02-d01-d02-readiness-checklist.md) & [LPMQ draft](lpmq-offline-permission-request.md); checksums, edition counts/order, verified samples, provenance |
 | F03 | Reader and navigation | F02 | page/verse switch preserves verse; guest, RTL, search, keyboard tests |
-| F04 | Audio | F03,D03 | two licensed qari, pause/seek/switch, fallback tests |
+| F04 | Audio | F03,D03 | [D03 checklist](d03-qari-timing-checklist.md); two licensed qari, pause/seek/switch, fallback tests |
 | F05 | Offline and local library | F03 | airplane mode, atomic update, quota, bookmark/note tests |
-| F06 | Cinematic POC | F04,D06,D07 | [draft spec & storyboard skeleton](f06-anbiya-21-33-spec.md); approved 21:33 storyboard, actual timing, subtitle and reduced-motion tests |
+| F06 | Cinematic POC | F04,D06,D07 | [draft spec & storyboard skeleton](f06-anbiya-21-33-spec.md) & [D06/D07 checklist](d06-d07-f06-review-checklist.md); approved 21:33 storyboard, actual timing, subtitle and reduced-motion tests |
 | F07 | Learn and mapping | F02,D06 | reviewed reference content, range mapping, unavailable state |
 | F08 | Editorial studio | F06,F07 | RBAC, draft/review/publish/withdraw, audit and invalidation tests |
 | F09 | Pilot expansion | F08,D08 | approved pilot assets and licenses; no unreviewed public content |

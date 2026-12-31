@@ -329,4 +329,18 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - Owner populated sender details (`D.I. Yogyakarta`, `31 Desember 2026`, `Sabbana Azmi, S.Kom`, `Product Owner`, `sabbana.a7@gmail.com`), opted to mention the ADR 004 private local development copy and link `https://github.com/sabbana/quransakuku`, and kept `[Nomor telepon]` redacted out of Git history for privacy. Committed and pushed to `origin/main` (still **unsent**).
 - Next step: owner confirms official LPMQ submission channel, inserts phone number privately when sending, designates a qualified D01 reviewer, and logs reply references in `f02-d01-d02-readiness-checklist.md`.
 
+## D03 qari, rights & timing verification checklist — 2026-12-31
+
+- Added [d03-qari-timing-checklist.md](d03-qari-timing-checklist.md) (all candidates, permissions, and timings explicitly `Pending` / `Blocked`; **no audio downloaded**, **no permissions claimed**, **no assets generated**). Includes 5 neutral international Hafs *murattal* candidates + 2 blank Indonesian qari slots, per-recording rights evidence matrix (explicitly separated from `GNU AGPL-3.0`), Quran Foundation sync/mirror caveat, technical cue validation invariants, Basmala policy check, 8 mandatory human listening spot-checks (including `2:142`, `9:1`, `21:33`, `95:1`/`97:1`, and page `604`), and D03 sign-off + brief D06/D07 dependency pointer.
+- Linked from [d03-audio-proposal.md](d03-audio-proposal.md) and [tasks.md](tasks.md). No code changes.
+- Committed alongside the D06/D07 checklist docs and pushed to `origin/main`.
+- Next step: owner selects 2+ preferred Hafs candidates (international or Indonesian) and clarifies clearance route.
+
+## D06/D07 review checklist for POC Al-Anbiya 21:33 (F06) — 2026-12-31
+
+- Added [d06-d07-f06-review-checklist.md](d06-d07-f06-review-checklist.md) (all gates explicitly `Pending` / `Blocked`; **no assets generated**, **no tafsir claims**, **no invented prices/reviewers/approvals**). Covers D06 qualified independent reviewer & sound policy, 5-scene neutral storyboard review for Al-Anbiya `21:33` (including rotation-vs-orbit distinction, `Visualisasi tidak berskala`, BR06 exclusions, zero baked-in text, material-change invalidation, and BR05/BR10 withdrawal), D07 provider/rights/privacy/checksum matrix (separated from `GNU AGPL-3.0`), POC budget worksheet, technical/accessibility checks, and sign-off table.
+- Linked from [f06-anbiya-21-33-spec.md](f06-anbiya-21-33-spec.md) and [tasks.md](tasks.md). No code changes.
+- Committed alongside the D03 checklist docs and pushed to `origin/main`.
+- Next step: owner resolves the open decision gates as ready — D01/D02 (send LPMQ request & designate reviewer), D03 (choose 2+ Hafs reciters & verify rights/timing), D05 (hosting/CDN/budget), and D06/D07 (reviewers, sound policy, visual provider & POC budget).
+
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.

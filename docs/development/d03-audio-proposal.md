@@ -1,6 +1,6 @@
 # D03 — Audio qari, licensing/offline terms, and verse-timing proposal
 
-**Status:** Proposal only. Pending owner decision and written per-reciter rights evidence. No audio downloaded or imported.  
+**Status:** Proposal only (`gapless + timing JSON` selected; synthetic local prototype approved in [ADR 006](../adr/006-f04-synthetic-audio-prototype.md)). Pending owner decision and written per-reciter rights evidence — see [d03-qari-timing-checklist.md](d03-qari-timing-checklist.md). No real audio downloaded or imported.  
 **Reviewed:** 2026-12-31
 
 ## Requirements & constraints
