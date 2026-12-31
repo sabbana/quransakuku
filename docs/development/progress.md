@@ -28,6 +28,7 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | Design System Harness v1.0 — Milestone B | Complete locally | Responsive `AppShell` (mobile bottom thumb-zone nav + desktop left rail), `/`, `/explore`, `/library`, `/settings` with live `ThemePicker`, offline SW route precache, 67 tests, `out/` isolated, owner-reported Brave visual check passed | None (D08 final brand/logo/UI font confirmation remains pending) |
 | Design System Harness v1.0 — Milestone C | Complete locally | Shared `/tokens.css` served to local Tanzil reader (`3002`), 6 themes × `light`/`dark`/`system` with legacy migration, zero hardcoded colors in `reader.css`, 68 tests, live HTTP + SW smoke checks, `out/` isolated, owner-reported Brave visual check passed | None (F02/D01/D02/D03 gates remain pending before public content) |
 | D04 code license & contribution policy | Complete | [ADR 005](../adr/005-d04-agpl-license.md), verbatim [LICENSE](../../LICENSE) (AGPL-3.0), [CONTRIBUTING.md](../../CONTRIBUTING.md) (DCO, security contact) | None |
+| D05 target hosting & CDN architecture | Target approved (no provisioning yet) | [ADR 007](../adr/007-d05-static-hosting-and-r2-cdn.md) & [d05-hosting-cdn-proposal.md](d05-hosting-cdn-proposal.md) — Cloudflare Pages + R2, `*.pages.dev`, `$0` target + billing alert, DB deferred to F08 | Billing account holder, pre-provisioning verification, and D01/D02/D03 content gates |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
 
@@ -342,5 +343,12 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - Linked from [f06-anbiya-21-33-spec.md](f06-anbiya-21-33-spec.md) and [tasks.md](tasks.md). No code changes.
 - Committed alongside the D03 checklist docs and pushed to `origin/main`.
 - Next step: owner resolves the open decision gates as ready — D01/D02 (send LPMQ request & designate reviewer), D03 (choose 2+ Hafs reciters & verify rights/timing), D05 (hosting/CDN/budget), and D06/D07 (reviewers, sound policy, visual provider & POC budget).
+
+## D05 hosting, CDN & low/zero-cost proposal — 2026-12-31
+
+- Verified current official free-tier limits & egress terms (2026-12-31) across **Cloudflare Pages**, **GitHub Pages**, **Vercel Hobby**, **Cloudflare R2** (`10 GB` Standard, `1M` Class A, `10M` Class B, `$0` egress; `$0.0185/GB-month` for new pay-as-you-go subscriptions effective Jan 1, 2027), **Neon Free** (`1 GB`, `100 CU-hours/mo`, scale-to-zero `5 min`), and **Supabase Free** (`500 MB`, 7-day auto-pause).
+- Added [d05-hosting-cdn-proposal.md](d05-hosting-cdn-proposal.md) recommending static-first **Cloudflare Pages + Cloudflare R2** for F02–F06 (`$0/mo` with `*.pages.dev` inside free tier, plus optional custom domain) and deferring Postgres/backend until F08, with security/cost-control checklist and open owner decisions. **No infrastructure provisioned, no accounts linked, no deployment.**
+- Owner approved the recommended D05 target bundle on 2026-12-31, recorded in [ADR 007](../adr/007-d05-static-hosting-and-r2-cdn.md) (Cloudflare Pages + R2, `*.pages.dev` first, `$0` target + mandatory billing alert, DB/backend deferred to F08). Updated [decisions.md](../decisions.md) and proposal status. Committed and pushed to `origin/main`.
+- Next step: proceed with external gates when ready (D01/D02 LPMQ submission & reviewer, D03 2+ Hafs qari & rights/timing, D06/D07 reviewer/sound policy/visual provider/POC budget), or prepare static security headers (`_headers`) & manifest caching config for Cloudflare Pages.
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.
