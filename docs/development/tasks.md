@@ -20,6 +20,7 @@
 | Local Tanzil library backup | Add JSON export, import and per-item conflict preview to /perpustakaan on port 3002 | Local Tanzil /perpustakaan | validated backup format, per-item conflict choices, live retention counts, reconfirmation reset on local change, unit tests and PWA isolation |
 | Local Tanzil reader reading prefs & quick jump | Add Arabic font size, light/sepia/dark themes and `surah:ayah` jump on port 3002 | Local Tanzil reader | persisted validated prefs across `/` and `/perpustakaan`, jump validation, unit tests and PWA isolation |
 | Local Tanzil Arabic verse search | Add derived Arabic search (toggle harakat/tashkeel) on port 3002 without mutating canonical text | Local Tanzil reader | dual dagger-alif search index, exact mode toggle, verbatim display, unit tests and PWA isolation |
+| Local F04 synthetic audio prototype | Exercise gapless playback, timing cues, qari switching and fallback on port 3002 | [ADR 006](../adr/006-f04-synthetic-audio-prototype.md) | two synthetic tracks with different durations, verse-preserving switch, unavailable fallback, unit tests and PWA isolation |
 | F02 | Corpus import and validation | F01,D01,D02 | checksums, edition counts/order, verified samples, provenance |
 | F03 | Reader and navigation | F02 | page/verse switch preserves verse; guest, RTL, search, keyboard tests |
 | F04 | Audio | F03,D03 | two licensed qari, pause/seek/switch, fallback tests |

@@ -22,6 +22,7 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | Local Tanzil library backup | Complete locally | 44 tests, transpilation, SW shell-only list, PWA isolation, and owner-reported Brave E2E checks (points 1–7) | F02 completion and public release remain gated on reviewer + LPMQ |
 | Local Tanzil reader reading prefs & quick jump | Complete locally | 51 tests, transpilation, SW shell-only list, PWA isolation, and owner-reported Brave check for toolbar/A−A+/themes | Quick jump input not reported separately; F02 completion remains gated on reviewer + LPMQ |
 | Local Tanzil Arabic verse search | Complete locally | 51 tests, real-corpus benchmark (34.1 ms build / <3.2 ms query), SW shell-only list, PWA isolation, and owner-reported Brave check for **Cari ayat** | F02 completion and public release remain gated on reviewer + LPMQ |
+| D03 audio proposal | Format chosen (real qari rights pending) | [d03-audio-proposal.md](d03-audio-proposal.md) & [ADR 006](../adr/006-f04-synthetic-audio-prototype.md) — gapless + timing JSON selected; synthetic local prototype approved | 2+ real Hafs reciters, per-reciter offline rights evidence, and human timing verification |
 | D04 code license & contribution policy | Complete | [ADR 005](../adr/005-d04-agpl-license.md), verbatim [LICENSE](../../LICENSE) (AGPL-3.0), [CONTRIBUTING.md](../../CONTRIBUTING.md) (DCO, security contact) | None |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
@@ -254,5 +255,12 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - On Node.js 26.13.1, `npm run lint` (61 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (56/56 tests), and `npm run corpus:verify -- --check` passed. Verified transpilation and SW shell precache (`6` `/fonts/*` routes included, no corpus pack).
 - Owner approved the UI/UX polish and self-hosted OFL Arabic fonts in Brave on 2026-12-31. Committed and pushed to `origin/main`.
 - Next step: research and draft the D03 proposal (qari audio sources, offline licensing, and ayah timing sources) before F04.
+
+## D03 audio & timing proposal — 2026-12-31
+
+- Researched official terms and technical capabilities across five ecosystems (Quran Foundation API / Content Sync, AlQuran Cloud / Islamic Network CDN, MP3Quran API v3 + `ayat_timing`, EveryAyah, and QUL by Tarteel). No audio files downloaded or imported.
+- Wrote `docs/development/d03-audio-proposal.md` comparing audio granularities (ayah-by-ayah vs surah gapless + timing JSON), offline/redistribution constraints, underlying reciter copyright realities, timing verification requirements (including Basmala and Al-Anbiya `21:33` for F06), and open owner decisions. Linked in `docs/decisions.md`.
+- No code changes in this research step; run `npm run lint` and check `git status`.
+- Next step: owner chooses 2+ Hafs reciters, audio format, clearance route, and whether to prototype F04 player/switch/fallback logic with synthetic local audio fixtures first.
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.
