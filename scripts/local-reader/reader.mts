@@ -1,4 +1,5 @@
 import { buildArabicSearchIndex, searchArabicVerses } from "./arabic-search.mts";
+import { setupAudioPanel } from "./audio-panel.mts";
 import {
   type Entry,
   type LocalPack,
@@ -400,6 +401,8 @@ if (
       });
     };
 
+    let syncAudio: ((entry: Entry) => void) | undefined;
+
     const updateView = (scrollToActive = false) => {
       surahSelect.value = String(activeEntry.surah);
       juzSelect.value = String(activeEntry.juz);
@@ -407,6 +410,7 @@ if (
       modePageBtn.setAttribute("aria-pressed", mode === "page" ? "true" : "false");
       modeVerseBtn.setAttribute("aria-pressed", mode === "verse" ? "true" : "false");
       updateBookmarkButton();
+      syncAudio?.(activeEntry);
 
       activeMetaEl.textContent = `${activeEntry.surah}:${activeEntry.ayah} · Hal. ${activeEntry.page} · Juz ${activeEntry.juz}`;
 
@@ -788,6 +792,14 @@ if (
     contentEl.hidden = false;
     attributionEl.hidden = false;
     openSearchBtn.disabled = false;
+    const audioPanel = await setupAudioPanel(nav, {
+      getActiveEntry: () => activeEntry,
+      onActiveAyahChange: (entry) => {
+        activeEntry = entry;
+        updateView(true);
+      },
+    });
+    syncAudio = audioPanel.syncWithEntry;
     if (linked?.openNote) {
       await openNoteEditor();
     }

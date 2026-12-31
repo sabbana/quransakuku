@@ -123,6 +123,26 @@
       </details>
     </section>
 
+    <section id="audio-bar" class="audio-bar" aria-label="Prototipe audio F04" hidden>
+      <p id="audio-notice" class="audio-badge"></p>
+      <div id="audio-controls" class="audio-controls">
+        <div class="audio-top-row">
+          <button type="button" id="audio-play" class="primary" aria-pressed="false">Putar</button>
+          <label class="audio-qari-label">
+            <span class="sr-only">Pilih track fixture</span>
+            <select id="audio-qari"></select>
+          </label>
+          <span id="audio-time" class="audio-time">0:00 / 0:00</span>
+        </div>
+        <label class="audio-seek-label">
+          <span class="sr-only">Posisi audio</span>
+          <input type="range" id="audio-seek" min="0" max="1000" step="10" value="0">
+        </label>
+        <p id="audio-status" class="status" role="status"></p>
+      </div>
+      <p id="audio-unavailable" class="status" hidden></p>
+    </section>
+
     <section id="reader-content" class="reader-content" aria-label="Teks Al-Qur’an" hidden>
       <ol id="verse-list" class="verse-list"></ol>
       <nav class="step-nav" aria-label="Perpindahan halaman atau ayat">

@@ -23,6 +23,7 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | Local Tanzil reader reading prefs & quick jump | Complete locally | 51 tests, transpilation, SW shell-only list, PWA isolation, and owner-reported Brave check for toolbar/A−A+/themes | Quick jump input not reported separately; F02 completion remains gated on reviewer + LPMQ |
 | Local Tanzil Arabic verse search | Complete locally | 51 tests, real-corpus benchmark (34.1 ms build / <3.2 ms query), SW shell-only list, PWA isolation, and owner-reported Brave check for **Cari ayat** | F02 completion and public release remain gated on reviewer + LPMQ |
 | D03 audio proposal | Format chosen (real qari rights pending) | [d03-audio-proposal.md](d03-audio-proposal.md) & [ADR 006](../adr/006-f04-synthetic-audio-prototype.md) — gapless + timing JSON selected; synthetic local prototype approved | 2+ real Hafs reciters, per-reciter offline rights evidence, and human timing verification |
+| Local F04 synthetic audio prototype | Complete locally | 60 tests, two deterministic PCM WAV fixtures (`11.68 s` & `18.14 s`) with HTTP Range support, SW exclusion, PWA isolation, and owner-reported Brave checks (play/pause, seek, A↔B verse-preserving switch, fallback) | Real Hafs reciters, per-reciter offline rights, and human timing verification (D03) |
 | D04 code license & contribution policy | Complete | [ADR 005](../adr/005-d04-agpl-license.md), verbatim [LICENSE](../../LICENSE) (AGPL-3.0), [CONTRIBUTING.md](../../CONTRIBUTING.md) (DCO, security contact) | None |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
@@ -262,5 +263,14 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - Wrote `docs/development/d03-audio-proposal.md` comparing audio granularities (ayah-by-ayah vs surah gapless + timing JSON), offline/redistribution constraints, underlying reciter copyright realities, timing verification requirements (including Basmala and Al-Anbiya `21:33` for F06), and open owner decisions. Linked in `docs/decisions.md`.
 - No code changes in this research step; run `npm run lint` and check `git status`.
 - Next step: owner chooses 2+ Hafs reciters, audio format, clearance route, and whether to prototype F04 player/switch/fallback logic with synthetic local audio fixtures first.
+
+## Local F04 synthetic audio prototype — 2026-12-31
+
+- Committed D03 proposal + [ADR 006](../adr/006-f04-synthetic-audio-prototype.md) as `4bc1e9c` on local branch `main`.
+- Added `scripts/local-reader/audio.mts` (cue validator, `cueForTime`, `timeForAyah`, `resolveTrackSwitchTime`, `formatDurationMs`), `scripts/local-reader/audio-fixtures.mts` (in-memory deterministic 16-bit mono PCM WAV generator producing two distinct-tempo synthetic test signals for Surah 1 Al-Fatihah: `fixture-qari-a` `11,680 ms / 186,924 B`, `fixture-qari-b` `18,140 ms / 290,284 B`, zero binary bloat in Git), `scripts/local-reader/audio-panel.mts`, and `scripts/local-reader/audio.test.mts`.
+- Wired `#audio-bar` into `index.html`, `reader.css`, `reader.mts`, and `serve.mts` (HTTP `Range` `206` support for smooth audio seeking; `/audio-manifest.json` and `/audio/*.wav` excluded from SW shell precache). Added isolation assertions in `scripts/shell.test.mjs`. Clearly labeled in the UI as synthetic test signals — not authentic qari recitation.
+- On Node.js 26.13.1, `npm run lint` (65 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (60/60 tests), and `npm run corpus:verify -- --check` passed. Verified transpilation of `audio.mts`, `audio-panel.mts`, and `reader.mts`, and SW exclusion of audio binaries.
+- Owner verified play/pause, scrubber seeking, verse-preserving switching between `Fixture A` and `Fixture B`, and unavailable fallback on Surah 2+ in Brave on 2026-12-31. Committed and pushed to `origin/main`.
+- Next step: proceed with D03 real Hafs reciter selection & per-reciter rights clearance, D01/D02 LPMQ letter & reviewer, or D06/D07 preparation for the Al-Anbiya `21:33` cinematic POC (F06).
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.
