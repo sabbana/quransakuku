@@ -26,3 +26,50 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Mandatory UI/UX Design Compliance
+
+Before implementing or modifying any user interface:
+
+1. Read all relevant documentation under
+   `docs/design-system/` (including `Quran_Saku_Design_System.md`,
+   `design-principles.md`, `tokens.md`, `component-guidelines.md`,
+   and `screen-specifications.md`).
+
+2. Inspect the design references under
+   `docs/design-system/references/` (e.g., `Quran_Saku_UI_Prototype.html`)
+   as visual reference only — never copy prototype inline styles or
+   embedded reference images into production code.
+
+3. Follow the instructions in
+   `.agents/skills/ui-ux-design/SKILL.md` when implementing UI, and
+   `.agents/skills/design-system-review/SKILL.md` when reviewing UI.
+
+4. Reuse existing shared UI components before
+   creating new components.
+
+5. Use semantic design tokens for colors,
+   typography, spacing, borders, and shadows.
+
+6. Never hardcode theme-specific colors inside
+   application components.
+
+7. Preserve mobile-first responsive design,
+   RTL support, accessibility, and Quran integrity.
+
+8. Do not introduce new visual patterns without
+   documenting the reason.
+
+9. Avoid generic AI-generated UI patterns,
+   excessive cards, gradients, decorative badges,
+   unnecessary headings, and visual clutter.
+
+10. Verify the implementation against
+    `docs/design-system/ui-acceptance-criteria.md`.
+
+11. Capture screenshots and perform visual
+    review before marking a UI task complete.
+
+12. If requirements conflict with the approved
+    design system, ask the project owner before
+    making significant design changes.

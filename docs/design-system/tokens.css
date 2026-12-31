@@ -1,0 +1,424 @@
+/* ==========================================================================
+   Qur’an Saku — Semantic Design Tokens (v1.0 — Milestone A; D08 Pending Final Brand)
+   Canonical source mirrored verbatim to app/styles/tokens.css.
+   Verified by scripts/design-system.test.mts (180/180 WCAG 2.2 AA pairs).
+
+   Themes (6 proposed options × Light & Dark = 12 WCAG 2.2 AA palettes):
+     - sakinah          (default proposed — warm paper & calm forest green)
+     - sandstone        (warm earth & terracotta)
+     - olive-garden     (muted olive & parchment)
+     - ocean-mist       (cool calm coastal slate & teal)
+     - pearl-mauve      (soft pearl & muted plum)
+     - midnight-emerald (dark-first deep emerald with light complement)
+
+   Contract:
+     - Components MUST consume semantic tokens only — zero hardcoded hex colors.
+     - Set data-theme="<theme-id>" and data-color-mode="light|dark|system" on <html>.
+     - Set data-arabic-size="sm|md|lg|xl" and data-arabic-font="amiri|scheherazade|noto|system" on <html>.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* 4 px-based spacing scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* Semantic UI type scale (rem) */
+  --type-display: clamp(1.5rem, 3.6vw, 2rem);
+  --type-section: 1.375rem;  /* 22px */
+  --type-heading: 1.0625rem; /* 17px */
+  --type-body: 1rem;         /* 16px */
+  --type-ui: 0.875rem;       /* 14px */
+  --type-small: 0.8125rem;   /* 13px */
+  --type-micro: 0.75rem;     /* 12px floor */
+
+  /* Reading leading */
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+
+  /* Arabic reading scale (user-adjustable) */
+  --arabic-size: clamp(1.875rem, 4.8vw, 2.5rem); /* 30–40px */
+  --arabic-leading: 2.1;
+
+  /* Font stacks (OFL self-hosted Arabic preferred; UI font D08 pending) */
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-arabic: "QS Amiri", "Amiri", "Geeza Pro", serif;
+
+  /* Radii */
+  --radius-sm: 0.5rem;   /* 8px — controls */
+  --radius: 0.75rem;     /* 12px — cards */
+  --radius-lg: 1.125rem; /* 18px — media & sheets */
+  --radius-pill: 9999px;
+
+  /* Touch targets & layout bounds */
+  --tap: 48px;
+  --reader-max-width: 47.5rem; /* 760px */
+  --rail-width: 14.25rem;      /* 228px */
+  --aside-width: 17.5rem;      /* 280px */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Layering */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-nav: 20;
+  --z-overlay: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+
+  /* Motion */
+  --motion-fast: 140ms;
+  --motion-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Default semantic palette: Sakinah (Light) */
+  --canvas: #F7F6F0;
+  --surface: #FFFFFF;
+  --surface-muted: #E8F0E9;
+  --surface-elevated: rgb(255 255 255 / 92%);
+  --ink: #1D3029;
+  --ink-secondary: #4E6056;
+  --border: #D4DDD5;
+  --border-strong: #B1BEB3;
+  --primary: #205B49;
+  --primary-hover: #184739;
+  --on-primary: #FFFFFF;
+  --accent: #7E5825;
+  --accent-bg: #F5ECD9;
+  --accent-border: #D6C29B;
+  --danger: #9B2430;
+  --danger-bg: #FCECEE;
+  --danger-border: #E0B2B8;
+  --success: #1B573E;
+  --success-bg: #E6F3EB;
+  --focus-ring: var(--primary);
+  --backdrop: rgb(29 48 41 / 52%);
+  --shadow-sm: 0 1px 2px rgb(29 48 41 / 6%), 0 2px 8px rgb(29 48 41 / 4%);
+  --shadow-md: 0 10px 28px rgb(29 48 41 / 12%);
+  --shadow-bar: 0 -4px 18px rgb(29 48 41 / 10%);
+}
+
+/* ---------- Arabic Font & Size Preferences ---------- */
+
+:root[data-arabic-font="scheherazade"] {
+  --font-arabic: "QS Scheherazade New", "Scheherazade New", "Geeza Pro", serif;
+}
+
+:root[data-arabic-font="noto"] {
+  --font-arabic: "QS Noto Naskh Arabic", "Noto Naskh Arabic", "Geeza Pro", serif;
+}
+
+:root[data-arabic-font="system"] {
+  --font-arabic: "Traditional Arabic", "Geeza Pro", "SF Arabic", serif;
+}
+
+:root[data-arabic-size="sm"] {
+  --arabic-size: clamp(1.5rem, 3.8vw, 1.875rem);
+  --arabic-leading: 1.95;
+}
+
+:root[data-arabic-size="lg"] {
+  --arabic-size: clamp(2.125rem, 5.4vw, 2.75rem);
+  --arabic-leading: 2.2;
+}
+
+:root[data-arabic-size="xl"] {
+  --arabic-size: clamp(2.375rem, 6vw, 3rem);
+  --arabic-leading: 2.25;
+}
+
+/* ---------- 1. Sakinah (Dark) ---------- */
+:root[data-theme="sakinah"][data-color-mode="dark"] {
+  color-scheme: dark;
+  --canvas: #111C19;
+  --surface: #192824;
+  --surface-muted: #243830;
+  --surface-elevated: rgb(25 40 36 / 92%);
+  --ink: #E8F0EA;
+  --ink-secondary: #A9BBB0;
+  --border: #344A40;
+  --border-strong: #4C665A;
+  --primary: #9AD4B6;
+  --primary-hover: #B1E0C7;
+  --on-primary: #11251C;
+  --accent: #E5C27D;
+  --accent-bg: #2B2518;
+  --accent-border: #5E5032;
+  --danger: #FFB0BA;
+  --danger-bg: #351D21;
+  --danger-border: #6E3942;
+  --success: #96DEB8;
+  --success-bg: #1A3026;
+  --backdrop: rgb(0 0 0 / 70%);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 28%);
+  --shadow-md: 0 12px 30px rgb(0 0 0 / 44%);
+  --shadow-bar: 0 -6px 20px rgb(0 0 0 / 46%);
+}
+
+/* ---------- 2. Sandstone (Light / Dark) ---------- */
+:root[data-theme="sandstone"] {
+  color-scheme: light;
+  --canvas: #F5EFE4;
+  --surface: #FCF9F2;
+  --surface-muted: #EAE0CE;
+  --surface-elevated: rgb(252 249 242 / 93%);
+  --ink: #2B2118;
+  --ink-secondary: #5C4C3C;
+  --border: #D5C7B0;
+  --border-strong: #B6A385;
+  --primary: #6E4427;
+  --primary-hover: #57351D;
+  --on-primary: #FFFFFF;
+  --accent: #7C531E;
+  --accent-bg: #F0E3CA;
+  --accent-border: #CEB890;
+  --danger: #962A24;
+  --danger-bg: #F9E9E6;
+  --danger-border: #DCADA5;
+  --success: #2A5A3E;
+  --success-bg: #E5EFE7;
+  --backdrop: rgb(43 33 24 / 56%);
+}
+
+:root[data-theme="sandstone"][data-color-mode="dark"] {
+  color-scheme: dark;
+  --canvas: #181410;
+  --surface: #231D17;
+  --surface-muted: #312820;
+  --surface-elevated: rgb(35 29 23 / 93%);
+  --ink: #F2EAE0;
+  --ink-secondary: #BFB09F;
+  --border: #463A2F;
+  --border-strong: #5E4E3F;
+  --primary: #E0B289;
+  --primary-hover: #EAC4A3;
+  --on-primary: #26180C;
+  --accent: #E7C582;
+  --accent-bg: #2F2619;
+  --accent-border: #615035;
+  --danger: #F7A8A0;
+  --danger-bg: #36201D;
+  --danger-border: #6E3E38;
+  --success: #98D4AC;
+  --success-bg: #1E2E23;
+  --backdrop: rgb(0 0 0 / 72%);
+}
+
+/* ---------- 3. Olive Garden (Light / Dark) ---------- */
+:root[data-theme="olive-garden"] {
+  color-scheme: light;
+  --canvas: #F4F4EC;
+  --surface: #FCFCF7;
+  --surface-muted: #E5E7D7;
+  --surface-elevated: rgb(252 252 247 / 93%);
+  --ink: #23281C;
+  --ink-secondary: #525945;
+  --border: #CED2BE;
+  --border-strong: #ACB396;
+  --primary: #4A5D23;
+  --primary-hover: #3A491B;
+  --on-primary: #FFFFFF;
+  --accent: #7A5820;
+  --accent-bg: #EFE8D0;
+  --accent-border: #CCC19B;
+  --danger: #9A2C2C;
+  --danger-bg: #FBECEB;
+  --danger-border: #DDB0AE;
+  --success: #2E5B2E;
+  --success-bg: #E7F0E4;
+  --backdrop: rgb(35 40 28 / 55%);
+}
+
+:root[data-theme="olive-garden"][data-color-mode="dark"] {
+  color-scheme: dark;
+  --canvas: #141711;
+  --surface: #1D2219;
+  --surface-muted: #293022;
+  --surface-elevated: rgb(29 34 25 / 93%);
+  --ink: #EAECE3;
+  --ink-secondary: #B3BAA7;
+  --border: #3E4634;
+  --border-strong: #556047;
+  --primary: #B7CE82;
+  --primary-hover: #C8DA9D;
+  --on-primary: #1B240B;
+  --accent: #E2C17A;
+  --accent-bg: #2C2718;
+  --accent-border: #5E5232;
+  --danger: #F5AAAA;
+  --danger-bg: #351F1F;
+  --danger-border: #6B3C3C;
+  --success: #9DD69D;
+  --success-bg: #1E2E1D;
+  --backdrop: rgb(0 0 0 / 72%);
+}
+
+/* ---------- 4. Ocean Mist (Light / Dark) ---------- */
+:root[data-theme="ocean-mist"] {
+  color-scheme: light;
+  --canvas: #F1F5F7;
+  --surface: #FAFCFD;
+  --surface-muted: #E0EBF0;
+  --surface-elevated: rgb(250 252 253 / 93%);
+  --ink: #16262E;
+  --ink-secondary: #455B66;
+  --border: #C8D7DE;
+  --border-strong: #A1BAC5;
+  --primary: #1B5A70;
+  --primary-hover: #144557;
+  --on-primary: #FFFFFF;
+  --accent: #7D5621;
+  --accent-bg: #F3EBD8;
+  --accent-border: #D1C29D;
+  --danger: #9B2635;
+  --danger-bg: #FCECEF;
+  --danger-border: #DEB1B8;
+  --success: #1B5946;
+  --success-bg: #E3F2EC;
+  --backdrop: rgb(22 38 46 / 55%);
+}
+
+:root[data-theme="ocean-mist"][data-color-mode="dark"] {
+  color-scheme: dark;
+  --canvas: #0F181D;
+  --surface: #16242B;
+  --surface-muted: #20333D;
+  --surface-elevated: rgb(22 36 43 / 93%);
+  --ink: #E6EFF3;
+  --ink-secondary: #A5BAC4;
+  --border: #2F4652;
+  --border-strong: #466373;
+  --primary: #88CAE0;
+  --primary-hover: #A3D6E7;
+  --on-primary: #0B222C;
+  --accent: #E4C17C;
+  --accent-bg: #2A2518;
+  --accent-border: #5C5032;
+  --danger: #F9ACB6;
+  --danger-bg: #361E23;
+  --danger-border: #6D3A45;
+  --success: #8FD9BF;
+  --success-bg: #162F29;
+  --backdrop: rgb(0 0 0 / 72%);
+}
+
+/* ---------- 5. Pearl & Mauve (Light / Dark) ---------- */
+:root[data-theme="pearl-mauve"] {
+  color-scheme: light;
+  --canvas: #F6F3F5;
+  --surface: #FDFBFC;
+  --surface-muted: #ECE5EA;
+  --surface-elevated: rgb(253 251 252 / 93%);
+  --ink: #2A1F28;
+  --ink-secondary: #5E4D5B;
+  --border: #D8CDD6;
+  --border-strong: #B8A7B5;
+  --primary: #6B3D5E;
+  --primary-hover: #542F4A;
+  --on-primary: #FFFFFF;
+  --accent: #7E5424;
+  --accent-bg: #F2E8D8;
+  --accent-border: #D0BE9E;
+  --danger: #9C2438;
+  --danger-bg: #FCEBF0;
+  --danger-border: #DEB0BA;
+  --success: #235942;
+  --success-bg: #E6F2EC;
+  --backdrop: rgb(42 31 40 / 55%);
+}
+
+:root[data-theme="pearl-mauve"][data-color-mode="dark"] {
+  color-scheme: dark;
+  --canvas: #181317;
+  --surface: #241C22;
+  --surface-muted: #332830;
+  --surface-elevated: rgb(36 28 34 / 93%);
+  --ink: #F2EBF0;
+  --ink-secondary: #C2B1BE;
+  --border: #483A45;
+  --border-strong: #624F5E;
+  --primary: #D8A8C9;
+  --primary-hover: #E3BED7;
+  --on-primary: #281322;
+  --accent: #E5C282;
+  --accent-bg: #2E251A;
+  --accent-border: #605036;
+  --danger: #F9A8B8;
+  --danger-bg: #381D26;
+  --danger-border: #6F384A;
+  --success: #96D9B8;
+  --success-bg: #1B2E26;
+  --backdrop: rgb(0 0 0 / 72%);
+}
+
+/* ---------- 6. Midnight Emerald (Dark-first / Light complement) ---------- */
+:root[data-theme="midnight-emerald"] {
+  color-scheme: dark;
+  --canvas: #0A1412;
+  --surface: #10201C;
+  --surface-muted: #172E28;
+  --surface-elevated: rgb(16 32 28 / 93%);
+  --ink: #E6F3EE;
+  --ink-secondary: #9DBDB2;
+  --border: #26453D;
+  --border-strong: #396257;
+  --primary: #5FD1A4;
+  --primary-hover: #7EDCB7;
+  --on-primary: #061E16;
+  --accent: #E3C174;
+  --accent-bg: #242115;
+  --accent-border: #554C2E;
+  --danger: #FFA9B4;
+  --danger-bg: #321B20;
+  --danger-border: #683742;
+  --success: #7CE0B5;
+  --success-bg: #122E25;
+  --backdrop: rgb(0 0 0 / 76%);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 34%);
+  --shadow-md: 0 12px 32px rgb(0 0 0 / 50%);
+  --shadow-bar: 0 -6px 22px rgb(0 0 0 / 52%);
+}
+
+:root[data-theme="midnight-emerald"][data-color-mode="light"] {
+  color-scheme: light;
+  --canvas: #F1F6F4;
+  --surface: #FAFDFB;
+  --surface-muted: #DFECE7;
+  --surface-elevated: rgb(250 253 251 / 93%);
+  --ink: #10241E;
+  --ink-secondary: #3E5A51;
+  --border: #C2D6CE;
+  --border-strong: #99B7AC;
+  --primary: #0F5C46;
+  --primary-hover: #0B4736;
+  --on-primary: #FFFFFF;
+  --accent: #7C561E;
+  --accent-bg: #F1E9D4;
+  --accent-border: #CBBF99;
+  --danger: #9A2333;
+  --danger-bg: #FCECEE;
+  --danger-border: #D9ACB2;
+  --success: #145C43;
+  --success-bg: #E2F2EB;
+  --backdrop: rgb(16 36 30 / 56%);
+}
+
+/* ---------- Reduced Motion Safeguard ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}

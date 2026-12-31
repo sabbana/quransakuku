@@ -25,7 +25,7 @@
 | F03 | Reader and navigation | F02 | page/verse switch preserves verse; guest, RTL, search, keyboard tests |
 | F04 | Audio | F03,D03 | two licensed qari, pause/seek/switch, fallback tests |
 | F05 | Offline and local library | F03 | airplane mode, atomic update, quota, bookmark/note tests |
-| F06 | Cinematic POC | F04,D06,D07 | approved 21:33 storyboard, actual timing, subtitle and reduced-motion tests |
+| F06 | Cinematic POC | F04,D06,D07 | [draft spec & storyboard skeleton](f06-anbiya-21-33-spec.md); approved 21:33 storyboard, actual timing, subtitle and reduced-motion tests |
 | F07 | Learn and mapping | F02,D06 | reviewed reference content, range mapping, unavailable state |
 | F08 | Editorial studio | F06,F07 | RBAC, draft/review/publish/withdraw, audit and invalidation tests |
 | F09 | Pilot expansion | F08,D08 | approved pilot assets and licenses; no unreviewed public content |

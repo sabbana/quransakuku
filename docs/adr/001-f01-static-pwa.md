@@ -14,7 +14,7 @@ D05 originally grouped scaffold and production decisions. F01 needs an installab
 
 ## Decision
 
-The owner approved the second option and authorized F01. The scaffold uses a Next.js static export, strict TypeScript, pinned npm dependencies and a GitHub Actions verification workflow. These are F01 implementation choices. Use Node.js 24 via `.nvmrc` and serve the export at the origin root.
+The owner approved the second option and authorized F01. The scaffold uses a Next.js static export, strict TypeScript, pinned npm dependencies and a GitHub Actions verification workflow. Serve the export at the origin root. The scaffold originally used Node.js 24. The owner subsequently specified Node.js 26, with `.nvmrc` pinning the version used for local development and CI.
 
 Production hosting, backend and storage versions, and budget are still open under D05. Repository publication and deployment require separate authorization.
 
