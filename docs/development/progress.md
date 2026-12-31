@@ -211,4 +211,11 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - Note: port `3002` remained in use (not touched); restart `npm run reader:local` to load `/arabic-search.mjs` and updated SW. No commit available (not a Git repository). Interactive Brave check for **Cari ayat** could not run in this session.
 - Next step: restart `npm run reader:local` and test **Cari ayat**, themes, font sizes, and quick jump in Brave; or consider initializing a private local Git repository (without LICENSE until D04) / completing the LPMQ letter.
 
+## Local private Git repository initialized — 2026-12-31
+
+- Initialized a private local Git repository on branch `main` (no remote configured, no `LICENSE` added while D04 remains pending).
+- Confirmed `.gitignore` excludes `.local-corpus/`, `.pre-f02/`, `node_modules/`, `.next/`, `out/`, `next-env.d.ts`, `*.tsbuildinfo`, and `.DS_Store`. Scanned staged files for common secret patterns (none found).
+- Created root commit `4ed3810` (`Initial local baseline: PWA shell, pre-F02 dummy and private Tanzil reader`, 96 files). No code changes or test re-runs in this step.
+- Next step: run manual Brave checks for the latest local Tanzil reader features (**Cari ayat**, themes, font sizes, quick jump), or review/decide D04 license and D01/D02 LPMQ letter.
+
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.
