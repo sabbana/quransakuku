@@ -36,6 +36,9 @@ test("static page exposes the Indonesian shell and installable manifest", () => 
   assert.equal(existsSync(new URL("local-reader-sw.js", output)), false);
   assert.equal(existsSync(new URL("preferences.mjs", output)), false);
   assert.equal(existsSync(new URL("storage.mjs", output)), false);
+  assert.equal(existsSync(new URL("fonts/Amiri-Regular.ttf", output)), false);
+  assert.equal(existsSync(new URL("fonts/ScheherazadeNew-Regular.ttf", output)), false);
+  assert.equal(existsSync(new URL("fonts/NotoNaskhArabic.ttf", output)), false);
 
   const manifest = JSON.parse(read("manifest.webmanifest"));
   assert.equal(manifest.start_url, "/");

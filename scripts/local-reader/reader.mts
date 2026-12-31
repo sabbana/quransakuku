@@ -14,6 +14,7 @@ import {
   stepVerse,
 } from "./navigation.mts";
 import {
+  type ArabicFont,
   type ArabicSize,
   type ReaderTheme,
   applyReaderPrefs,
@@ -105,12 +106,14 @@ const libraryFeedbackEl = document.getElementById("library-feedback");
 const jumpForm = document.querySelector<HTMLFormElement>("#jump-form");
 const jumpInput = document.querySelector<HTMLInputElement>("#jump-input");
 const jumpStatusEl = document.getElementById("jump-status");
+const arabicFontSelect = document.querySelector<HTMLSelectElement>("#arabic-font-select");
 const arabicSizeSelect = document.querySelector<HTMLSelectElement>("#arabic-size-select");
 const themeSelect = document.querySelector<HTMLSelectElement>("#theme-select");
 
 let readerPrefs = readReaderPrefs();
 const syncPrefsUi = () => {
   applyReaderPrefs(readerPrefs);
+  if (arabicFontSelect) arabicFontSelect.value = readerPrefs.arabicFont;
   if (arabicSizeSelect) arabicSizeSelect.value = readerPrefs.arabicSize;
   if (themeSelect) themeSelect.value = readerPrefs.theme;
   if (fontDecBtn) fontDecBtn.disabled = readerPrefs.arabicSize === arabicSizes[0];
@@ -122,6 +125,11 @@ const syncPrefsUi = () => {
   }
 };
 syncPrefsUi();
+arabicFontSelect?.addEventListener("change", () => {
+  readerPrefs = { ...readerPrefs, arabicFont: arabicFontSelect.value as ArabicFont };
+  syncPrefsUi();
+  saveReaderPrefs(readerPrefs);
+});
 arabicSizeSelect?.addEventListener("change", () => {
   readerPrefs = { ...readerPrefs, arabicSize: arabicSizeSelect.value as ArabicSize };
   syncPrefsUi();

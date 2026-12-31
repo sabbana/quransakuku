@@ -1,13 +1,16 @@
 export type ArabicSize = "sm" | "md" | "lg" | "xl";
+export type ArabicFont = "amiri" | "scheherazade" | "noto" | "system";
 export type ReaderTheme = "light" | "sepia" | "dark";
-export type ReaderPrefs = { arabicSize: ArabicSize; theme: ReaderTheme };
+export type ReaderPrefs = { arabicSize: ArabicSize; arabicFont: ArabicFont; theme: ReaderTheme };
 
 export const prefsStorageKey = "quran-saku:local-reader:prefs";
-export const defaultReaderPrefs: ReaderPrefs = { arabicSize: "md", theme: "light" };
+export const defaultReaderPrefs: ReaderPrefs = { arabicSize: "md", arabicFont: "amiri", theme: "light" };
 export const arabicSizes: readonly ArabicSize[] = ["sm", "md", "lg", "xl"];
+export const arabicFonts: readonly ArabicFont[] = ["amiri", "scheherazade", "noto", "system"];
 export const readerThemes: readonly ReaderTheme[] = ["light", "sepia", "dark"];
 
 const validSizes = new Set<string>(arabicSizes);
+const validFonts = new Set<string>(arabicFonts);
 const validThemes = new Set<string>(readerThemes);
 const themeLabels: Record<ReaderTheme, string> = {
   light: "Terang",
@@ -39,11 +42,18 @@ export function parseReaderPrefs(raw: string | null): ReaderPrefs {
     if (typeof value !== "object" || value === null || Array.isArray(value)) {
       return { ...defaultReaderPrefs };
     }
-    const { arabicSize, theme } = value as { arabicSize?: unknown; theme?: unknown };
+    const { arabicSize, arabicFont, theme } = value as {
+      arabicSize?: unknown;
+      arabicFont?: unknown;
+      theme?: unknown;
+    };
     return {
       arabicSize: typeof arabicSize === "string" && validSizes.has(arabicSize)
         ? (arabicSize as ArabicSize)
         : defaultReaderPrefs.arabicSize,
+      arabicFont: typeof arabicFont === "string" && validFonts.has(arabicFont)
+        ? (arabicFont as ArabicFont)
+        : defaultReaderPrefs.arabicFont,
       theme: typeof theme === "string" && validThemes.has(theme)
         ? (theme as ReaderTheme)
         : defaultReaderPrefs.theme,
@@ -72,4 +82,5 @@ export function saveReaderPrefs(prefs: ReaderPrefs, storage: PrefsStorage = loca
 export function applyReaderPrefs(prefs: ReaderPrefs, root: HTMLElement = document.documentElement): void {
   root.dataset.theme = prefs.theme;
   root.dataset.arabicSize = prefs.arabicSize;
+  root.dataset.arabicFont = prefs.arabicFont;
 }

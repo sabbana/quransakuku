@@ -235,4 +235,24 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - No application code changes; run repository checks and commit cleanly to local branch `main` (no push/remote).
 - Next step: proceed with remaining gates when ready (D01/D02 LPMQ letter and reviewer, D03 qari audio sources, or D05 production hosting/budget).
 
+## UI/UX polish & design-token harness — 2026-12-31
+
+- Upgraded `scripts/local-reader/reader.css` around all six design principles: visual hierarchy (elevated translucent sticky toolbar, inline-start active verse accent bar, clear metadata subordination), 4 px-based rem spacing scale (`--space-1`..`--space-12`), semantic type scale (`--type-display`..`--type-micro`), WCAG AA-verified semantic colors across `light`/`sepia`/`dark`, mobile thumb zone (`<= 40rem`: fixed bottom `.quick-toolbar` with `safe-area-inset-bottom`, bottom-sheet dialogs, 48 px targets), and eased micro-interactions (`140–200 ms`, tactile press scale, rotating `<details>` chevron, dialog/sheet entry animations, status pop-in) disabled under `prefers-reduced-motion: reduce`.
+- Harmonized the public F01 shell in `app/styles.css` with the same warm neutral/forest-green palette, spacing tokens, hover/focus cues, and reduced-motion safeguards. Documented the local reader UI system in `docs/design-system/visual-identity.md`.
+- Added automated harness `scripts/local-reader/design-tokens.test.mts` (picked up automatically by `npm test` and GitHub Actions CI) verifying required tokens, `--tap >= 48px`, WCAG AA (>= 4.5:1) contrast across `light`, `sepia`, `dark`, and `app/styles.css`, mobile thumb-zone/bottom-sheet rules, and reduced-motion safeguards.
+- On Node.js 26.13.1, `npm run lint` (61 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (55/55 tests), and `npm run corpus:verify -- --check` passed.
+- Changes remain uncommitted on `main` ready for visual inspection in Brave (desktop and 320/390 px mobile).
+- Next step: inspect `localhost:3002` (restart `npm run reader:local` + `Cmd+Shift+R`) on desktop and mobile widths, then commit & push if satisfied, or proceed to D03 audio source proposal.
+
+## Self-hosted OFL Arabic fonts — 2026-12-31
+
+- Added three self-hosted Quran-capable Arabic fonts under **SIL Open Font License, Version 1.1** in `scripts/local-reader/fonts/` with verbatim `OFL.txt` license notices (zero external CDN):
+  - `Amiri-Regular.ttf` (`421 KB`, SHA-256 `ab391c4147d054c48976e98322ad0eefe1427aa0e0502a12a4c75d80a70cfcd7`)
+  - `ScheherazadeNew-Regular.ttf` (`324 KB`, SHA-256 `794bac8dc9e83d1d620bc471ea694f5f31d0965ce8006490a79dfc51a2d283b3`)
+  - `NotoNaskhArabic.ttf` (`300 KB`, SHA-256 `67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f`)
+- Extended `scripts/local-reader/preferences.mts` and `preferences.test.mts` with `arabicFont` (`amiri` default, `scheherazade`, `noto`, `system`). Added `@font-face` rules and selector tokens in `reader.css`, **Font Arab** dropdown and OFL license links in `index.html`, event wiring in `reader.mts`, font/license routes in `serve.mts` `shellRoutes` (precached by `/local-reader-sw.js`), isolation checks in `scripts/shell.test.mjs`, and OFL/no-CDN checks in `scripts/local-reader/design-tokens.test.mts`.
+- On Node.js 26.13.1, `npm run lint` (61 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (56/56 tests), and `npm run corpus:verify -- --check` passed. Verified transpilation and SW shell precache (`6` `/fonts/*` routes included, no corpus pack).
+- Owner approved the UI/UX polish and self-hosted OFL Arabic fonts in Brave on 2026-12-31. Committed and pushed to `origin/main`.
+- Next step: research and draft the D03 proposal (qari audio sources, offline licensing, and ayah timing sources) before F04.
+
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.

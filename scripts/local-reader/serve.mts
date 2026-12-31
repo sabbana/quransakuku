@@ -31,7 +31,7 @@ async function browserModule(file: string) {
   }).outputText;
 }
 
-const shellRoutes = new Map<string, { type: string; body: string }>([
+const shellRoutes = new Map<string, { type: string; body: string | Uint8Array }>([
   ["/", { type: "text/html", body: await readFile(new URL("index.html", directory), "utf8") }],
   ["/perpustakaan", { type: "text/html", body: await readFile(new URL("library.html", directory), "utf8") }],
   ["/reader.css", { type: "text/css", body: await readFile(new URL("reader.css", directory), "utf8") }],
@@ -45,6 +45,12 @@ const shellRoutes = new Map<string, { type: string; body: string }>([
   ["/navigation.mjs", { type: "text/javascript", body: await browserModule("navigation.mts") }],
   ["/preferences.mjs", { type: "text/javascript", body: await browserModule("preferences.mts") }],
   ["/storage.mjs", { type: "text/javascript", body: await browserModule("storage.mts") }],
+  ["/fonts/Amiri-Regular.ttf", { type: "font/ttf", body: new Uint8Array(await readFile(new URL("fonts/Amiri-Regular.ttf", directory))) }],
+  ["/fonts/ScheherazadeNew-Regular.ttf", { type: "font/ttf", body: new Uint8Array(await readFile(new URL("fonts/ScheherazadeNew-Regular.ttf", directory))) }],
+  ["/fonts/NotoNaskhArabic.ttf", { type: "font/ttf", body: new Uint8Array(await readFile(new URL("fonts/NotoNaskhArabic.ttf", directory))) }],
+  ["/fonts/Amiri-OFL.txt", { type: "text/plain", body: await readFile(new URL("fonts/Amiri-OFL.txt", directory), "utf8") }],
+  ["/fonts/ScheherazadeNew-OFL.txt", { type: "text/plain", body: await readFile(new URL("fonts/ScheherazadeNew-OFL.txt", directory), "utf8") }],
+  ["/fonts/NotoNaskhArabic-OFL.txt", { type: "text/plain", body: await readFile(new URL("fonts/NotoNaskhArabic-OFL.txt", directory), "utf8") }],
 ]);
 
 const routes = new Map<string, { type: string; body: string | Uint8Array }>([
