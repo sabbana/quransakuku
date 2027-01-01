@@ -1147,6 +1147,102 @@
   font-size: var(--type-micro);
 }
 
+/* ---------- Library, Notes & Dialog Stack ---------- */
+
+.qs-dialog-stack {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.qs-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block-start: var(--space-2);
+}
+
+.qs-textarea {
+  width: 100%;
+  min-height: 7rem;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--type-body);
+  line-height: var(--leading-normal);
+  resize: vertical;
+}
+
+.qs-textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.qs-error-note {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.qs-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qs-stat-item {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.qs-stat-value {
+  color: var(--primary);
+  font-size: var(--type-section);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.qs-stat-label {
+  color: var(--ink-secondary);
+  font-size: var(--type-small);
+}
+
+.qs-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: end;
+}
+
+@media (max-width: 47.9375rem) {
+  .qs-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qs-filter-query {
+    grid-column: 1 / -1;
+  }
+
+  .qs-stats-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .qs-stat-item {
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
 /* ---------- Reduced Motion Safeguard ---------- */
 
 @media (prefers-reduced-motion: reduce) {

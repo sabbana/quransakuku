@@ -9,6 +9,7 @@ export type { DialogProps } from "./Dialog";
 export { EmptyState } from "./EmptyState";
 export type { EmptyStateProps } from "./EmptyState";
 export { HomeExperiencePreview } from "./HomeExperiencePreview";
+export { LibraryView } from "./LibraryView";
 export { Logo } from "./Logo";
 export type { LogoProps } from "./Logo";
 export { ModeSwitch } from "./ModeSwitch";

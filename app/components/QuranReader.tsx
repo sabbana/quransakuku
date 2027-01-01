@@ -24,8 +24,21 @@ import {
   parseReadingPrefs,
   stepArabicSize,
 } from "../lib/reading-prefs";
+import {
+  MAX_NOTE_LENGTH,
+  type UserLibrarySnapshot,
+  deleteNoteItem,
+  emptyLibrarySnapshot,
+  loadUserLibrary,
+  makeVerseKey,
+  recordHistoryItem,
+  saveUserLibrary,
+  toggleBookmarkItem,
+  upsertNoteItem,
+} from "../lib/user-library";
 import { Button } from "./Button";
 import { ContentAvailability } from "./ContentAvailability";
+import { Dialog } from "./Dialog";
 import { EmptyState } from "./EmptyState";
 import { ModeSwitch } from "./ModeSwitch";
 import { Skeleton } from "./Skeleton";
@@ -59,6 +72,14 @@ export function QuranReader() {
   const [continueOnEnd, setContinueOnEnd] = useState(true);
   const userInitiatedPlayRef = useRef(false);
 
+  const [library, setLibrary] = useState<UserLibrarySnapshot>(emptyLibrarySnapshot);
+  const [libraryReady, setLibraryReady] = useState(false);
+  const [libraryFeedback, setLibraryFeedback] = useState("");
+  const [noteOpen, setNoteOpen] = useState(false);
+  const [noteDraft, setNoteDraft] = useState("");
+  const [noteError, setNoteError] = useState("");
+  const noteParamHandledRef = useRef(false);
+
   // Sync URL query params when navigating between surahs via links
   useEffect(() => {
     setSurahNumber(initialParams.surah);
@@ -66,7 +87,7 @@ export function QuranReader() {
     setMode(initialParams.mode);
   }, [initialParams.surah, initialParams.ayah, initialParams.mode]);
 
-  // Load saved reading prefs safely
+  // Load saved reading prefs and local library safely
   useEffect(() => {
     try {
       const loaded = parseReadingPrefs(localStorage.getItem(READING_PREFS_STORAGE_KEY));
@@ -75,6 +96,8 @@ export function QuranReader() {
     } catch {
       applyReadingPrefs(DEFAULT_READING_PREFS);
     }
+    setLibrary(loadUserLibrary());
+    setLibraryReady(true);
   }, []);
 
   const updatePrefs = useCallback((patch: Partial<ReadingPrefs>) => {
@@ -252,6 +275,125 @@ export function QuranReader() {
 
   const selectedQariName = EQURAN_QARIS.find((item) => item.id === prefs.qariId)?.name ?? "";
 
+  const bookmarkedIds = useMemo(
+    () => new Set(library.bookmarks.map((item) => item.id)),
+    [library.bookmarks],
+  );
+  const notesById = useMemo(
+    () => new Map(library.notes.map((item) => [item.id, item])),
+    [library.notes],
+  );
+  const activeKey = surah ? makeVerseKey(surah.nomor, activeAyah) : "";
+  const activeBookmarked = bookmarkedIds.has(activeKey);
+  const activeNote = notesById.get(activeKey) ?? null;
+
+  const commitLibrary = useCallback((next: UserLibrarySnapshot): boolean => {
+    setLibrary(next);
+    return saveUserLibrary(next);
+  }, []);
+
+  // Record local reading history on surah/ayah/mode view (never sends over network)
+  useEffect(() => {
+    if (!libraryReady || !surah) return;
+    setLibrary((prev) => {
+      const latest = loadUserLibrary();
+      const base = latest.bookmarks.length || latest.notes.length || latest.history.length ? latest : prev;
+      const next: UserLibrarySnapshot = {
+        ...base,
+        history: recordHistoryItem(base.history, {
+          surah: surah.nomor,
+          ayah: activeAyah,
+          surahName: surah.namaLatin,
+          mode,
+        }),
+      };
+      saveUserLibrary(next);
+      return next;
+    });
+  }, [libraryReady, surah, activeAyah, mode]);
+
+  // Open note dialog directly if navigated with ?note=1
+  useEffect(() => {
+    if (!libraryReady || !surah || noteParamHandledRef.current) return;
+    if (searchParams.get("note") === "1") {
+      noteParamHandledRef.current = true;
+      const key = makeVerseKey(surah.nomor, activeAyah);
+      const existing = library.notes.find((item) => item.id === key);
+      setNoteDraft(existing?.text ?? "");
+      setNoteError("");
+      setNoteOpen(true);
+    }
+  }, [libraryReady, surah, activeAyah, library.notes, searchParams]);
+
+  const handleToggleBookmark = useCallback(
+    (ayahNum: number) => {
+      if (!surah) return;
+      const latest = loadUserLibrary();
+      const { next: bookmarks, added } = toggleBookmarkItem(latest.bookmarks, {
+        surah: surah.nomor,
+        ayah: ayahNum,
+        surahName: surah.namaLatin,
+      });
+      const ok = commitLibrary({ ...latest, bookmarks });
+      setLibraryFeedback(
+        ok
+          ? added
+            ? `Bookmark disimpan untuk ${surah.namaLatin} ${surah.nomor}:${ayahNum}.`
+            : `Bookmark dihapus untuk ${surah.namaLatin} ${surah.nomor}:${ayahNum}.`
+          : "Penyimpanan lokal diblokir; bookmark hanya tersimpan sementara.",
+      );
+    },
+    [surah, commitLibrary],
+  );
+
+  const openNoteEditor = useCallback(
+    (ayahNum: number) => {
+      if (!surah) return;
+      if (ayahNum !== activeAyah) selectAyah(ayahNum, false);
+      const existing = notesById.get(makeVerseKey(surah.nomor, ayahNum));
+      setNoteDraft(existing?.text ?? "");
+      setNoteError("");
+      setNoteOpen(true);
+    },
+    [surah, activeAyah, notesById, selectAyah],
+  );
+
+  const handleSaveNote = useCallback(() => {
+    if (!surah) return;
+    const latest = loadUserLibrary();
+    const res = upsertNoteItem(latest.notes, {
+      surah: surah.nomor,
+      ayah: activeAyah,
+      surahName: surah.namaLatin,
+      text: noteDraft,
+    });
+    if (!res.ok) {
+      setNoteError(res.error);
+      return;
+    }
+    const ok = commitLibrary({ ...latest, notes: res.next });
+    setNoteOpen(false);
+    setLibraryFeedback(
+      ok
+        ? `Catatan disimpan lokal untuk ${surah.namaLatin} ${surah.nomor}:${activeAyah}.`
+        : "Penyimpanan lokal diblokir; catatan hanya tersimpan sementara.",
+    );
+  }, [surah, activeAyah, noteDraft, commitLibrary]);
+
+  const handleDeleteNote = useCallback(() => {
+    if (!surah) return;
+    const latest = loadUserLibrary();
+    const id = makeVerseKey(surah.nomor, activeAyah);
+    const ok = commitLibrary({ ...latest, notes: deleteNoteItem(latest.notes, id) });
+    setNoteOpen(false);
+    setNoteDraft("");
+    setLibraryFeedback(
+      ok
+        ? `Catatan dihapus untuk ${surah.namaLatin} ${surah.nomor}:${activeAyah}.`
+        : "Penyimpanan lokal diblokir.",
+    );
+  }, [surah, activeAyah, commitLibrary]);
+
   if (detailLoading && !surah) {
     return (
       <div className="qs-page">
@@ -392,6 +534,30 @@ export function QuranReader() {
           ) : null}
         </section>
 
+        <div className="qs-button-row">
+          <Button
+            variant={activeBookmarked ? "primary" : "secondary"}
+            aria-pressed={activeBookmarked}
+            onClick={() => handleToggleBookmark(activeAyah)}
+          >
+            {activeBookmarked ? "Ditandai" : "Tandai"} {surah.nomor}:{activeAyah}
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() => openNoteEditor(activeAyah)}
+          >
+            {activeNote ? "Edit catatan" : "Tambah catatan"}
+          </Button>
+          <Link href="/library" className="qs-btn qs-btn-tertiary">
+            Lihat Koleksi
+          </Link>
+        </div>
+        {libraryFeedback ? (
+          <p className="qs-meta-note" role="status">
+            {libraryFeedback}
+          </p>
+        ) : null}
+
         <details className="qs-details">
           <summary>Pengaturan baca</summary>
           <div className="qs-details-body">
@@ -481,6 +647,9 @@ export function QuranReader() {
           <ol className="qs-verse-list">
             {surah.ayat.map((ayah) => {
               const active = ayah.nomorAyat === activeAyah;
+              const verseKey = makeVerseKey(surah.nomor, ayah.nomorAyat);
+              const isSaved = bookmarkedIds.has(verseKey);
+              const hasNote = notesById.has(verseKey);
               return (
                 <li
                   key={ayah.nomorAyat}
@@ -490,6 +659,8 @@ export function QuranReader() {
                   <div className="qs-verse-meta">
                     <span className="qs-verse-ref">
                       {surah.nomor}:{ayah.nomorAyat}
+                      {isSaved ? " · Ditandai" : ""}
+                      {hasNote ? " · Ada catatan" : ""}
                     </span>
                     <div className="qs-button-row">
                       <Button
@@ -507,10 +678,18 @@ export function QuranReader() {
                       </Button>
                       <Button
                         variant="tertiary"
-                        aria-pressed={active}
-                        onClick={() => selectAyah(ayah.nomorAyat, false)}
+                        aria-pressed={isSaved}
+                        aria-label={`${isSaved ? "Hapus bookmark" : "Tandai"} ayat ${surah.nomor}:${ayah.nomorAyat}`}
+                        onClick={() => handleToggleBookmark(ayah.nomorAyat)}
                       >
-                        {active ? "Aktif" : "Pilih"}
+                        {isSaved ? "Hapus tanda" : "Tandai"}
+                      </Button>
+                      <Button
+                        variant="tertiary"
+                        aria-label={`${hasNote ? "Edit catatan" : "Catatan"} ayat ${surah.nomor}:${ayah.nomorAyat}`}
+                        onClick={() => openNoteEditor(ayah.nomorAyat)}
+                      >
+                        Catatan
                       </Button>
                     </div>
                   </div>
@@ -667,6 +846,54 @@ export function QuranReader() {
           Arab lokal (SIL OFL 1.1): Amiri, Scheherazade New, Noto Naskh Arabic.
         </p>
       </footer>
+
+      <Dialog
+        open={noteOpen}
+        title={`Catatan ${surah.namaLatin} ${surah.nomor}:${activeAyah}`}
+        onClose={() => setNoteOpen(false)}
+      >
+        <div className="qs-dialog-stack">
+          <p className="qs-meta-note">
+            Tersimpan privat di perangkat ini saja (maks. {MAX_NOTE_LENGTH} karakter) — tidak pernah
+            dikirim ke server.
+          </p>
+          <label htmlFor="reader-note-input" className="qs-sr-only">
+            Isi catatan pribadi
+          </label>
+          <textarea
+            id="reader-note-input"
+            className="qs-textarea"
+            rows={5}
+            maxLength={MAX_NOTE_LENGTH}
+            placeholder="Tulis refleksi atau catatan pribadi…"
+            value={noteDraft}
+            onChange={(event) => {
+              setNoteDraft(event.target.value);
+              if (noteError) setNoteError("");
+            }}
+          />
+          <p className="qs-meta-note">
+            {Array.from(noteDraft).length}/{MAX_NOTE_LENGTH} karakter
+          </p>
+          {noteError ? (
+            <p className="qs-error-note" role="alert">
+              {noteError}
+            </p>
+          ) : null}
+          <div className="qs-dialog-actions">
+            {activeNote ? (
+              <Button variant="destructive" onClick={handleDeleteNote}>
+                Hapus catatan
+              </Button>
+            ) : (
+              <span />
+            )}
+            <Button variant="primary" onClick={handleSaveNote}>
+              Simpan catatan
+            </Button>
+          </div>
+        </div>
+      </Dialog>
     </div>
   );
 }

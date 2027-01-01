@@ -29,7 +29,8 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | Design System Harness v1.0 — Milestone C | Complete locally | Shared `/tokens.css` served to local Tanzil reader (`3002`), 6 themes × `light`/`dark`/`system` with legacy migration, zero hardcoded colors in `reader.css`, 68 tests, live HTTP + SW smoke checks, `out/` isolated, owner-reported Brave visual check passed | None (F02/D01/D02/D03 gates remain pending before public content) |
 | D04 code license & contribution policy | Complete | [ADR 005](../adr/005-d04-agpl-license.md), verbatim [LICENSE](../../LICENSE) (AGPL-3.0), [CONTRIBUTING.md](../../CONTRIBUTING.md) (DCO, security contact) | None |
 | D05 target hosting & CDN architecture | Target approved (no provisioning yet) | [ADR 007](../adr/007-d05-static-hosting-and-r2-cdn.md) & [d05-hosting-cdn-proposal.md](d05-hosting-cdn-proposal.md) — Cloudflare Pages + R2, `*.pages.dev`, `$0` target + billing alert, DB deferred to F08 | Billing account holder, pre-provisioning verification |
-| Product pivot — EQuran.id API v2 (Phase 1) | Complete locally | [ADR 008](../adr/008-equran-api-v2-pivot.md), `app/lib/equran.ts`, `equran-cache.ts`, `reading-prefs.ts`, self-hosted OFL fonts in `public/fonts/`, CSP updated in `public/_headers`, `/quran` & `/quran/baca`, 80 tests (zero hardcoded colors, 180/180 WCAG pairs), owner-reported Brave check passed | None (Phase 2 adds local bookmarks/notes/history/backup to `app/`) |
+| Product pivot — EQuran.id API v2 (Phase 1) | Complete locally | [ADR 008](../adr/008-equran-api-v2-pivot.md), `app/lib/equran.ts`, `equran-cache.ts`, `reading-prefs.ts`, self-hosted OFL fonts in `public/fonts/`, CSP updated in `public/_headers`, `/quran` & `/quran/baca`, 80 tests (zero hardcoded colors, 180/180 WCAG pairs), owner-reported Brave check passed | None |
+| Product pivot — Local Library & Backup (Phase 2) | Complete locally | `app/lib/user-library.ts`, `LibraryView`, bookmark/note/history wiring in `QuranReader`, JSON export/import with per-item conflict preview & cross-tab reset, 84 tests, zero hardcoded colors, owner-reported Brave check passed | None |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
 
@@ -384,5 +385,15 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - On Node.js 26.13.1, `npm run lint` (95 files, 0 warnings), `npm run typecheck`, `npm run build` (static export `/`, `/_not-found`, `/explore`, `/library`, `/quran`, `/quran/baca`, `/settings`), `npm test` (**80/80** tests, 180/180 WCAG 2.2 AA palette pairs), and `npm run corpus:verify -- --check` passed.
 - Owner reported Phase 1 Brave verification passed without findings on 2027-01-01. Committed and pushed ADR 008 + Phase 1 to `origin/main`.
 - Next step: **Phase 2** — local bookmarks, private notes, reading history, search/filter/sort, and JSON backup inside `/quran/baca` and `/library`.
+
+## EQuran.id API v2 pivot — Phase 2 (local library & JSON backup) — 2027-01-01
+
+- Added pure local library & backup logic in [app/lib/user-library.ts](../../app/lib/user-library.ts) (`quran-saku:user-library:v1`, format `quran-saku-user-library` v1, 1 MB cap, 2,000-char notes, 30-entry deduplicated history, conflict-aware merge without double-counting, safe `localStorage` fallback).
+- Updated [QuranReader.tsx](../../app/components/QuranReader.tsx) with per-ayah **Tandai** (bookmark toggle), **Catatan** bottom-sheet `Dialog` editor (supporting `?note=1` deep links from `/library`), and automatic local **Riwayat baca** recording (zero network writes per **BR09**).
+- Added [LibraryView.tsx](../../app/components/LibraryView.tsx) and wired it into [app/library/page.tsx](../../app/library/page.tsx) with live counts, unified `<search>` + category filter + sort (`Terbaru` / `Urutan surah`), independent **Hapus riwayat** confirmation, and **Cadangan JSON** export/import with per-item conflict preview (`Pertahankan lokal` / `Gunakan cadangan`) and concurrent-tab reset warning.
+- Styled strictly with semantic tokens in [app/styles/components.css](../../app/styles/components.css) (zero hardcoded colors) and added [scripts/user-library.test.mts](../../scripts/user-library.test.mts) wired into [package.json](../../package.json).
+- On Node.js 26.13.1, `npm run lint` (98 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**84/84** tests), and `npm run corpus:verify -- --check` passed.
+- Owner reported Phase 2 Brave verification passed without findings on 2027-01-01. Committed and pushed to `origin/main`.
+- Next step: **Phase 3** — illustrative visual episode catalog on `/explore` and validated `WatchStage` player binding for `Tonton` mode in `/quran/baca` (honest unavailable states, no fake video assets).
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.
