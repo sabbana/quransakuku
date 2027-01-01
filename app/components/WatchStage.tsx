@@ -6,9 +6,9 @@ import {
   findPublishedEpisodeForVerse,
   resolveDisplayAsset,
 } from "../lib/visual-episodes";
-import { AnbiyaPreviewStage } from "./AnbiyaPreviewStage";
 import { Button } from "./Button";
 import { ContentAvailability } from "./ContentAvailability";
+import { ScenePreviewStage } from "./ScenePreviewStage";
 
 export type WatchStageProps = {
   surahNumber: number;
@@ -76,6 +76,10 @@ export function WatchStage({
     setSceneIndex(index);
   };
 
+  const hasDraftPreview = Boolean(
+    draft?.scenes.some((scene) => Boolean(scene.previewImageUrl)),
+  );
+
   return (
     <div className="qs-watch-stage">
       {published && activeAsset && visualsVisible ? (
@@ -105,8 +109,8 @@ export function WatchStage({
             </Button>
           </figcaption>
         </figure>
-      ) : draft && draft.id === "poc-anbiya-21-33" && visualsVisible ? (
-        <AnbiyaPreviewStage
+      ) : draft && hasDraftPreview && visualsVisible ? (
+        <ScenePreviewStage
           scenes={draft.scenes}
           activeIndex={sceneIndex}
           onSelectScene={handleSelectScene}
@@ -121,6 +125,7 @@ export function WatchStage({
           arabicText={arabicText}
           translationText={translationText}
           qariName={qariName}
+          hasSvgDiagram={draft.id === "poc-anbiya-21-33"}
           onTogglePlay={() => {
             if (!isPlaying) setFollowAudio(true);
             onTogglePlay();

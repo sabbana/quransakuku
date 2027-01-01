@@ -96,6 +96,56 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
       },
     ],
   },
+  {
+    id: "poc-rahman-55-19-20",
+    surah: 55,
+    startAyah: 19,
+    endAyah: 20,
+    surahName: "Ar-Rahman",
+    title: "Dua lautan yang bertemu dan batas alami",
+    styleLabel: "Ilustrasi dokumenter alam",
+    status: "draft",
+    summary:
+      "Kerangka 5 adegan ilustratif alam dengan 5 foto/ilustrasi diam 16:9 pratinjau POC. Tidak mengklaim lokasi geografis spesifik maupun tafsir tambahan, dan menunggu tinjauan independen (D06).",
+    illustrationLabel: "Ilustrasi alam konseptual",
+    scenes: [
+      {
+        order: 1,
+        title: "Pertemuan dua lautan",
+        focus: "Tampilan udara tenang dua warna air laut berbeda yang bertemu dalam lengkungan halus.",
+        guard: "Jangan melabeli sebagai bukti lokasi geografis tunggal tanpa rujukan ilmiah terverifikasi.",
+        previewImageUrl: "/media/rahman-55-19-20/scene-01-two-seas-aerial.jpg",
+      },
+      {
+        order: 2,
+        title: "Batas alami antar arus",
+        focus: "Perspektif atas lurus menampilkan batas pertemuan warna air dan riak halus.",
+        guard: "Tetap bersifat ilustratif; tanpa teks atau penanda angka tertanam di dalam gambar.",
+        previewImageUrl: "/media/rahman-55-19-20/scene-02-distinct-currents.jpg",
+      },
+      {
+        order: 3,
+        title: "Cakrawala laut tenang",
+        focus: "Pandangan luas laut datar menuju cakrawala lembut saat pagi.",
+        guard: "Tanpa kapal, figur manusia, atau klaim visual spekulatif.",
+        previewImageUrl: "/media/rahman-55-19-20/scene-03-calm-horizon.jpg",
+      },
+      {
+        order: 4,
+        title: "Aliran selat melengkung",
+        focus: "Sudut pandang tinggi memperlihatkan dua rona air mengalir berdampingan.",
+        guard: "Hindari klaim fisika kelautan berlebihan; biarkan tafsir terpisah di mode Pelajari.",
+        previewImageUrl: "/media/rahman-55-19-20/scene-04-strait-currents.jpg",
+      },
+      {
+        order: 5,
+        title: "Laut reflektif di waktu senja",
+        focus: "Penutup tenang dengan laut gelap dan langit berbintang tipis untuk ruang refleksi.",
+        guard: "Tanpa musik latar, tanpa teks tertanam, tanpa efek mencolok.",
+        previewImageUrl: "/media/rahman-55-19-20/scene-05-ocean-dusk.jpg",
+      },
+    ],
+  },
 ];
 
 export function isSafeMediaUrl(url: string): boolean {

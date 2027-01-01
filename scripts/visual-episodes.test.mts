@@ -14,16 +14,23 @@ import {
   resolveDisplayAsset,
 } from "../app/lib/visual-episodes.ts";
 
-test("default catalog keeps Al-Anbiya 21:33 as draft with zero fake published media", () => {
+test("default catalog keeps Al-Anbiya 21:33 and Ar-Rahman 55:19-20 as drafts with zero fake published media", () => {
   assert.equal(listPublishedEpisodes().length, 0);
   const drafts = listDraftEpisodes();
-  assert.equal(drafts.length, 1);
-  assert.equal(drafts[0].id, "poc-anbiya-21-33");
-  assert.equal(drafts[0].scenes.length, 5);
+  assert.deepEqual(
+    drafts.map((d) => d.id),
+    ["poc-anbiya-21-33", "poc-rahman-55-19-20"],
+  );
   assert.equal(findPublishedEpisodeForVerse(21, 33), null);
+  assert.equal(findPublishedEpisodeForVerse(55, 19), null);
   assert.equal(findDraftEpisodeForVerse(21, 33)?.id, "poc-anbiya-21-33");
+  assert.equal(findDraftEpisodeForVerse(55, 19)?.id, "poc-rahman-55-19-20");
+  assert.equal(findDraftEpisodeForVerse(55, 20)?.id, "poc-rahman-55-19-20");
   assert.equal(findDraftEpisodeForVerse(2, 255), null);
-  assert.equal(VISUAL_EPISODES[0].manifest, undefined);
+  for (const episode of VISUAL_EPISODES) {
+    assert.equal(episode.manifest, undefined);
+    assert.equal(episode.scenes.length, 5);
+  }
 });
 
 test("isSafeMediaUrl accepts relative paths and https only", () => {
@@ -71,17 +78,12 @@ test("published episode validation enforces embeddedText=false, still fallback a
   assert.equal(resolveDisplayAsset(manifest, false)?.id, "motion-1");
   assert.equal(resolveDisplayAsset(manifest, true)?.id, "still-1");
 
-  // Missing still fallback must reject published episode
   const missingFallback: VisualEpisodeItem = {
     ...validPublished,
-    manifest: {
-      ...manifest,
-      assets: [manifest.assets[1]],
-    },
+    manifest: { ...manifest, assets: [manifest.assets[1]] },
   };
   assert.equal(isValidPublishedEpisode(missingFallback), false);
 
-  // Unsafe URL must reject published episode
   const unsafeUrl: VisualEpisodeItem = {
     ...validPublished,
     manifest: {
@@ -95,35 +97,40 @@ test("published episode validation enforces embeddedText=false, still fallback a
   assert.equal(isValidPublishedEpisode(unsafeUrl), false);
 });
 
-test("AnbiyaPreviewStage embeds zero text elements inside SVG frames (BR03)", () => {
-  const source = readFileSync(new URL("../app/components/AnbiyaPreviewStage.tsx", import.meta.url), "utf8");
+test("ScenePreviewStage embeds zero text elements inside SVG frames (BR03)", () => {
+  const source = readFileSync(new URL("../app/components/ScenePreviewStage.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(source, /<text\b/i);
   assert.doesNotMatch(source, /<tspan\b/i);
 });
 
-test("Al-Anbiya 21:33 POC still assets match manifest SHA-256 and stay draft", () => {
-  const manifestUrl = new URL("../public/media/anbiya-21-33/manifest.json", import.meta.url);
-  const manifest = JSON.parse(readFileSync(manifestUrl, "utf8")) as {
-    status: string;
-    assets: Array<{ id: string; file: string; bytes: number; sha256: string; embedded_text: boolean }>;
-  };
-  assert.equal(manifest.status, "draft");
-  assert.equal(manifest.assets.length, 5);
-  for (const asset of manifest.assets) {
-    assert.equal(asset.embedded_text, false);
-    const bytes = readFileSync(new URL(`../public/media/anbiya-21-33/${asset.file}`, import.meta.url));
-    assert.equal(bytes.byteLength, asset.bytes, `Byte size mismatch for ${asset.file}`);
-    const digest = createHash("sha256").update(bytes).digest("hex");
-    assert.equal(digest, asset.sha256, `SHA-256 mismatch for ${asset.file}`);
-  }
-  for (const scene of VISUAL_EPISODES[0].scenes) {
-    assert.ok(scene.previewImageUrl?.startsWith("/media/anbiya-21-33/"));
+test("all draft POC still manifests match SHA-256 and stay draft", () => {
+  for (const [folder, episode] of [
+    ["anbiya-21-33", VISUAL_EPISODES[0]],
+    ["rahman-55-19-20", VISUAL_EPISODES[1]],
+  ] as const) {
+    const manifestUrl = new URL(`../public/media/${folder}/manifest.json`, import.meta.url);
+    const manifest = JSON.parse(readFileSync(manifestUrl, "utf8")) as {
+      status: string;
+      assets: Array<{ id: string; file: string; bytes: number; sha256: string; embedded_text: boolean }>;
+    };
+    assert.equal(manifest.status, "draft");
+    assert.equal(manifest.assets.length, 5);
+    for (const asset of manifest.assets) {
+      assert.equal(asset.embedded_text, false);
+      const bytes = readFileSync(new URL(`../public/media/${folder}/${asset.file}`, import.meta.url));
+      assert.equal(bytes.byteLength, asset.bytes, `Byte size mismatch for ${folder}/${asset.file}`);
+      const digest = createHash("sha256").update(bytes).digest("hex");
+      assert.equal(digest, asset.sha256, `SHA-256 mismatch for ${folder}/${asset.file}`);
+    }
+    for (const scene of episode.scenes) {
+      assert.ok(scene.previewImageUrl?.startsWith(`/media/${folder}/`));
+    }
   }
 });
 
 test("Ken Burns, cross-fade and theater mode honor reduced motion and focus restore", () => {
   const stageSource = readFileSync(
-    new URL("../app/components/AnbiyaPreviewStage.tsx", import.meta.url),
+    new URL("../app/components/ScenePreviewStage.tsx", import.meta.url),
     "utf8",
   );
   const css = readFileSync(new URL("../app/styles/components.css", import.meta.url), "utf8");

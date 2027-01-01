@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { VisualStoryboardScene } from "../lib/visual-episodes";
 import { Button } from "./Button";
 
-export type AnbiyaPreviewStageProps = {
+export type ScenePreviewStageProps = {
   scenes: readonly VisualStoryboardScene[];
   activeIndex: number;
   onSelectScene: (index: number) => void;
@@ -20,6 +20,7 @@ export type AnbiyaPreviewStageProps = {
   arabicText: string;
   translationText: string;
   qariName: string;
+  hasSvgDiagram?: boolean;
 };
 
 const STARS = [
@@ -43,7 +44,7 @@ const STARS = [
   [538, 384, 1.3],
 ] as const;
 
-function SceneArtwork({ order, reducedMotion }: { order: number; reducedMotion: boolean }) {
+function CosmicDiagramArtwork({ order, reducedMotion }: { order: number; reducedMotion: boolean }) {
   const animated = !reducedMotion;
 
   return (
@@ -112,7 +113,6 @@ function SceneArtwork({ order, reducedMotion }: { order: number; reducedMotion: 
               d="M 658 203 A 22 22 0 0 0 658 247 A 10 22 0 0 1 658 203 Z"
               className="qs-svg-planet-lit"
             />
-            {/* Axial rotation cue (tilted axis line, distinct from orbital ring) */}
             <line x1="650" y1="194" x2="666" y2="256" className="qs-svg-axis-line" />
             <circle cx="658" cy="173" r="6" className="qs-svg-moon-body" />
           </g>
@@ -176,7 +176,7 @@ function StillCrossfadeLayer({
   );
 }
 
-export function AnbiyaPreviewStage({
+export function ScenePreviewStage({
   scenes,
   activeIndex,
   onSelectScene,
@@ -192,14 +192,15 @@ export function AnbiyaPreviewStage({
   arabicText,
   translationText,
   qariName,
-}: AnbiyaPreviewStageProps) {
+  hasSvgDiagram = false,
+}: ScenePreviewStageProps) {
   const safeIndex = Math.min(Math.max(0, activeIndex), scenes.length - 1);
   const current = scenes[safeIndex];
   const hasStill = Boolean(current.previewImageUrl);
+  const canToggleSvg = hasStill && hasSvgDiagram;
   const [visualMode, setVisualMode] = useState<"still" | "svg">("still");
-  const showStill = hasStill && visualMode === "still";
+  const showStill = hasStill && (!canToggleSvg || visualMode === "still");
 
-  // Accessible Theater / Fullscreen dialog (works reliably on desktop & iOS Safari)
   const [theaterOpen, setTheaterOpen] = useState(false);
   const theaterRef = useRef<HTMLDialogElement>(null);
   const theaterOpenerRef = useRef<HTMLElement | null>(null);
@@ -229,7 +230,7 @@ export function AnbiyaPreviewStage({
               reducedMotion={reducedMotion}
             />
           ) : (
-            <SceneArtwork order={current.order} reducedMotion={reducedMotion} />
+            <CosmicDiagramArtwork order={current.order} reducedMotion={reducedMotion} />
           )}
         </div>
 
@@ -242,7 +243,7 @@ export function AnbiyaPreviewStage({
             <Button variant="secondary" onClick={() => setTheaterOpen(true)}>
               Mode teater
             </Button>
-            {hasStill ? (
+            {canToggleSvg ? (
               <Button variant="tertiary" onClick={() => setVisualMode(showStill ? "svg" : "still")}>
                 {showStill ? "Lihat diagram SVG" : "Lihat ilustrasi"}
               </Button>
@@ -324,7 +325,7 @@ export function AnbiyaPreviewStage({
               {scenes.length}
             </p>
             <div className="qs-button-row">
-              {hasStill ? (
+              {canToggleSvg ? (
                 <Button
                   variant="secondary"
                   onClick={() => setVisualMode(showStill ? "svg" : "still")}
@@ -348,7 +349,7 @@ export function AnbiyaPreviewStage({
                   reducedMotion={reducedMotion}
                 />
               ) : (
-                <SceneArtwork order={current.order} reducedMotion={reducedMotion} />
+                <CosmicDiagramArtwork order={current.order} reducedMotion={reducedMotion} />
               )}
             </div>
           </div>

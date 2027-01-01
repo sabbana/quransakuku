@@ -1,5 +1,3 @@
-export { AnbiyaPreviewStage } from "./AnbiyaPreviewStage";
-export type { AnbiyaPreviewStageProps } from "./AnbiyaPreviewStage";
 export { AppShell, NAV_ITEMS } from "./AppShell";
 export type { AppShellProps, NavItem } from "./AppShell";
 export { Button } from "./Button";
@@ -19,6 +17,8 @@ export { ModeSwitch } from "./ModeSwitch";
 export type { ExperienceMode, ModeOption, ModeSwitchProps } from "./ModeSwitch";
 export { QuranDirectory } from "./QuranDirectory";
 export { QuranReader } from "./QuranReader";
+export { ScenePreviewStage } from "./ScenePreviewStage";
+export type { ScenePreviewStageProps } from "./ScenePreviewStage";
 export { Skeleton } from "./Skeleton";
 export type { SkeletonProps } from "./Skeleton";
 export { ThemePicker } from "./ThemePicker";

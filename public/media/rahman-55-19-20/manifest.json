@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "content_id": "poc-rahman-55-19-20",
+  "content_version": "0.1.0-draft-stills",
+  "status": "draft",
+  "verse_ranges": [{ "surah": 55, "start_ayah": 19, "end_ayah": 20 }],
+  "style": "nature-documentary-illustrative",
+  "sound_policy": "recitation-only-no-music-pending-d06",
+  "label": "Ilustrasi — tidak merepresentasikan lokasi spesifik (Pratinjau POC, belum ditinjau independen D06)",
+  "generated_at": "2027-01-01",
+  "provenance": "Generated locally via project owner request using Antigravity image-generator (Nano Banana). Check provider terms before public redistribution (D07).",
+  "assets": [
+    {
+      "id": "scene-01-two-seas-aerial",
+      "kind": "still",
+      "file": "scene-01-two-seas-aerial.jpg",
+      "mime": "image/jpeg",
+      "bytes": 745074,
+      "sha256": "7a16c21658019578178ab335d48931368fb3dba2e8aebd35667790fadc34daa7",
+      "embedded_text": false,
+      "label": "Ilustrasi — dua massa air bertemu"
+    },
+    {
+      "id": "scene-02-distinct-currents",
+      "kind": "still",
+      "file": "scene-02-distinct-currents.jpg",
+      "mime": "image/jpeg",
+      "bytes": 676518,
+      "sha256": "6e12fcf6c8b5647bcae6a351e31362f3899fb14fb47c6ad48aa2ae134af33897",
+      "embedded_text": false,
+      "label": "Ilustrasi — batas arus alami"
+    },
+    {
+      "id": "scene-03-calm-horizon",
+      "kind": "still",
+      "file": "scene-03-calm-horizon.jpg",
+      "mime": "image/jpeg",
+      "bytes": 551353,
+      "sha256": "4c67c1f4b216f2e78cf018e0be653d05699fde0ef5efeceaa967d9ad94b27131",
+      "embedded_text": false,
+      "label": "Ilustrasi — cakrawala laut tenang"
+    },
+    {
+      "id": "scene-04-strait-currents",
+      "kind": "still",
+      "file": "scene-04-strait-currents.jpg",
+      "mime": "image/jpeg",
+      "bytes": 721509,
+      "sha256": "b1d63dddba8879ba4e2437bee75d72c04854c9969cc261470e40b762de0a18d1",
+      "embedded_text": false,
+      "label": "Ilustrasi — arus selat melengkung"
+    },
+    {
+      "id": "scene-05-ocean-dusk",
+      "kind": "still",
+      "file": "scene-05-ocean-dusk.jpg",
+      "mime": "image/jpeg",
+      "bytes": 485465,
+      "sha256": "984789481af45b9a8104a07978f598747d5058eee407ee435cdb28086e050fc2",
+      "embedded_text": false,
+      "label": "Ilustrasi — laut reflektif senja"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewer_id": null,
+    "reviewed_at": null,
+    "decision": null
+  }
+}

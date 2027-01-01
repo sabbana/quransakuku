@@ -32,7 +32,8 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | Product pivot — EQuran.id API v2 (Phase 1) | Complete locally | [ADR 008](../adr/008-equran-api-v2-pivot.md), `app/lib/equran.ts`, `equran-cache.ts`, `reading-prefs.ts`, self-hosted OFL fonts in `public/fonts/`, CSP updated in `public/_headers`, `/quran` & `/quran/baca`, 80 tests (zero hardcoded colors, 180/180 WCAG pairs), owner-reported Brave check passed | None |
 | Product pivot — Local Library & Backup (Phase 2) | Complete locally | `app/lib/user-library.ts`, `LibraryView`, bookmark/note/history wiring in `QuranReader`, JSON export/import with per-item conflict preview & cross-tab reset, 84 tests, zero hardcoded colors, owner-reported Brave check passed | None |
 | Product pivot — Visual Episodes & WatchStage (Phase 3) | Complete locally | `app/lib/visual-episodes.ts`, `ExploreCatalog` (`/explore`), `WatchStage` + interactive 5-scene conceptual SVG `AnbiyaPreviewStage` for `21:33` (semantic tokens, zero embedded text, `prefers-reduced-motion`), 88 tests, owner-reported Brave check passed | None |
-| F06 POC — Al-Anbiya `21:33` 16:9 still illustrations | Draft preview approved in Brave (D06/D07 review pending) | 5 generated calm documentary `16:9` JPEGs in `public/media/anbiya-21-33/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), wired into `AnbiyaPreviewStage` with SVG diagram toggle, excluded from SW precache, `/media/*` cache rule, 89 tests, owner-reported Brave check passed | D06 independent review & D07 provider rights check before marking `published` or deploying publicly |
+| F06 POC — Al-Anbiya `21:33` 16:9 still illustrations | Draft preview approved in Brave (D06/D07 review pending) | 5 generated calm documentary `16:9` JPEGs in `public/media/anbiya-21-33/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), wired into `ScenePreviewStage` with SVG diagram toggle, excluded from SW precache, `/media/*` cache rule, owner-reported Brave check passed | D06 independent review & D07 provider rights check before marking `published` |
+| F06 POC — `ScenePreviewStage` + Ar-Rahman `55:19–20` stills | Draft preview approved in Brave (D06/D07 review pending) | Generalized `AnbiyaPreviewStage` → reusable `ScenePreviewStage`; 5 calm `16:9` nature documentary JPEGs in `public/media/rahman-55-19-20/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), 90 tests, owner-reported Brave check passed | D06/D07 review before marking `published` |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
 
@@ -431,5 +432,19 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - On Node.js 26.13.1, `npm run lint` (103 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**90/90** tests), and `npm run corpus:verify -- --check` passed.
 - Owner verified Ken Burns, cross-fade, and **Mode teater** in Brave on 2027-01-01. Committed and pushed to `origin/main`.
 - Next step: expand illustrative visual POCs to additional ayahs/surahs (reusing `AnbiyaPreviewStage` / generalized `ScenePreviewStage`), or prepare Cloudflare Pages deployment (`ADR 007`) when explicitly authorized.
+
+## Reusable `ScenePreviewStage` & Ar-Rahman `55:19–20` draft stills — 2027-01-01
+
+- Generalized `AnbiyaPreviewStage.tsx` into reusable [ScenePreviewStage.tsx](../../app/components/ScenePreviewStage.tsx) (supporting optional `hasSvgDiagram` so `Al-Anbiya 21:33` retains its SVG toggle while new episodes work cleanly out of the box with Ken Burns, cross-fade, **Mode teater**, hide/show toggle, and audio progress sync). Removed superseded `AnbiyaPreviewStage.tsx` and updated [WatchStage.tsx](../../app/components/WatchStage.tsx) and [app/components/index.ts](../../app/components/index.ts).
+- Generated 5 calm `16:9` nature documentary stills for **Ar-Rahman `55:19–20`** (two seas meeting & natural boundary — zero text, zero boats, zero humans, BR06-clean), visually inspected every image, and saved to `public/media/rahman-55-19-20/` with SHA-256 [manifest.json](../../public/media/rahman-55-19-20/manifest.json) (`status: "draft"`):
+  - `scene-01-two-seas-aerial.jpg` (`745,074 B`, `7a16c21658019578178ab335d48931368fb3dba2e8aebd35667790fadc34daa7`)
+  - `scene-02-distinct-currents.jpg` (`676,518 B`, `6e12fcf6c8b5647bcae6a351e31362f3899fb14fb47c6ad48aa2ae134af33897`)
+  - `scene-03-calm-horizon.jpg` (`551,353 B`, `4c67c1f4b216f2e78cf018e0be653d05699fde0ef5efeceaa967d9ad94b27131`)
+  - `scene-04-strait-currents.jpg` (`721,509 B`, `b1d63dddba8879ba4e2437bee75d72c04854c9969cc261470e40b762de0a18d1`)
+  - `scene-05-ocean-dusk.jpg` (`485,465 B`, `984789481af45b9a8104a07978f598747d5058eee407ee435cdb28086e050fc2`)
+- Added `poc-rahman-55-19-20` to [visual-episodes.ts](../../app/lib/visual-episodes.ts) (covering `55:19` and `55:20`) and updated [scripts/visual-episodes.test.mts](../../scripts/visual-episodes.test.mts) to verify SHA-256 checksums, `status: "draft"`, and `embedded_text: false` across both episodes.
+- On Node.js 26.13.1, `npm run lint` (103 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**90/90** tests), and `npm run corpus:verify -- --check` passed.
+- Owner verified `ScenePreviewStage` and all 5 `Ar-Rahman 55:19–20` stills in Brave on 2027-01-01. Committed and pushed to `origin/main`.
+- Next step: generate 5 draft `16:9` stills for #2 (`Al-Mulk 67:3–4`).
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.
