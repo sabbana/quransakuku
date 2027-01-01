@@ -198,6 +198,7 @@ test("Cloudflare Pages _headers defines security headers and detached cache rule
     ["/manifest.webmanifest", "Cache-Control: public, max-age=3600, must-revalidate"],
     ["/_next/static/*", "Cache-Control: public, max-age=31536000, immutable"],
     ["/fonts/*", "Cache-Control: public, max-age=604800, immutable"],
+    ["/media/*", "Cache-Control: public, max-age=604800, immutable"],
     ["/icon-*.png", "Cache-Control: public, max-age=86400"],
   ]) {
     const rule = byPath.get(path);
@@ -211,4 +212,5 @@ test("Cloudflare Pages _headers defines security headers and detached cache rule
     assert.ok(line.length <= 2000, "Cloudflare Pages header line exceeds 2000-character limit");
   }
   assert.doesNotMatch(read("sw.js").toString(), /"_headers"/);
+  assert.doesNotMatch(read("sw.js").toString(), /"\/media\//);
 });

@@ -5,6 +5,7 @@ export type VisualStoryboardScene = {
   title: string;
   focus: string;
   guard: string;
+  previewImageUrl?: string;
 };
 
 export type VisualMediaAsset = {
@@ -54,7 +55,7 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
     styleLabel: "Ilustrasi kosmik dokumenter",
     status: "draft",
     summary:
-      "Kerangka storyboard 5 adegan netral sesuai spesifikasi F06. Belum memiliki aset video/gambar final, belum melalui tinjauan peninjau independen (D06), dan belum mengklaim tafsir apa pun.",
+      "Kerangka storyboard 5 adegan netral dengan 5 gambar ilustrasi diam (still) 16:9 pratinjau POC. Belum berupa video gerak final, belum melalui tinjauan peninjau independen (D06), dan belum mengklaim tafsir apa pun.",
     illustrationLabel: "Visualisasi tidak berskala",
     scenes: [
       {
@@ -62,18 +63,21 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
         title: "Siang & malam di Bumi",
         focus: "Pergantian batas terang dan bayangan secara tenang pada permukaan Bumi.",
         guard: "Tanpa efek dramatis berlebihan dan tanpa teks tertanam.",
+        previewImageUrl: "/media/anbiya-21-33/scene-01-earth-day-night.jpg",
       },
       {
         order: 2,
         title: "Matahari",
         focus: "Perspektif astronomi luas dengan pencahayaan alami yang lembut.",
         guard: "Tidak menyiratkan klaim astrofisika di luar lingkup ilustratif.",
+        previewImageUrl: "/media/anbiya-21-33/scene-02-sun.jpg",
       },
       {
         order: 3,
         title: "Bulan",
         focus: "Tampilan Bulan yang tenang dengan latar ruang gelap sederhana.",
         guard: "Sediakan gambar diam (still fallback) untuk mode reduced motion.",
+        previewImageUrl: "/media/anbiya-21-33/scene-03-moon.jpg",
       },
       {
         order: 4,
@@ -81,12 +85,14 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
         focus: "Diagram/visual kosmik bersih yang memperlihatkan lintasan gerak halus.",
         guard:
           "Wajib membedakan rotasi dari orbit, berlabel 'Visualisasi tidak berskala', dan tidak mengklaim ayat menetapkan mekanika tata surya modern.",
+        previewImageUrl: "/media/anbiya-21-33/scene-04-orbit.jpg",
       },
       {
         order: 5,
         title: "Ruang luas reflektif",
         focus: "Penutup tenang berlatar bintang dengan ruang lapang untuk overlay teks.",
         guard: "Tanpa potongan mendadak, tanpa musik latar, tanpa teks tertanam.",
+        previewImageUrl: "/media/anbiya-21-33/scene-05-reflective-space.jpg",
       },
     ],
   },

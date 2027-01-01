@@ -31,7 +31,8 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | D05 target hosting & CDN architecture | Target approved (no provisioning yet) | [ADR 007](../adr/007-d05-static-hosting-and-r2-cdn.md) & [d05-hosting-cdn-proposal.md](d05-hosting-cdn-proposal.md) — Cloudflare Pages + R2, `*.pages.dev`, `$0` target + billing alert, DB deferred to F08 | Billing account holder, pre-provisioning verification |
 | Product pivot — EQuran.id API v2 (Phase 1) | Complete locally | [ADR 008](../adr/008-equran-api-v2-pivot.md), `app/lib/equran.ts`, `equran-cache.ts`, `reading-prefs.ts`, self-hosted OFL fonts in `public/fonts/`, CSP updated in `public/_headers`, `/quran` & `/quran/baca`, 80 tests (zero hardcoded colors, 180/180 WCAG pairs), owner-reported Brave check passed | None |
 | Product pivot — Local Library & Backup (Phase 2) | Complete locally | `app/lib/user-library.ts`, `LibraryView`, bookmark/note/history wiring in `QuranReader`, JSON export/import with per-item conflict preview & cross-tab reset, 84 tests, zero hardcoded colors, owner-reported Brave check passed | None |
-| Product pivot — Visual Episodes & WatchStage (Phase 3) | Complete locally | `app/lib/visual-episodes.ts`, `ExploreCatalog` (`/explore`), `WatchStage` + interactive 5-scene conceptual SVG `AnbiyaPreviewStage` for `21:33` (semantic tokens, zero embedded text, `prefers-reduced-motion`), 88 tests, owner-reported Brave check passed | Real reviewed video/still media assets on Cloudflare R2 (`ADR 007`) when ready |
+| Product pivot — Visual Episodes & WatchStage (Phase 3) | Complete locally | `app/lib/visual-episodes.ts`, `ExploreCatalog` (`/explore`), `WatchStage` + interactive 5-scene conceptual SVG `AnbiyaPreviewStage` for `21:33` (semantic tokens, zero embedded text, `prefers-reduced-motion`), 88 tests, owner-reported Brave check passed | None |
+| F06 POC — Al-Anbiya `21:33` 16:9 still illustrations | Draft preview approved in Brave (D06/D07 review pending) | 5 generated calm documentary `16:9` JPEGs in `public/media/anbiya-21-33/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), wired into `AnbiyaPreviewStage` with SVG diagram toggle, excluded from SW precache, `/media/*` cache rule, 89 tests, owner-reported Brave check passed | D06 independent review & D07 provider rights check before marking `published` or deploying publicly |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
 
@@ -407,5 +408,19 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - On Node.js 26.13.1, `npm run lint` (103 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**88/88** tests), and `npm run corpus:verify -- --check` passed.
 - Owner reported Phase 3 and the 5-scene conceptual SVG `AnbiyaPreviewStage` passed Brave checks on 2027-01-01. Committed and pushed to `origin/main`.
 - Next step: produce real reviewed illustrative media assets (stills or motion clips) for `Al-Anbiya 21:33` (and future episodes), validate via `scripts/f06/manifest.mts`, or prepare Cloudflare Pages + R2 deployment when authorized.
+
+## Al-Anbiya 21:33 POC — 5 cosmic documentary still illustrations — 2027-01-01
+
+- Generated 5 calm `16:9` cosmic documentary still illustrations per owner request using `image-generator` (Nano Banana), visually inspected every image (zero text/letters/Arabic/numbers/watermarks, zero depictions of Allah/prophets/humans, calm documentary restraint), and saved to `public/media/anbiya-21-33/` with exact SHA-256 [manifest.json](../../public/media/anbiya-21-33/manifest.json) (`status: "draft"` — **not** marked published while D06 review & D07 provider rights verification remain pending):
+  - `scene-01-earth-day-night.jpg` (`534,575 B`, `d2935f780067e15e49a89dc77b40de8690168608cf533decd4cc86b255e2eac1`)
+  - `scene-02-sun.jpg` (`474,054 B`, `ab727d69a650dab1c923b83bb8d5dbee4015b4ca4726b3e461722d9c6f8ae6ab`)
+  - `scene-03-moon.jpg` (`519,647 B`, `a62178718df40bcf1b382b93a3e548151c761f3fb45927ba629866d018b4b4b8`)
+  - `scene-04-orbit.jpg` (`448,337 B`, `16696b6c0c57d530280ebc183a2422fea3b9047106cb6111ab7cd9a6b3a51cf1`)
+  - `scene-05-reflective-space.jpg` (`479,412 B`, `686fae08c342e1f3a97690be5733af424b6d7dd96c9d2ea1e2513e0593b75790`)
+- Wired stills into [visual-episodes.ts](../../app/lib/visual-episodes.ts) (`previewImageUrl`) and [AnbiyaPreviewStage.tsx](../../app/components/AnbiyaPreviewStage.tsx) (defaults to real 16:9 stills with a clean **Lihat diagram SVG / Lihat ilustrasi** toggle, explicit *Visualisasi tidak berskala · draf belum ditinjau D06* label, and separate Arabic + translation overlay).
+- Added `/media/*` detached cache rule in [public/_headers](../../public/_headers), kept `/media/` excluded from `sw.js` precache, and added SHA-256 + `draft` + `embedded_text: false` assertions in [scripts/visual-episodes.test.mts](../../scripts/visual-episodes.test.mts) and [scripts/shell.test.mjs](../../scripts/shell.test.mjs).
+- On Node.js 26.13.1, `npm run lint` (103 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**89/89** tests), and `npm run corpus:verify -- --check` passed.
+- Owner verified all 5 Al-Anbiya `21:33` still illustrations in Brave on 2027-01-01. Committed and pushed to `origin/main`.
+- Next step: complete D06 independent review & D07 provider terms check before marking `published` or moving media to Cloudflare R2 (`ADR 007`), or expand visual draft episodes to additional pilot ayahs.
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.

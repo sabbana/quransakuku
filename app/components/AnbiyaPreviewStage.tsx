@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { VisualStoryboardScene } from "../lib/visual-episodes";
 import { Button } from "./Button";
 
@@ -145,21 +146,43 @@ export function AnbiyaPreviewStage({
 }: AnbiyaPreviewStageProps) {
   const safeIndex = Math.min(Math.max(0, activeIndex), scenes.length - 1);
   const current = scenes[safeIndex];
+  const hasStill = Boolean(current.previewImageUrl);
+  const [visualMode, setVisualMode] = useState<"still" | "svg">("still");
+  const showStill = hasStill && visualMode === "still";
 
   return (
     <figure className="qs-media-figure">
       <div className="qs-media-aspect">
-        <SceneArtwork order={current.order} reducedMotion={reducedMotion} />
+        {showStill ? (
+          // biome-ignore lint/performance/noImgElement: Static export serves local 16:9 POC stills without Next image optimizer.
+          <img
+            src={current.previewImageUrl}
+            alt={`Ilustrasi diam adegan ${current.order}: ${current.title} (${illustrationLabel})`}
+            className="qs-media-el"
+          />
+        ) : (
+          <SceneArtwork order={current.order} reducedMotion={reducedMotion} />
+        )}
       </div>
 
       <figcaption className="qs-media-caption">
         <span>
-          Pratinjau ilustrasi konseptual (SVG lokal) · <strong>{illustrationLabel}</strong> · bukan
-          video final
+          {showStill ? "Pratinjau ilustrasi diam POC (16:9)" : "Pratinjau diagram SVG lokal"} ·{" "}
+          <strong>{illustrationLabel}</strong> · draf belum ditinjau D06
         </span>
-        <Button variant="tertiary" onClick={onHide}>
-          Sembunyikan visual
-        </Button>
+        <div className="qs-button-row">
+          {hasStill ? (
+            <Button
+              variant="tertiary"
+              onClick={() => setVisualMode(showStill ? "svg" : "still")}
+            >
+              {showStill ? "Lihat diagram SVG" : "Lihat ilustrasi"}
+            </Button>
+          ) : null}
+          <Button variant="tertiary" onClick={onHide}>
+            Sembunyikan visual
+          </Button>
+        </div>
       </figcaption>
 
       <fieldset className="qs-scene-controls" aria-label="Pilih adegan pratinjau">

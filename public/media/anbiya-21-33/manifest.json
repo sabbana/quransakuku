@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "content_id": "poc-anbiya-21-33",
+  "content_version": "0.2.0-draft-stills",
+  "status": "draft",
+  "verse_ranges": [{ "surah": 21, "start_ayah": 33, "end_ayah": 33 }],
+  "style": "scientific-cosmic-illustrative",
+  "sound_policy": "recitation-only-no-music-pending-d06",
+  "label": "Ilustrasi — tidak berskala (Pratinjau POC, belum ditinjau independen D06)",
+  "generated_at": "2027-01-01",
+  "provenance": "Generated locally via project owner request using Antigravity image-generator (Nano Banana). Check provider terms before public commercial/non-profit redistribution (D07).",
+  "assets": [
+    {
+      "id": "scene-01-earth-day-night",
+      "kind": "still",
+      "file": "scene-01-earth-day-night.jpg",
+      "mime": "image/jpeg",
+      "bytes": 534575,
+      "sha256": "d2935f780067e15e49a89dc77b40de8690168608cf533decd4cc86b255e2eac1",
+      "embedded_text": false,
+      "label": "Ilustrasi — tidak berskala"
+    },
+    {
+      "id": "scene-02-sun",
+      "kind": "still",
+      "file": "scene-02-sun.jpg",
+      "mime": "image/jpeg",
+      "bytes": 474054,
+      "sha256": "ab727d69a650dab1c923b83bb8d5dbee4015b4ca4726b3e461722d9c6f8ae6ab",
+      "embedded_text": false,
+      "label": "Ilustrasi — tidak berskala"
+    },
+    {
+      "id": "scene-03-moon",
+      "kind": "still",
+      "file": "scene-03-moon.jpg",
+      "mime": "image/jpeg",
+      "bytes": 519647,
+      "sha256": "a62178718df40bcf1b382b93a3e548151c761f3fb45927ba629866d018b4b4b8",
+      "embedded_text": false,
+      "label": "Ilustrasi — tidak berskala"
+    },
+    {
+      "id": "scene-04-orbit",
+      "kind": "still",
+      "file": "scene-04-orbit.jpg",
+      "mime": "image/jpeg",
+      "bytes": 448337,
+      "sha256": "16696b6c0c57d530280ebc183a2422fea3b9047106cb6111ab7cd9a6b3a51cf1",
+      "embedded_text": false,
+      "label": "Ilustrasi — tidak berskala"
+    },
+    {
+      "id": "scene-05-reflective-space",
+      "kind": "still",
+      "file": "scene-05-reflective-space.jpg",
+      "mime": "image/jpeg",
+      "bytes": 479412,
+      "sha256": "686fae08c342e1f3a97690be5733af424b6d7dd96c9d2ea1e2513e0593b75790",
+      "embedded_text": false,
+      "label": "Ilustrasi — tidak berskala"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewer_id": null,
+    "reviewed_at": null,
+    "decision": null
+  }
+}

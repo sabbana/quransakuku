@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
@@ -98,4 +99,24 @@ test("AnbiyaPreviewStage embeds zero text elements inside SVG frames (BR03)", ()
   const source = readFileSync(new URL("../app/components/AnbiyaPreviewStage.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(source, /<text\b/i);
   assert.doesNotMatch(source, /<tspan\b/i);
+});
+
+test("Al-Anbiya 21:33 POC still assets match manifest SHA-256 and stay draft", () => {
+  const manifestUrl = new URL("../public/media/anbiya-21-33/manifest.json", import.meta.url);
+  const manifest = JSON.parse(readFileSync(manifestUrl, "utf8")) as {
+    status: string;
+    assets: Array<{ id: string; file: string; bytes: number; sha256: string; embedded_text: boolean }>;
+  };
+  assert.equal(manifest.status, "draft");
+  assert.equal(manifest.assets.length, 5);
+  for (const asset of manifest.assets) {
+    assert.equal(asset.embedded_text, false);
+    const bytes = readFileSync(new URL(`../public/media/anbiya-21-33/${asset.file}`, import.meta.url));
+    assert.equal(bytes.byteLength, asset.bytes, `Byte size mismatch for ${asset.file}`);
+    const digest = createHash("sha256").update(bytes).digest("hex");
+    assert.equal(digest, asset.sha256, `SHA-256 mismatch for ${asset.file}`);
+  }
+  for (const scene of VISUAL_EPISODES[0].scenes) {
+    assert.ok(scene.previewImageUrl?.startsWith("/media/anbiya-21-33/"));
+  }
 });

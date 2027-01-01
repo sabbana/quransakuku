@@ -34,6 +34,10 @@
   ! Cache-Control
   Cache-Control: public, max-age=604800, immutable
 
+/media/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, immutable
+
 /icon-*.png
   ! Cache-Control
   Cache-Control: public, max-age=86400
