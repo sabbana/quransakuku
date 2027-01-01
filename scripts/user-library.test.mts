@@ -10,6 +10,7 @@ import {
   deleteNoteItem,
   emptyLibrarySnapshot,
   filterAndSortLibraryItems,
+  getLastReadEntry,
   makeVerseKey,
   parseLibraryBackup,
   parseUserLibrary,
@@ -154,4 +155,19 @@ test("backup serialization, strict parsing and conflict-aware merge work without
   assert.equal(parseLibraryBackup("{bad").ok, false);
   assert.equal(parseLibraryBackup(JSON.stringify({ format: "wrong", version: 1 })).ok, false);
   assert.equal(parseUserLibrary("corrupt").bookmarks.length, 0);
+});
+
+test("getLastReadEntry returns null when empty and newest history record otherwise", () => {
+  assert.equal(getLastReadEntry(emptyLibrarySnapshot()), null);
+  const snap: UserLibrarySnapshot = {
+    bookmarks: [],
+    notes: [],
+    history: [
+      { id: "1:1", surah: 1, ayah: 1, surahName: "Al-Fatihah", mode: "read", at: 100 },
+      { id: "21:33", surah: 21, ayah: 33, surahName: "Al-Anbiya", mode: "watch", at: 500 },
+      { id: "55:19", surah: 55, ayah: 19, surahName: "Ar-Rahman", mode: "learn", at: 300 },
+    ],
+  };
+  assert.equal(getLastReadEntry(snap)?.id, "21:33");
+  assert.equal(getLastReadEntry(snap)?.mode, "watch");
 });

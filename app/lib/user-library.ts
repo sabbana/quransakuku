@@ -332,6 +332,12 @@ export function loadUserLibrary(storage: Pick<Storage, "getItem"> = localStorage
   }
 }
 
+export function getLastReadEntry(snapshot: UserLibrarySnapshot): HistoryRecord | null {
+  if (snapshot.history.length === 0) return null;
+  const [newest] = [...snapshot.history].sort((a, b) => b.at - a.at);
+  return newest ?? null;
+}
+
 export function saveUserLibrary(
   snapshot: UserLibrarySnapshot,
   storage: Pick<Storage, "setItem"> = localStorage,

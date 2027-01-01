@@ -1,18 +1,38 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { type SurahSummary, buildReaderHref, filterSurahs } from "../lib/equran";
+import { useRouter } from "next/navigation";
+import { type FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import {
+  type SurahSummary,
+  buildReaderHref,
+  filterSurahs,
+  parseVerseJump,
+} from "../lib/equran";
 import { type FetchResult, getSurahList } from "../lib/equran-cache";
 import { Button } from "./Button";
 import { EmptyState } from "./EmptyState";
 import { Skeleton } from "./Skeleton";
 
 export function QuranDirectory() {
+  const router = useRouter();
   const [result, setResult] = useState<FetchResult<SurahSummary[]> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [jumpInput, setJumpInput] = useState("");
+  const [jumpError, setJumpError] = useState("");
+
+  const handleJump = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const parsed = parseVerseJump(jumpInput, result?.data);
+    if (!parsed.ok) {
+      setJumpError(parsed.error);
+      return;
+    }
+    setJumpError("");
+    router.push(buildReaderHref({ surah: parsed.surah, ayah: parsed.ayah }));
+  };
 
   const load = useCallback(async (forceRefresh = false) => {
     setLoading(true);
@@ -48,6 +68,34 @@ export function QuranDirectory() {
           dan di-cache sopan di perangkat ini.
         </p>
       </header>
+
+      <form className="qs-jump-form" onSubmit={handleJump} noValidate>
+        <label htmlFor="verse-jump-input" className="qs-field">
+          <span>Lompat cepat ke ayat (surah:ayat)</span>
+        </label>
+        <div className="qs-search-row">
+          <input
+            id="verse-jump-input"
+            type="text"
+            inputMode="text"
+            className="qs-input"
+            placeholder="Contoh: 2:255, 55:19, 67:3, atau 36"
+            value={jumpInput}
+            onChange={(event) => {
+              setJumpInput(event.target.value);
+              if (jumpError) setJumpError("");
+            }}
+          />
+          <Button type="submit" variant="primary">
+            Lompat
+          </Button>
+        </div>
+        {jumpError ? (
+          <p className="qs-error-note" role="alert">
+            {jumpError}
+          </p>
+        ) : null}
+      </form>
 
       <search className="qs-search-row" aria-label="Cari surah">
         <label htmlFor="surah-filter" className="qs-sr-only">

@@ -10,6 +10,7 @@ import {
   parseSurahDetailResponse,
   parseSurahListResponse,
   parseTafsirResponse,
+  parseVerseJump,
 } from "../app/lib/equran.ts";
 import {
   DEFAULT_READING_PREFS,
@@ -192,4 +193,23 @@ test("parseReadingPrefs and stepArabicSize handle defaults and corrupt storage s
   assert.equal(stepArabicSize("sm", -1), "sm");
   assert.equal(stepArabicSize("md", 1), "lg");
   assert.equal(stepArabicSize("xl", 1), "xl");
+});
+
+test("parseVerseJump supports surah:ayah, alternate separators, single surah and bounds checking", () => {
+  assert.deepEqual(parseVerseJump("2:255"), { ok: true, surah: 2, ayah: 255 });
+  assert.deepEqual(parseVerseJump("55.19"), { ok: true, surah: 55, ayah: 19 });
+  assert.deepEqual(parseVerseJump("67 3"), { ok: true, surah: 67, ayah: 3 });
+  assert.deepEqual(parseVerseJump("36"), { ok: true, surah: 36, ayah: 1 });
+
+  assert.equal(parseVerseJump("").ok, false);
+  assert.equal(parseVerseJump("0:1").ok, false);
+  assert.equal(parseVerseJump("115:1").ok, false);
+  assert.equal(parseVerseJump("2:0").ok, false);
+  assert.equal(parseVerseJump("al-fatihah").ok, false);
+
+  const surahs = [makeSummary(1, { namaLatin: "Al-Fatihah", jumlahAyat: 7 })];
+  const tooHigh = parseVerseJump("1:8", surahs);
+  assert.equal(tooHigh.ok, false);
+  if (!tooHigh.ok) assert.match(tooHigh.error, /Al-Fatihah.*7 ayat/);
+  assert.deepEqual(parseVerseJump("1:7", surahs), { ok: true, surah: 1, ayah: 7 });
 });

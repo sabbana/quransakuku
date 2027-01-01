@@ -35,6 +35,7 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | F06 POC — Al-Anbiya `21:33` 16:9 still illustrations | Draft preview approved in Brave (D06/D07 review pending) | 5 generated calm documentary `16:9` JPEGs in `public/media/anbiya-21-33/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), wired into `ScenePreviewStage` with SVG diagram toggle, excluded from SW precache, `/media/*` cache rule, owner-reported Brave check passed | D06 independent review & D07 provider rights check before marking `published` |
 | F06 POC — `ScenePreviewStage` + Ar-Rahman `55:19–20` stills | Draft preview approved in Brave (D06/D07 review pending) | Generalized `AnbiyaPreviewStage` → reusable `ScenePreviewStage`; 5 calm `16:9` nature documentary JPEGs in `public/media/rahman-55-19-20/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), 90 tests, owner-reported Brave check passed | D06/D07 review before marking `published` |
 | F06 POC — Al-Mulk `67:3–4` stills (partial 3/5) | Draft partial wired (2 scenes await quota reset) | 3 calm `16:9` cosmic/sky JPEGs in `public/media/mulk-67-3-4/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), 90 tests | Image generator `HTTP 429` quota reset (~4h36m) for Scenes 2 & 4; owner Brave check & D06/D07 review |
+| Home `ContinueReadingCard` & `/quran` quick jump | Complete locally (Brave check passed) | `ContinueReadingCard.tsx`, `parseVerseJump`, `getLastReadEntry`, `QuranDirectory.tsx`, 92 tests (zero hardcoded colors, 180/180 WCAG pairs), owner-reported Brave check passed | None |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
 
@@ -459,5 +460,15 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - On Node.js 26.13.1, `npm run lint` (103 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**90/90** tests), and `npm run corpus:verify -- --check` passed.
 - Committed and pushed to `origin/main` (3 completed stills; 2 scenes remain pending quota reset).
 - Next step: once image generator quota resets, generate the remaining 2 `Al-Mulk 67:3–4` scenes (`scene-02-twilight-canopy`, `scene-04-deep-cosmos-symmetry`), then continue to `An-Naba 78:6–13` and `Al-Baqarah 2:255`.
+
+## Home `ContinueReadingCard` & `/quran` quick jump — 2027-01-01
+
+- Added `getLastReadEntry()` in [user-library.ts](../../app/lib/user-library.ts) and created [ContinueReadingCard.tsx](../../app/components/ContinueReadingCard.tsx) (exported via [index.ts](../../app/components/index.ts) and wired into [app/page.tsx](../../app/page.tsx)). The card reads the newest visit from local history, returns `null` when history is empty, syncs on window `focus`, and links directly to `/quran/baca?surah=&ayah=&mode=`.
+- Added `parseVerseJump()` in [equran.ts](../../app/lib/equran.ts) (supports `surah:ayah`, `.`, `/`, space, or single surah number, validating `1..114` and `ayah <= jumlahAyat` when the surah list is loaded) and wired `<form className="qs-jump-form">` into [QuranDirectory.tsx](../../app/components/QuranDirectory.tsx) with accessible `role="alert"` error messages.
+- Styled using semantic design tokens only in [components.css](../../app/styles/components.css) (zero hardcoded colors).
+- Added unit tests for `parseVerseJump` in [scripts/equran.test.mts](../../scripts/equran.test.mts) and `getLastReadEntry` in [scripts/user-library.test.mts](../../scripts/user-library.test.mts).
+- On Node.js 26.13.1, `npm run lint` (104 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**92/92** tests), and `npm run corpus:verify -- --check` passed. (`pnpm-lock.yaml` had an unrelated pre-existing modification and was left untouched.)
+- Owner reported Brave check passed on 2027-01-01 (no findings). Committing and pushing to `origin/main`.
+- Next step: resume the remaining 2 `Al-Mulk 67:3–4` scenes once image generator quota resets (~03:12 WIB, 2027-01-02).
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.

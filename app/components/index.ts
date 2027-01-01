@@ -4,6 +4,7 @@ export { Button } from "./Button";
 export type { ButtonProps, ButtonVariant } from "./Button";
 export { ContentAvailability } from "./ContentAvailability";
 export type { ContentAvailabilityProps } from "./ContentAvailability";
+export { ContinueReadingCard } from "./ContinueReadingCard";
 export { Dialog } from "./Dialog";
 export type { DialogProps } from "./Dialog";
 export { EmptyState } from "./EmptyState";

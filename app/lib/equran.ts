@@ -279,3 +279,39 @@ export function buildReaderHref(params: Partial<ReaderRouteParams> & { surah: nu
 export function isCacheFresh(savedAt: number, ttlMs: number, now: number = Date.now()): boolean {
   return Number.isFinite(savedAt) && savedAt <= now && now - savedAt < ttlMs;
 }
+
+export type VerseJumpResult =
+  | { ok: true; surah: number; ayah: number }
+  | { ok: false; error: string };
+
+export function parseVerseJump(
+  raw: string,
+  surahs?: readonly SurahSummary[],
+): VerseJumpResult {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return { ok: false, error: "Masukkan nomor surah atau format surah:ayat (mis. 2:255)." };
+  }
+  const match = trimmed.match(/^(\d{1,3})(?:\s*[:./\s]\s*(\d{1,3}))?$/);
+  if (!match) {
+    return { ok: false, error: "Format tidak dikenali. Gunakan contoh seperti 2:255, 55:19, atau 36." };
+  }
+  const surah = Number.parseInt(match[1], 10);
+  const ayah = match[2] ? Number.parseInt(match[2], 10) : 1;
+  if (!Number.isInteger(surah) || surah < 1 || surah > 114) {
+    return { ok: false, error: "Nomor surah harus antara 1 sampai 114." };
+  }
+  if (!Number.isInteger(ayah) || ayah < 1) {
+    return { ok: false, error: "Nomor ayat harus minimal 1." };
+  }
+  if (surahs) {
+    const info = surahs.find((item) => item.nomor === surah);
+    if (info && ayah > info.jumlahAyat) {
+      return {
+        ok: false,
+        error: `Surah ${info.namaLatin} (${surah}) hanya memiliki ${info.jumlahAyat} ayat.`,
+      };
+    }
+  }
+  return { ok: true, surah, ayah };
+}

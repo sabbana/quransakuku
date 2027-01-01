@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContinueReadingCard } from "./components/ContinueReadingCard";
 import { HomeExperiencePreview } from "./components/HomeExperiencePreview";
 
 const shortcuts = [
@@ -29,6 +30,8 @@ export default function Home() {
           Ruang untuk membaca, menyimak, dan belajar Al-Qur’an.
         </p>
       </header>
+
+      <ContinueReadingCard />
 
       <HomeExperiencePreview />
 
