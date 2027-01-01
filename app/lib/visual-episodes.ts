@@ -258,3 +258,58 @@ export function resolveDisplayAsset(
   }
   return primary;
 }
+
+export type EpisodeVersePosition = {
+  verseIndex: number;
+  totalVerses: number;
+  label: string;
+};
+
+export function formatEpisodeRange(
+  episode: Pick<VisualEpisodeItem, "surah" | "startAyah" | "endAyah">,
+): string {
+  if (episode.endAyah <= episode.startAyah) {
+    return `${episode.surah}:${episode.startAyah}`;
+  }
+  return `${episode.surah}:${episode.startAyah}–${episode.endAyah}`;
+}
+
+export function getEpisodeVersePosition(
+  episode: Pick<VisualEpisodeItem, "startAyah" | "endAyah">,
+  ayahNumber: number,
+): EpisodeVersePosition {
+  const totalVerses = Math.max(1, episode.endAyah - episode.startAyah + 1);
+  const clampedAyah = Math.min(Math.max(ayahNumber, episode.startAyah), episode.endAyah);
+  const verseIndex = clampedAyah - episode.startAyah + 1;
+  const label =
+    totalVerses === 1
+      ? `Ayat ${clampedAyah} · episode 1 ayat`
+      : `Ayat ${clampedAyah} · ${verseIndex} dari ${totalVerses} dalam episode`;
+  return { verseIndex, totalVerses, label };
+}
+
+/**
+ * Maps the active ayah and its intra-ayah playback progress (0..1) smoothly
+ * across the entire passage range of an episode so scenes flow continuously.
+ */
+export function computeEpisodeProgress(
+  episode: Pick<VisualEpisodeItem, "startAyah" | "endAyah">,
+  ayahNumber: number,
+  ayahPlaybackProgress = 0,
+): number {
+  const { verseIndex, totalVerses } = getEpisodeVersePosition(episode, ayahNumber);
+  const clampedPlayback = Number.isFinite(ayahPlaybackProgress)
+    ? Math.min(0.999, Math.max(0, ayahPlaybackProgress))
+    : 0;
+  return Math.min(0.999, Math.max(0, (verseIndex - 1 + clampedPlayback) / totalVerses));
+}
+
+export function computeEpisodeSceneIndex(
+  episode: Pick<VisualEpisodeItem, "startAyah" | "endAyah" | "scenes">,
+  ayahNumber: number,
+  ayahPlaybackProgress = 0,
+): number {
+  if (episode.scenes.length <= 1) return 0;
+  const progress = computeEpisodeProgress(episode, ayahNumber, ayahPlaybackProgress);
+  return Math.min(episode.scenes.length - 1, Math.floor(progress * episode.scenes.length));
+}

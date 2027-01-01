@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { buildReaderHref } from "../lib/equran";
-import { listDraftEpisodes, listPublishedEpisodes } from "../lib/visual-episodes";
+import {
+  formatEpisodeRange,
+  listDraftEpisodes,
+  listPublishedEpisodes,
+} from "../lib/visual-episodes";
 import { EmptyState } from "./EmptyState";
 
 const visualRules = [
@@ -70,7 +74,7 @@ export function ExploreCatalog() {
                   <span className="qs-link-row-text">
                     <span className="qs-status-label">{episode.styleLabel}</span>
                     <span className="qs-link-row-title">
-                      {episode.surahName} {episode.surah}:{episode.startAyah} — {episode.title}
+                      {episode.surahName} {formatEpisodeRange(episode)} — {episode.title}
                     </span>
                     <span className="qs-link-row-desc">{episode.summary}</span>
                   </span>
@@ -96,7 +100,7 @@ export function ExploreCatalog() {
                   Draf konsep · belum ada aset video ({episode.illustrationLabel})
                 </span>
                 <h3>
-                  {episode.surahName} {episode.surah}:{episode.startAyah} — {episode.title}
+                  {episode.surahName} {formatEpisodeRange(episode)} — {episode.title}
                 </h3>
                 <p>{episode.summary}</p>
                 <div className="qs-button-row">

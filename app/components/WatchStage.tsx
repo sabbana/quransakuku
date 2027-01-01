@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  computeEpisodeProgress,
+  computeEpisodeSceneIndex,
   findDraftEpisodeForVerse,
   findPublishedEpisodeForVerse,
+  formatEpisodeRange,
+  getEpisodeVersePosition,
   resolveDisplayAsset,
 } from "../lib/visual-episodes";
 import { Button } from "./Button";
@@ -39,8 +43,8 @@ export function WatchStage({
 }: WatchStageProps) {
   const [visualsVisible, setVisualsVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [sceneIndex, setSceneIndex] = useState(0);
-  const [followAudio, setFollowAudio] = useState(true);
+  const [manualSceneIndex, setManualSceneIndex] = useState(0);
+  const [followEpisode, setFollowEpisode] = useState(true);
 
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
@@ -59,26 +63,46 @@ export function WatchStage({
     () => (published ? null : findDraftEpisodeForVerse(surahNumber, ayahNumber)),
     [published, surahNumber, ayahNumber],
   );
+  const activeEpisode = published ?? draft;
+  const activeEpisodeId = activeEpisode?.id ?? null;
+
+  // Reset stage preferences only when switching to a DIFFERENT episode,
+  // keeping visuals seamless while moving between ayahs inside the same episode.
+  const prevEpisodeIdRef = useRef<string | null>(activeEpisodeId);
+  useEffect(() => {
+    if (prevEpisodeIdRef.current !== activeEpisodeId) {
+      prevEpisodeIdRef.current = activeEpisodeId;
+      setFollowEpisode(true);
+      setVisualsVisible(true);
+      setManualSceneIndex(0);
+    }
+  }, [activeEpisodeId]);
+
   const activeAsset = useMemo(
     () => (published?.manifest ? resolveDisplayAsset(published.manifest, reducedMotion) : null),
     [published, reducedMotion],
   );
 
-  // Advance conceptual preview scenes smoothly while user's audio plays
-  useEffect(() => {
-    if (!draft || !isPlaying || !followAudio || draft.scenes.length === 0) return;
-    const clamped = Math.min(0.999, Math.max(0, playbackProgress));
-    setSceneIndex(Math.floor(clamped * draft.scenes.length));
-  }, [draft, isPlaying, followAudio, playbackProgress]);
+  const effectivePlaybackProgress = isPlaying ? playbackProgress : 0;
+  const episodeProgress = activeEpisode
+    ? computeEpisodeProgress(activeEpisode, ayahNumber, effectivePlaybackProgress)
+    : 0;
+  const episodeRangeLabel = activeEpisode
+    ? `${activeEpisode.surahName} ${formatEpisodeRange(activeEpisode)}`
+    : null;
+  const versePosition = activeEpisode ? getEpisodeVersePosition(activeEpisode, ayahNumber) : null;
+
+  const autoSceneIndex = draft
+    ? computeEpisodeSceneIndex(draft, ayahNumber, effectivePlaybackProgress)
+    : 0;
+  const sceneIndex = followEpisode ? autoSceneIndex : manualSceneIndex;
 
   const handleSelectScene = (index: number) => {
-    setFollowAudio(false);
-    setSceneIndex(index);
+    setFollowEpisode(false);
+    setManualSceneIndex(index);
   };
 
-  const hasDraftPreview = Boolean(
-    draft?.scenes.some((scene) => Boolean(scene.previewImageUrl)),
-  );
+  const hasDraftPreview = Boolean(draft?.scenes.some((scene) => Boolean(scene.previewImageUrl)));
 
   return (
     <div className="qs-watch-stage">
@@ -93,17 +117,13 @@ export function WatchStage({
                 className="qs-media-el"
               />
             ) : (
-              <video
-                src={activeAsset.url}
-                className="qs-media-el"
-                muted
-                playsInline
-                controls
-              />
+              <video src={activeAsset.url} className="qs-media-el" muted playsInline controls />
             )}
           </div>
           <figcaption className="qs-media-caption">
-            <span>{activeAsset.label}</span>
+            <span>
+              {episodeRangeLabel} · {versePosition?.label} · {activeAsset.label}
+            </span>
             <Button variant="tertiary" onClick={() => setVisualsVisible(false)}>
               Sembunyikan visual
             </Button>
@@ -111,6 +131,7 @@ export function WatchStage({
         </figure>
       ) : draft && hasDraftPreview && visualsVisible ? (
         <ScenePreviewStage
+          key={draft.id}
           scenes={draft.scenes}
           activeIndex={sceneIndex}
           onSelectScene={handleSelectScene}
@@ -125,9 +146,15 @@ export function WatchStage({
           arabicText={arabicText}
           translationText={translationText}
           qariName={qariName}
+          episodeRangeLabel={episodeRangeLabel ?? undefined}
+          episodeTitle={draft.title}
+          episodeVerseLabel={versePosition?.label}
+          episodeProgress={episodeProgress}
+          followEpisode={followEpisode}
+          onResumeFollow={() => setFollowEpisode(true)}
           hasSvgDiagram={draft.id === "poc-anbiya-21-33"}
           onTogglePlay={() => {
-            if (!isPlaying) setFollowAudio(true);
+            if (!isPlaying) setFollowEpisode(true);
             onTogglePlay();
           }}
         />
@@ -135,18 +162,18 @@ export function WatchStage({
         <div className="qs-watch-frame">
           <ContentAvailability
             title={
-              !visualsVisible && (published || draft)
+              !visualsVisible && activeEpisode
                 ? "Visual disembunyikan"
                 : `Visual ilustrasi ${surahNumber}:${ayahNumber} belum dipublikasikan`
             }
             description={
-              !visualsVisible && (published || draft)
+              !visualsVisible && activeEpisode
                 ? "Anda dapat tetap menyimak tilawah dan membaca teks ayat terpisah di bawah ini."
-                : "Panggung 16:9 ini hanya menampilkan aset visual terverifikasi milik Qur’an Saku (tanpa video tiruan, tanpa teks tertanam, tanpa autoplay). Sementara itu Anda tetap bisa menyimak tilawah per ayat."
+                : "Panggung 16:9 ini hanya menampilkan aset visual terverifikasi berbasis konteks cerita/tema utuh (tanpa video tiruan, tanpa teks tertanam, tanpa autoplay). Sementara itu Anda tetap bisa menyimak tilawah per ayat."
             }
             action={
               <div className="qs-button-row">
-                {!visualsVisible && (published || draft) ? (
+                {!visualsVisible && activeEpisode ? (
                   <Button variant="primary" onClick={() => setVisualsVisible(true)}>
                     Tampilkan visual
                   </Button>
@@ -165,7 +192,11 @@ export function WatchStage({
 
       <section className="qs-subtitle-panel" aria-label="Teks ayat dan terjemahan">
         <p className="qs-verse-ref">
-          {surahName} {surahNumber}:{ayahNumber} · Qari: {qariName}
+          {surahName} {surahNumber}:{ayahNumber}
+          {activeEpisode && versePosition && versePosition.totalVerses > 1
+            ? ` · Episode ${formatEpisodeRange(activeEpisode)}`
+            : ""}{" "}
+          · Qari: {qariName}
         </p>
         <p className="qs-arabic" lang="ar" dir="rtl">
           {arabicText}
@@ -176,7 +207,7 @@ export function WatchStage({
       {draft ? (
         <section className="qs-reference-card" aria-label="Draf kerangka storyboard">
           <p className="qs-reference-label">
-            Draf konsep storyboard · belum dipublikasikan ({draft.illustrationLabel})
+            Draf episode {episodeRangeLabel} · {versePosition?.label} ({draft.illustrationLabel})
           </p>
           <p className="qs-meta-note">{draft.summary}</p>
           <ol className="qs-storyboard-list">

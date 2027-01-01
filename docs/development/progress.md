@@ -36,6 +36,7 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | F06 POC — `ScenePreviewStage` + Ar-Rahman `55:19–20` stills | Draft preview approved in Brave (D06/D07 review pending) | Generalized `AnbiyaPreviewStage` → reusable `ScenePreviewStage`; 5 calm `16:9` nature documentary JPEGs in `public/media/rahman-55-19-20/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), 90 tests, owner-reported Brave check passed | D06/D07 review before marking `published` |
 | F06 POC — Al-Mulk `67:3–4` stills (partial 3/5) | Draft partial wired (2 scenes await quota reset) | 3 calm `16:9` cosmic/sky JPEGs in `public/media/mulk-67-3-4/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), 90 tests | Image generator `HTTP 429` quota reset (~4h36m) for Scenes 2 & 4; owner Brave check & D06/D07 review |
 | Home `ContinueReadingCard` & `/quran` quick jump | Complete locally (Brave check passed) | `ContinueReadingCard.tsx`, `parseVerseJump`, `getLastReadEntry`, `QuranDirectory.tsx`, 92 tests (zero hardcoded colors, 180/180 WCAG pairs), owner-reported Brave check passed | None |
+| Passage-based visual episode architecture & continuity | Complete locally (Brave check passed) | [passage-based-visual-guidelines.md](passage-based-visual-guidelines.md), `formatEpisodeRange`, `getEpisodeVersePosition`, `computeEpisodeProgress`/`computeEpisodeSceneIndex`, `WatchStage.tsx` (`key={draft.id}` continuity), `ScenePreviewStage.tsx` progress bar, `ExploreCatalog.tsx`, 93 tests, owner-reported Brave check passed | None |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
 
@@ -470,5 +471,16 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - On Node.js 26.13.1, `npm run lint` (104 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**92/92** tests), and `npm run corpus:verify -- --check` passed. (`pnpm-lock.yaml` had an unrelated pre-existing modification and was left untouched.)
 - Owner reported Brave check passed on 2027-01-01 (no findings). Committing and pushing to `origin/main`.
 - Next step: resume the remaining 2 `Al-Mulk 67:3–4` scenes once image generator quota resets (~03:12 WIB, 2027-01-02).
+
+## Passage-based visual episode guidelines & seamless WatchStage continuity — 2027-01-01
+
+- Created [passage-based-visual-guidelines.md](passage-based-visual-guidelines.md) documenting the owner-adopted **passage-based visual storytelling** standard (coherent thematic/narrative verse ranges, 3–6 calm scenes, BR03/BR06/BR07/BR08 integrity rules, and expansion notes for current draft POCs) and cross-linked it from [d06-d07-f06-review-checklist.md](d06-d07-f06-review-checklist.md).
+- Added pure helpers in [visual-episodes.ts](../../app/lib/visual-episodes.ts): `formatEpisodeRange()`, `getEpisodeVersePosition()`, `computeEpisodeProgress()`, and `computeEpisodeSceneIndex()`.
+- Updated [WatchStage.tsx](../../app/components/WatchStage.tsx) to keep stage preferences and `ScenePreviewStage` mounted (`key={draft.id}`) while switching ayahs **within** the same episode, reset only when switching to a different episode (`prevEpisodeIdRef`), and advance scenes across the **full episode range** instead of resetting per ayah.
+- Updated [ScenePreviewStage.tsx](../../app/components/ScenePreviewStage.tsx) and [components.css](../../app/styles/components.css) to display episode range context, active ayah position, an accessible passage progress bar (`role="progressbar"`, semantic tokens only, transition disabled under `prefers-reduced-motion: reduce`), and an *Ikuti alur episode* button when manually paused from auto-sync. Updated [ExploreCatalog.tsx](../../app/components/ExploreCatalog.tsx) to display full ranges (`55:19–20`, `67:3–4`).
+- Extended [scripts/visual-episodes.test.mts](../../scripts/visual-episodes.test.mts) testing all new passage helpers, `WatchStage` continuity invariants, `ExploreCatalog` range formatting, and reduced-motion styles.
+- On Node.js 26.13.1, `npm run lint` (104 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**93/93** tests), and `npm run corpus:verify -- --check` passed. (No new images generated; `pnpm-lock.yaml` left untouched.)
+- Owner reported Brave check passed on 2027-01-01. Committing and pushing to `origin/main`.
+- Next step: resume the remaining 2 `Al-Mulk 67:3–4` scenes after image generator quota resets (~03:12 WIB, 2027-01-02), and consider expanding pilot episodes to fuller passage ranges (`67:1–5`, `21:30–33`).
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.

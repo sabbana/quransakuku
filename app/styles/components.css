@@ -1498,6 +1498,35 @@
   background: var(--surface);
 }
 
+.qs-passage-progress {
+  display: grid;
+  gap: var(--space-2);
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--border);
+}
+
+.qs-passage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.qs-passage-track {
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.qs-passage-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  transition: width var(--motion-base) var(--ease-out);
+}
+
 /* ---------- Ken Burns Motion, Cross-Fade & Theater Mode ---------- */
 
 @keyframes qs-kb-drift-1 {
@@ -1667,6 +1696,7 @@
   .qs-scene-animated .qs-scene-pulse,
   .qs-scene-animated .qs-svg-star-bright,
   .qs-still-layer,
+  .qs-passage-fill,
   .qs-kb-active,
   .qs-theater-dialog[open],
   .qs-dialog[open] {

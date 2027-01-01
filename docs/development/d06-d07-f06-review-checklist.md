@@ -2,7 +2,7 @@
 
 **Status:** Draft checklist — **SEMUA tinjauan, kebijakan suara, hak aset/AI, dan anggaran masih `Pending` / `Blocked`**.  
 **Batasan:** Tidak ada aset yang digenerate, tidak ada klaim tafsir/terjemahan buatan, tidak ada angka anggaran/harga fiktif, dan tidak ada publikasi.  
-**Selaras dengan:** [f06-anbiya-21-33-spec.md](f06-anbiya-21-33-spec.md), [content-policy.md](../governance/content-policy.md), [visual-standard.md](../governance/visual-standard.md), [business-rules.md](../product/business-rules.md) (**BR01–BR10**), dan [cinematic-timeline.md](../architecture/cinematic-timeline.md).
+**Selaras dengan:** [f06-anbiya-21-33-spec.md](f06-anbiya-21-33-spec.md), [passage-based-visual-guidelines.md](passage-based-visual-guidelines.md), [content-policy.md](../governance/content-policy.md), [visual-standard.md](../governance/visual-standard.md), [business-rules.md](../product/business-rules.md) (**BR01–BR10**), dan [cinematic-timeline.md](../architecture/cinematic-timeline.md).
 
 > **Aturan:** Jangan mengarang nama peninjau, hasil tinjauan ilmiah/agama, izin penyedia AI, biaya, atau tanggal persetujuan. Biarkan kolom `Pending` hingga bukti dokumenter terverifikasi tersedia.
 

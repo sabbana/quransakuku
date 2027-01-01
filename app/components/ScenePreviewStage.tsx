@@ -20,6 +20,12 @@ export type ScenePreviewStageProps = {
   arabicText: string;
   translationText: string;
   qariName: string;
+  episodeRangeLabel?: string;
+  episodeTitle?: string;
+  episodeVerseLabel?: string;
+  episodeProgress?: number;
+  followEpisode?: boolean;
+  onResumeFollow?: () => void;
   hasSvgDiagram?: boolean;
 };
 
@@ -192,6 +198,12 @@ export function ScenePreviewStage({
   arabicText,
   translationText,
   qariName,
+  episodeRangeLabel,
+  episodeTitle,
+  episodeVerseLabel,
+  episodeProgress = 0,
+  followEpisode = true,
+  onResumeFollow,
   hasSvgDiagram = false,
 }: ScenePreviewStageProps) {
   const safeIndex = Math.min(Math.max(0, activeIndex), scenes.length - 1);
@@ -200,6 +212,7 @@ export function ScenePreviewStage({
   const canToggleSvg = hasStill && hasSvgDiagram;
   const [visualMode, setVisualMode] = useState<"still" | "svg">("still");
   const showStill = hasStill && (!canToggleSvg || visualMode === "still");
+  const progressPercent = Math.round(Math.min(1, Math.max(0, episodeProgress)) * 100);
 
   const [theaterOpen, setTheaterOpen] = useState(false);
   const theaterRef = useRef<HTMLDialogElement>(null);
@@ -271,6 +284,27 @@ export function ScenePreviewStage({
         </fieldset>
 
         <div className="qs-scene-detail">
+          {episodeRangeLabel ? (
+            <div className="qs-passage-progress">
+              <div className="qs-passage-meta">
+                <p className="qs-meta-note">
+                  <strong>Episode {episodeRangeLabel}</strong>
+                  {episodeTitle ? ` — ${episodeTitle}` : ""}
+                </p>
+                {episodeVerseLabel ? <p className="qs-meta-note">{episodeVerseLabel}</p> : null}
+              </div>
+              <div
+                className="qs-passage-track"
+                role="progressbar"
+                aria-label="Progres dalam rentang ayat episode"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={progressPercent}
+              >
+                <div className="qs-passage-fill" style={{ width: `${progressPercent}%` }} />
+              </div>
+            </div>
+          ) : null}
           <p className="qs-verse-ref">
             Adegan {current.order}/{scenes.length} · {current.title}
           </p>
@@ -301,6 +335,11 @@ export function ScenePreviewStage({
             >
               Berikutnya →
             </Button>
+            {!followEpisode && onResumeFollow ? (
+              <Button variant="tertiary" onClick={onResumeFollow}>
+                Ikuti alur episode
+              </Button>
+            ) : null}
           </div>
         </div>
       </figure>
@@ -321,8 +360,8 @@ export function ScenePreviewStage({
         <div className="qs-theater-layout">
           <div className="qs-theater-head">
             <p id={theaterTitleId} className="qs-verse-ref">
-              Mode teater · {surahName} {surahNumber}:{ayahNumber} · Adegan {current.order}/
-              {scenes.length}
+              Mode teater · {episodeRangeLabel ?? `${surahName} ${surahNumber}:${ayahNumber}`} ·{" "}
+              {episodeVerseLabel ?? `Ayat ${ayahNumber}`} · Adegan {current.order}/{scenes.length}
             </p>
             <div className="qs-button-row">
               {canToggleSvg ? (

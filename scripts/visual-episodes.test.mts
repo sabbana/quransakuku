@@ -5,8 +5,12 @@ import { test } from "node:test";
 import {
   VISUAL_EPISODES,
   type VisualEpisodeItem,
+  computeEpisodeProgress,
+  computeEpisodeSceneIndex,
   findDraftEpisodeForVerse,
   findPublishedEpisodeForVerse,
+  formatEpisodeRange,
+  getEpisodeVersePosition,
   isSafeMediaUrl,
   isValidPublishedEpisode,
   listDraftEpisodes,
@@ -155,4 +159,50 @@ test("Ken Burns, cross-fade and theater mode honor reduced motion and focus rest
   assert.match(reducedBlock[1], /\.qs-kb-active/);
   assert.match(reducedBlock[1], /animation:\s*none;/);
   assert.match(reducedBlock[1], /transform:\s*none;/);
+  assert.match(reducedBlock[1], /\.qs-passage-fill/);
+});
+
+test("passage-based helpers format ranges, track verse positions and map scenes seamlessly", () => {
+  assert.equal(formatEpisodeRange(VISUAL_EPISODES[0]), "21:33");
+  assert.equal(formatEpisodeRange(VISUAL_EPISODES[1]), "55:19–20");
+  assert.equal(formatEpisodeRange(VISUAL_EPISODES[2]), "67:3–4");
+
+  assert.deepEqual(getEpisodeVersePosition(VISUAL_EPISODES[0], 33), {
+    verseIndex: 1,
+    totalVerses: 1,
+    label: "Ayat 33 · episode 1 ayat",
+  });
+  assert.deepEqual(getEpisodeVersePosition(VISUAL_EPISODES[1], 19), {
+    verseIndex: 1,
+    totalVerses: 2,
+    label: "Ayat 19 · 1 dari 2 dalam episode",
+  });
+  assert.deepEqual(getEpisodeVersePosition(VISUAL_EPISODES[1], 20), {
+    verseIndex: 2,
+    totalVerses: 2,
+    label: "Ayat 20 · 2 dari 2 dalam episode",
+  });
+  // Clamps out-of-range inputs safely
+  assert.equal(getEpisodeVersePosition(VISUAL_EPISODES[1], 99).verseIndex, 2);
+
+  // Ar-Rahman 55:19–20 (5 scenes across 2 verses) progresses smoothly without resetting
+  assert.equal(computeEpisodeProgress(VISUAL_EPISODES[1], 19, 0), 0);
+  assert.equal(computeEpisodeProgress(VISUAL_EPISODES[1], 20, 0), 0.5);
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[1], 19, 0), 0);
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[1], 19, 0.5), 1);
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[1], 20, 0), 2);
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[1], 20, 0.5), 3);
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[1], 20, 0.99), 4);
+
+  // WatchStage keeps ScenePreviewStage mounted across ayahs in the same episode via key={draft.id}
+  const watchSource = readFileSync(new URL("../app/components/WatchStage.tsx", import.meta.url), "utf8");
+  assert.match(watchSource, /key=\{draft\.id\}/);
+  assert.match(watchSource, /computeEpisodeSceneIndex/);
+  assert.match(watchSource, /prevEpisodeIdRef/);
+
+  const exploreSource = readFileSync(
+    new URL("../app/components/ExploreCatalog.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(exploreSource, /formatEpisodeRange\(episode\)/);
 });
