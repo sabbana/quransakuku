@@ -1453,6 +1453,159 @@
   background: var(--surface);
 }
 
+/* ---------- Ken Burns Motion, Cross-Fade & Theater Mode ---------- */
+
+@keyframes qs-kb-drift-1 {
+  from {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(-1.5%, -0.8%, 0);
+  }
+}
+
+@keyframes qs-kb-drift-2 {
+  from {
+    transform: scale(1.01) translate3d(-1%, 0.5%, 0);
+  }
+  to {
+    transform: scale(1.07) translate3d(1%, -0.6%, 0);
+  }
+}
+
+@keyframes qs-kb-drift-3 {
+  from {
+    transform: scale(1.06) translate3d(0%, -0.6%, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0%, 0.6%, 0);
+  }
+}
+
+@keyframes qs-kb-drift-4 {
+  from {
+    transform: scale(1) translate3d(1.2%, 0.4%, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(-1.2%, -0.5%, 0);
+  }
+}
+
+@keyframes qs-kb-drift-5 {
+  from {
+    transform: scale(1.04) translate3d(-0.8%, 0%, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0.8%, -0.5%, 0);
+  }
+}
+
+.qs-still-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--canvas);
+}
+
+.qs-still-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 800ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.qs-still-active {
+  opacity: 1;
+}
+
+.qs-kb-1 {
+  animation: qs-kb-drift-1 18s ease-in-out infinite alternate;
+}
+
+.qs-kb-2 {
+  animation: qs-kb-drift-2 18s ease-in-out infinite alternate;
+}
+
+.qs-kb-3 {
+  animation: qs-kb-drift-3 18s ease-in-out infinite alternate;
+}
+
+.qs-kb-4 {
+  animation: qs-kb-drift-4 18s ease-in-out infinite alternate;
+}
+
+.qs-kb-5 {
+  animation: qs-kb-drift-5 18s ease-in-out infinite alternate;
+}
+
+.qs-theater-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: max(var(--space-3), var(--safe-top)) max(var(--space-4), var(--safe-right))
+    max(var(--space-4), var(--safe-bottom)) max(var(--space-4), var(--safe-left));
+  border: 0;
+  border-radius: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  overflow-y: auto;
+}
+
+.qs-theater-dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.qs-theater-dialog[open] {
+  display: grid;
+  animation: qs-dialog-in var(--motion-base) var(--ease-out);
+}
+
+.qs-theater-layout {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  gap: var(--space-4);
+  width: min(72rem, 100%);
+  margin-inline: auto;
+  align-content: center;
+}
+
+.qs-theater-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.qs-theater-stage {
+  width: 100%;
+}
+
+.qs-theater-overlay {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.qs-theater-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
 /* ---------- Reduced Motion Safeguard ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1468,9 +1621,16 @@
   .qs-verse-card,
   .qs-scene-animated .qs-scene-pulse,
   .qs-scene-animated .qs-svg-star-bright,
+  .qs-still-layer,
+  .qs-kb-active,
+  .qs-theater-dialog[open],
   .qs-dialog[open] {
     transition: none;
     animation: none;
+  }
+
+  .qs-kb-active {
+    transform: none;
   }
 
   .qs-btn:active:enabled {

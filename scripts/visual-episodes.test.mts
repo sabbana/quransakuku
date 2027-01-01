@@ -120,3 +120,28 @@ test("Al-Anbiya 21:33 POC still assets match manifest SHA-256 and stay draft", (
     assert.ok(scene.previewImageUrl?.startsWith("/media/anbiya-21-33/"));
   }
 });
+
+test("Ken Burns, cross-fade and theater mode honor reduced motion and focus restore", () => {
+  const stageSource = readFileSync(
+    new URL("../app/components/AnbiyaPreviewStage.tsx", import.meta.url),
+    "utf8",
+  );
+  const css = readFileSync(new URL("../app/styles/components.css", import.meta.url), "utf8");
+
+  assert.match(stageSource, /showModal\(\)/);
+  assert.match(stageSource, /onCancel/);
+  assert.match(stageSource, /theaterOpenerRef\.current\?\.focus\(\)/);
+  assert.match(stageSource, /Mode teater/);
+  assert.match(stageSource, /qs-still-layer/);
+  assert.match(stageSource, /qs-kb-active/);
+
+  assert.match(css, /@keyframes qs-kb-drift-1/);
+  assert.match(css, /\.qs-still-layer\s*\{[^}]*transition:\s*opacity/);
+
+  const reducedBlock = css.match(/@media \(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(reducedBlock, "Missing prefers-reduced-motion block");
+  assert.match(reducedBlock[1], /\.qs-still-layer/);
+  assert.match(reducedBlock[1], /\.qs-kb-active/);
+  assert.match(reducedBlock[1], /animation:\s*none;/);
+  assert.match(reducedBlock[1], /transform:\s*none;/);
+});

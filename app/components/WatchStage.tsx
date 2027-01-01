@@ -115,6 +115,12 @@ export function WatchStage({
           reducedMotion={reducedMotion}
           isPlaying={isPlaying}
           canPlayAudio={canPlayAudio}
+          surahNumber={surahNumber}
+          surahName={surahName}
+          ayahNumber={ayahNumber}
+          arabicText={arabicText}
+          translationText={translationText}
+          qariName={qariName}
           onTogglePlay={() => {
             if (!isPlaying) setFollowAudio(true);
             onTogglePlay();

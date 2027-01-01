@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { VisualStoryboardScene } from "../lib/visual-episodes";
 import { Button } from "./Button";
 
@@ -14,6 +14,12 @@ export type AnbiyaPreviewStageProps = {
   isPlaying: boolean;
   canPlayAudio: boolean;
   onTogglePlay: () => void;
+  surahNumber: number;
+  surahName: string;
+  ayahNumber: number;
+  arabicText: string;
+  translationText: string;
+  qariName: string;
 };
 
 const STARS = [
@@ -68,10 +74,7 @@ function SceneArtwork({ order, reducedMotion }: { order: number; reducedMotion: 
             className="qs-svg-planet-lit"
           />
           <circle cx="400" cy="225" r="112" className="qs-svg-planet-rim" />
-          <path
-            d="M 190 368 Q 400 318 610 368"
-            className="qs-svg-horizon"
-          />
+          <path d="M 190 368 Q 400 318 610 368" className="qs-svg-horizon" />
           <circle cx="578" cy="148" r="24" className="qs-svg-sun-core" />
         </g>
       ) : null}
@@ -133,6 +136,46 @@ function SceneArtwork({ order, reducedMotion }: { order: number; reducedMotion: 
   );
 }
 
+function StillCrossfadeLayer({
+  scenes,
+  safeIndex,
+  illustrationLabel,
+  reducedMotion,
+}: {
+  scenes: readonly VisualStoryboardScene[];
+  safeIndex: number;
+  illustrationLabel: string;
+  reducedMotion: boolean;
+}) {
+  return (
+    <div className="qs-still-stack">
+      {scenes.map((scene, index) => {
+        if (!scene.previewImageUrl) return null;
+        const active = index === safeIndex;
+        const kbVariant = (index % 5) + 1;
+        const classes = [
+          "qs-still-layer",
+          active ? "qs-still-active" : "",
+          active && !reducedMotion ? `qs-kb-active qs-kb-${kbVariant}` : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        return (
+          // biome-ignore lint/performance/noImgElement: Static export serves local 16:9 POC stills without Next image optimizer.
+          <img
+            key={scene.order}
+            src={scene.previewImageUrl}
+            alt={active ? `Ilustrasi diam adegan ${scene.order}: ${scene.title} (${illustrationLabel})` : ""}
+            aria-hidden={!active}
+            className={classes}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
 export function AnbiyaPreviewStage({
   scenes,
   activeIndex,
@@ -143,6 +186,12 @@ export function AnbiyaPreviewStage({
   isPlaying,
   canPlayAudio,
   onTogglePlay,
+  surahNumber,
+  surahName,
+  ayahNumber,
+  arabicText,
+  translationText,
+  qariName,
 }: AnbiyaPreviewStageProps) {
   const safeIndex = Math.min(Math.max(0, activeIndex), scenes.length - 1);
   const current = scenes[safeIndex];
@@ -150,90 +199,196 @@ export function AnbiyaPreviewStage({
   const [visualMode, setVisualMode] = useState<"still" | "svg">("still");
   const showStill = hasStill && visualMode === "still";
 
+  // Accessible Theater / Fullscreen dialog (works reliably on desktop & iOS Safari)
+  const [theaterOpen, setTheaterOpen] = useState(false);
+  const theaterRef = useRef<HTMLDialogElement>(null);
+  const theaterOpenerRef = useRef<HTMLElement | null>(null);
+  const theaterTitleId = useId();
+
+  useEffect(() => {
+    const dialog = theaterRef.current;
+    if (!dialog) return;
+    if (theaterOpen && !dialog.open) {
+      theaterOpenerRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      dialog.showModal();
+    } else if (!theaterOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [theaterOpen]);
+
   return (
-    <figure className="qs-media-figure">
-      <div className="qs-media-aspect">
-        {showStill ? (
-          // biome-ignore lint/performance/noImgElement: Static export serves local 16:9 POC stills without Next image optimizer.
-          <img
-            src={current.previewImageUrl}
-            alt={`Ilustrasi diam adegan ${current.order}: ${current.title} (${illustrationLabel})`}
-            className="qs-media-el"
-          />
-        ) : (
-          <SceneArtwork order={current.order} reducedMotion={reducedMotion} />
-        )}
-      </div>
-
-      <figcaption className="qs-media-caption">
-        <span>
-          {showStill ? "Pratinjau ilustrasi diam POC (16:9)" : "Pratinjau diagram SVG lokal"} ·{" "}
-          <strong>{illustrationLabel}</strong> · draf belum ditinjau D06
-        </span>
-        <div className="qs-button-row">
-          {hasStill ? (
-            <Button
-              variant="tertiary"
-              onClick={() => setVisualMode(showStill ? "svg" : "still")}
-            >
-              {showStill ? "Lihat diagram SVG" : "Lihat ilustrasi"}
-            </Button>
-          ) : null}
-          <Button variant="tertiary" onClick={onHide}>
-            Sembunyikan visual
-          </Button>
+    <>
+      <figure className="qs-media-figure">
+        <div className="qs-media-aspect">
+          {showStill ? (
+            <StillCrossfadeLayer
+              scenes={scenes}
+              safeIndex={safeIndex}
+              illustrationLabel={illustrationLabel}
+              reducedMotion={reducedMotion}
+            />
+          ) : (
+            <SceneArtwork order={current.order} reducedMotion={reducedMotion} />
+          )}
         </div>
-      </figcaption>
 
-      <fieldset className="qs-scene-controls" aria-label="Pilih adegan pratinjau">
-        {scenes.map((scene, index) => {
-          const active = index === safeIndex;
-          return (
-            <Button
-              key={scene.order}
-              variant={active ? "primary" : "secondary"}
-              aria-pressed={active}
-              onClick={() => onSelectScene(index)}
-            >
-              Adegan {scene.order}
+        <figcaption className="qs-media-caption">
+          <span>
+            {showStill ? "Pratinjau ilustrasi diam POC (16:9)" : "Pratinjau diagram SVG lokal"} ·{" "}
+            <strong>{illustrationLabel}</strong> · draf belum ditinjau D06
+          </span>
+          <div className="qs-button-row">
+            <Button variant="secondary" onClick={() => setTheaterOpen(true)}>
+              Mode teater
             </Button>
-          );
-        })}
-      </fieldset>
+            {hasStill ? (
+              <Button variant="tertiary" onClick={() => setVisualMode(showStill ? "svg" : "still")}>
+                {showStill ? "Lihat diagram SVG" : "Lihat ilustrasi"}
+              </Button>
+            ) : null}
+            <Button variant="tertiary" onClick={onHide}>
+              Sembunyikan visual
+            </Button>
+          </div>
+        </figcaption>
 
-      <div className="qs-scene-detail">
-        <p className="qs-verse-ref">
-          Adegan {current.order}/{scenes.length} · {current.title}
-        </p>
-        <p className="qs-meta-note">{current.focus}</p>
-        <p className="qs-meta-note">
-          <strong>Batas akurasi:</strong> {current.guard}
-        </p>
-        <div className="qs-button-row">
-          <Button
-            variant="secondary"
-            disabled={safeIndex <= 0}
-            onClick={() => onSelectScene(safeIndex - 1)}
-          >
-            ← Sebelumnya
-          </Button>
-          <Button
-            variant="primary"
-            disabled={!canPlayAudio}
-            aria-pressed={isPlaying}
-            onClick={onTogglePlay}
-          >
-            {isPlaying ? "Jeda tilawah" : "Putar tilawah 21:33"}
-          </Button>
-          <Button
-            variant="secondary"
-            disabled={safeIndex >= scenes.length - 1}
-            onClick={() => onSelectScene(safeIndex + 1)}
-          >
-            Berikutnya →
-          </Button>
+        <fieldset className="qs-scene-controls" aria-label="Pilih adegan pratinjau">
+          {scenes.map((scene, index) => {
+            const active = index === safeIndex;
+            return (
+              <Button
+                key={scene.order}
+                variant={active ? "primary" : "secondary"}
+                aria-pressed={active}
+                onClick={() => onSelectScene(index)}
+              >
+                Adegan {scene.order}
+              </Button>
+            );
+          })}
+        </fieldset>
+
+        <div className="qs-scene-detail">
+          <p className="qs-verse-ref">
+            Adegan {current.order}/{scenes.length} · {current.title}
+          </p>
+          <p className="qs-meta-note">{current.focus}</p>
+          <p className="qs-meta-note">
+            <strong>Batas akurasi:</strong> {current.guard}
+          </p>
+          <div className="qs-button-row">
+            <Button
+              variant="secondary"
+              disabled={safeIndex <= 0}
+              onClick={() => onSelectScene(safeIndex - 1)}
+            >
+              ← Sebelumnya
+            </Button>
+            <Button
+              variant="primary"
+              disabled={!canPlayAudio}
+              aria-pressed={isPlaying}
+              onClick={onTogglePlay}
+            >
+              {isPlaying ? "Jeda tilawah" : `Putar tilawah ${surahNumber}:${ayahNumber}`}
+            </Button>
+            <Button
+              variant="secondary"
+              disabled={safeIndex >= scenes.length - 1}
+              onClick={() => onSelectScene(safeIndex + 1)}
+            >
+              Berikutnya →
+            </Button>
+          </div>
         </div>
-      </div>
-    </figure>
+      </figure>
+
+      <dialog
+        ref={theaterRef}
+        className="qs-theater-dialog"
+        aria-labelledby={theaterTitleId}
+        onCancel={(event) => {
+          event.preventDefault();
+          setTheaterOpen(false);
+        }}
+        onClose={() => {
+          theaterOpenerRef.current?.focus();
+          theaterOpenerRef.current = null;
+        }}
+      >
+        <div className="qs-theater-layout">
+          <div className="qs-theater-head">
+            <p id={theaterTitleId} className="qs-verse-ref">
+              Mode teater · {surahName} {surahNumber}:{ayahNumber} · Adegan {current.order}/
+              {scenes.length}
+            </p>
+            <div className="qs-button-row">
+              {hasStill ? (
+                <Button
+                  variant="secondary"
+                  onClick={() => setVisualMode(showStill ? "svg" : "still")}
+                >
+                  {showStill ? "Diagram SVG" : "Ilustrasi"}
+                </Button>
+              ) : null}
+              <Button variant="secondary" onClick={() => setTheaterOpen(false)}>
+                Tutup (Esc)
+              </Button>
+            </div>
+          </div>
+
+          <div className="qs-theater-stage">
+            <div className="qs-media-aspect">
+              {showStill ? (
+                <StillCrossfadeLayer
+                  scenes={scenes}
+                  safeIndex={safeIndex}
+                  illustrationLabel={illustrationLabel}
+                  reducedMotion={reducedMotion}
+                />
+              ) : (
+                <SceneArtwork order={current.order} reducedMotion={reducedMotion} />
+              )}
+            </div>
+          </div>
+
+          <section className="qs-theater-overlay" aria-label="Teks ayat dan terjemahan terpisah">
+            <p className="qs-meta-note">
+              {illustrationLabel} · {current.title} · Qari: {qariName}
+            </p>
+            <p className="qs-arabic" lang="ar" dir="rtl">
+              {arabicText}
+            </p>
+            {translationText ? <p className="qs-translation">{translationText}</p> : null}
+          </section>
+
+          <div className="qs-theater-controls">
+            <Button
+              variant="secondary"
+              disabled={safeIndex <= 0}
+              onClick={() => onSelectScene(safeIndex - 1)}
+            >
+              ← Sebelumnya
+            </Button>
+            <Button
+              variant="primary"
+              disabled={!canPlayAudio}
+              aria-pressed={isPlaying}
+              onClick={onTogglePlay}
+            >
+              {isPlaying ? "Jeda tilawah" : "Putar tilawah"}
+            </Button>
+            <Button
+              variant="secondary"
+              disabled={safeIndex >= scenes.length - 1}
+              onClick={() => onSelectScene(safeIndex + 1)}
+            >
+              Berikutnya →
+            </Button>
+          </div>
+        </div>
+      </dialog>
+    </>
   );
 }

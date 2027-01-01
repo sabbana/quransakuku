@@ -423,4 +423,13 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - Owner verified all 5 Al-Anbiya `21:33` still illustrations in Brave on 2027-01-01. Committed and pushed to `origin/main`.
 - Next step: complete D06 independent review & D07 provider terms check before marking `published` or moving media to Cloudflare R2 (`ADR 007`), or expand visual draft episodes to additional pilot ayahs.
 
+## Al-Anbiya 21:33 Watch polish — Ken Burns, cross-fade & theater mode — 2027-01-01
+
+- Added calm 5-variant Ken Burns pan/zoom motion (`18s` gentle drift) and `800ms` opacity cross-fade across the 5 stacked still layers in [AnbiyaPreviewStage.tsx](../../app/components/AnbiyaPreviewStage.tsx) and [app/styles/components.css](../../app/styles/components.css) (semantic tokens only, zero hardcoded colors; all animations, transitions, and transforms disabled under `prefers-reduced-motion: reduce`).
+- Added accessible **Mode teater** full-viewport native `<dialog>` (`showModal()`, `Escape` close, focus restore, works reliably on iOS Safari & desktop browsers) pairing the `16:9` stage with a **separate** DOM Arabic + Indonesian translation + qari panel (**BR03**) and compact scene/audio controls. Updated [WatchStage.tsx](../../app/components/WatchStage.tsx) to pass active verse overlay metadata.
+- Extended [scripts/visual-episodes.test.mts](../../scripts/visual-episodes.test.mts) asserting Ken Burns keyframes, cross-fade transitions, Theater `<dialog>` focus/cancel handling, and `prefers-reduced-motion` safeguards.
+- On Node.js 26.13.1, `npm run lint` (103 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**90/90** tests), and `npm run corpus:verify -- --check` passed.
+- Owner verified Ken Burns, cross-fade, and **Mode teater** in Brave on 2027-01-01. Committed and pushed to `origin/main`.
+- Next step: expand illustrative visual POCs to additional ayahs/surahs (reusing `AnbiyaPreviewStage` / generalized `ScenePreviewStage`), or prepare Cloudflare Pages deployment (`ADR 007`) when explicitly authorized.
+
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.
