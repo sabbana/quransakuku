@@ -1,0 +1,216 @@
+"use client";
+
+import type { VisualStoryboardScene } from "../lib/visual-episodes";
+import { Button } from "./Button";
+
+export type AnbiyaPreviewStageProps = {
+  scenes: readonly VisualStoryboardScene[];
+  activeIndex: number;
+  onSelectScene: (index: number) => void;
+  onHide: () => void;
+  illustrationLabel: string;
+  reducedMotion: boolean;
+  isPlaying: boolean;
+  canPlayAudio: boolean;
+  onTogglePlay: () => void;
+};
+
+const STARS = [
+  [82, 74, 1.8],
+  [148, 128, 1.2],
+  [212, 58, 1.5],
+  [294, 102, 1.1],
+  [354, 52, 1.4],
+  [486, 68, 1.7],
+  [542, 118, 1.2],
+  [618, 62, 1.6],
+  [694, 112, 1.9],
+  [736, 70, 1.3],
+  [112, 268, 1.5],
+  [184, 344, 1.2],
+  [248, 392, 1.7],
+  [612, 326, 1.4],
+  [688, 286, 1.2],
+  [724, 378, 1.8],
+  [432, 396, 1.1],
+  [538, 384, 1.3],
+] as const;
+
+function SceneArtwork({ order, reducedMotion }: { order: number; reducedMotion: boolean }) {
+  const animated = !reducedMotion;
+
+  return (
+    <svg
+      className={`qs-scene-svg ${animated ? "qs-scene-animated" : ""}`}
+      viewBox="0 0 800 450"
+      role="img"
+      aria-label={`Ilustrasi konseptual adegan ${order}`}
+    >
+      <rect x="0" y="0" width="800" height="450" className="qs-svg-sky" />
+
+      {STARS.map(([cx, cy, r], idx) => (
+        <circle
+          key={`${cx}-${cy}`}
+          cx={cx}
+          cy={cy}
+          r={r}
+          className={`qs-svg-star ${idx % 3 === 0 ? "qs-svg-star-bright" : ""}`}
+        />
+      ))}
+
+      {order === 1 ? (
+        <g>
+          <circle cx="400" cy="225" r="142" className="qs-svg-halo" />
+          <circle cx="400" cy="225" r="112" className="qs-svg-planet-dark" />
+          <path
+            d="M 400 113 A 112 112 0 0 1 400 337 A 64 112 0 0 0 400 113 Z"
+            className="qs-svg-planet-lit"
+          />
+          <circle cx="400" cy="225" r="112" className="qs-svg-planet-rim" />
+          <path
+            d="M 190 368 Q 400 318 610 368"
+            className="qs-svg-horizon"
+          />
+          <circle cx="578" cy="148" r="24" className="qs-svg-sun-core" />
+        </g>
+      ) : null}
+
+      {order === 2 ? (
+        <g className="qs-scene-pulse">
+          <circle cx="400" cy="225" r="168" className="qs-svg-sun-ring-outer" />
+          <circle cx="400" cy="225" r="126" className="qs-svg-sun-ring-mid" />
+          <circle cx="400" cy="225" r="92" className="qs-svg-sun-ring-inner" />
+          <circle cx="400" cy="225" r="66" className="qs-svg-sun-core" />
+        </g>
+      ) : null}
+
+      {order === 3 ? (
+        <g>
+          <circle cx="400" cy="225" r="128" className="qs-svg-halo" />
+          <circle cx="400" cy="225" r="88" className="qs-svg-moon-body" />
+          <circle cx="430" cy="208" r="76" className="qs-svg-sky" />
+          <circle cx="352" cy="236" r="10" className="qs-svg-moon-crater" />
+          <circle cx="364" cy="272" r="6" className="qs-svg-moon-crater" />
+          <circle cx="348" cy="198" r="5" className="qs-svg-moon-crater" />
+        </g>
+      ) : null}
+
+      {order === 4 ? (
+        <g>
+          <ellipse cx="400" cy="225" rx="258" ry="118" className="qs-svg-orbit-path" />
+          <circle cx="400" cy="225" r="56" className="qs-svg-sun-ring-inner" />
+          <circle cx="400" cy="225" r="34" className="qs-svg-sun-core" />
+
+          <g className="qs-orbit-group">
+            <circle cx="658" cy="225" r="52" className="qs-svg-moon-orbit" />
+            <circle cx="658" cy="225" r="22" className="qs-svg-planet-dark" />
+            <path
+              d="M 658 203 A 22 22 0 0 0 658 247 A 10 22 0 0 1 658 203 Z"
+              className="qs-svg-planet-lit"
+            />
+            {/* Axial rotation cue (tilted axis line, distinct from orbital ring) */}
+            <line x1="650" y1="194" x2="666" y2="256" className="qs-svg-axis-line" />
+            <circle cx="658" cy="173" r="6" className="qs-svg-moon-body" />
+          </g>
+
+          <path d="M 185 182 Q 204 162 228 152" className="qs-svg-motion-arc" />
+          <path d="M 615 268 Q 596 288 572 298" className="qs-svg-motion-arc" />
+        </g>
+      ) : null}
+
+      {order === 5 ? (
+        <g>
+          <circle cx="400" cy="225" r="190" className="qs-svg-calm-ring" />
+          <circle cx="400" cy="225" r="130" className="qs-svg-calm-ring" />
+          <circle cx="240" cy="160" r="14" className="qs-svg-sun-ring-mid" />
+          <circle cx="240" cy="160" r="7" className="qs-svg-sun-core" />
+          <circle cx="566" cy="278" r="11" className="qs-svg-moon-body" />
+          <line x1="258" y1="168" x2="546" y2="270" className="qs-svg-constellation" />
+        </g>
+      ) : null}
+    </svg>
+  );
+}
+
+export function AnbiyaPreviewStage({
+  scenes,
+  activeIndex,
+  onSelectScene,
+  onHide,
+  illustrationLabel,
+  reducedMotion,
+  isPlaying,
+  canPlayAudio,
+  onTogglePlay,
+}: AnbiyaPreviewStageProps) {
+  const safeIndex = Math.min(Math.max(0, activeIndex), scenes.length - 1);
+  const current = scenes[safeIndex];
+
+  return (
+    <figure className="qs-media-figure">
+      <div className="qs-media-aspect">
+        <SceneArtwork order={current.order} reducedMotion={reducedMotion} />
+      </div>
+
+      <figcaption className="qs-media-caption">
+        <span>
+          Pratinjau ilustrasi konseptual (SVG lokal) · <strong>{illustrationLabel}</strong> · bukan
+          video final
+        </span>
+        <Button variant="tertiary" onClick={onHide}>
+          Sembunyikan visual
+        </Button>
+      </figcaption>
+
+      <fieldset className="qs-scene-controls" aria-label="Pilih adegan pratinjau">
+        {scenes.map((scene, index) => {
+          const active = index === safeIndex;
+          return (
+            <Button
+              key={scene.order}
+              variant={active ? "primary" : "secondary"}
+              aria-pressed={active}
+              onClick={() => onSelectScene(index)}
+            >
+              Adegan {scene.order}
+            </Button>
+          );
+        })}
+      </fieldset>
+
+      <div className="qs-scene-detail">
+        <p className="qs-verse-ref">
+          Adegan {current.order}/{scenes.length} · {current.title}
+        </p>
+        <p className="qs-meta-note">{current.focus}</p>
+        <p className="qs-meta-note">
+          <strong>Batas akurasi:</strong> {current.guard}
+        </p>
+        <div className="qs-button-row">
+          <Button
+            variant="secondary"
+            disabled={safeIndex <= 0}
+            onClick={() => onSelectScene(safeIndex - 1)}
+          >
+            ← Sebelumnya
+          </Button>
+          <Button
+            variant="primary"
+            disabled={!canPlayAudio}
+            aria-pressed={isPlaying}
+            onClick={onTogglePlay}
+          >
+            {isPlaying ? "Jeda tilawah" : "Putar tilawah 21:33"}
+          </Button>
+          <Button
+            variant="secondary"
+            disabled={safeIndex >= scenes.length - 1}
+            onClick={() => onSelectScene(safeIndex + 1)}
+          >
+            Berikutnya →
+          </Button>
+        </div>
+      </div>
+    </figure>
+  );
+}

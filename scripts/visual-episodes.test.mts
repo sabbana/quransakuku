@@ -1,0 +1,101 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import {
+  VISUAL_EPISODES,
+  type VisualEpisodeItem,
+  findDraftEpisodeForVerse,
+  findPublishedEpisodeForVerse,
+  isSafeMediaUrl,
+  isValidPublishedEpisode,
+  listDraftEpisodes,
+  listPublishedEpisodes,
+  resolveDisplayAsset,
+} from "../app/lib/visual-episodes.ts";
+
+test("default catalog keeps Al-Anbiya 21:33 as draft with zero fake published media", () => {
+  assert.equal(listPublishedEpisodes().length, 0);
+  const drafts = listDraftEpisodes();
+  assert.equal(drafts.length, 1);
+  assert.equal(drafts[0].id, "poc-anbiya-21-33");
+  assert.equal(drafts[0].scenes.length, 5);
+  assert.equal(findPublishedEpisodeForVerse(21, 33), null);
+  assert.equal(findDraftEpisodeForVerse(21, 33)?.id, "poc-anbiya-21-33");
+  assert.equal(findDraftEpisodeForVerse(2, 255), null);
+  assert.equal(VISUAL_EPISODES[0].manifest, undefined);
+});
+
+test("isSafeMediaUrl accepts relative paths and https only", () => {
+  assert.equal(isSafeMediaUrl("/media/anbiya-still.webp"), true);
+  assert.equal(isSafeMediaUrl("https://media.example.test/anbiya.mp4"), true);
+  assert.equal(isSafeMediaUrl("http://media.example.test/anbiya.mp4"), false);
+  assert.equal(isSafeMediaUrl("//evil.example/anbiya.mp4"), false);
+  assert.equal(isSafeMediaUrl("javascript:alert(1)"), false);
+  assert.equal(isSafeMediaUrl(""), false);
+});
+
+test("published episode validation enforces embeddedText=false, still fallback and safe URLs", () => {
+  const validPublished: VisualEpisodeItem = {
+    ...VISUAL_EPISODES[0],
+    id: "fixture-published",
+    status: "published",
+    manifest: {
+      contentId: "fixture-published",
+      contentVersion: "1.0.0",
+      defaultAssetId: "motion-1",
+      assets: [
+        {
+          id: "still-1",
+          kind: "still",
+          url: "https://media.example.test/still-1.webp",
+          label: "Visualisasi tidak berskala",
+          embeddedText: false,
+        },
+        {
+          id: "motion-1",
+          kind: "motion-with-still-fallback",
+          url: "https://media.example.test/motion-1.mp4",
+          stillFallbackId: "still-1",
+          label: "Visualisasi tidak berskala",
+          embeddedText: false,
+        },
+      ],
+    },
+  };
+
+  const manifest = validPublished.manifest;
+  assert.ok(manifest);
+  assert.equal(isValidPublishedEpisode(validPublished), true);
+  assert.equal(findPublishedEpisodeForVerse(21, 33, [validPublished])?.id, "fixture-published");
+  assert.equal(resolveDisplayAsset(manifest, false)?.id, "motion-1");
+  assert.equal(resolveDisplayAsset(manifest, true)?.id, "still-1");
+
+  // Missing still fallback must reject published episode
+  const missingFallback: VisualEpisodeItem = {
+    ...validPublished,
+    manifest: {
+      ...manifest,
+      assets: [manifest.assets[1]],
+    },
+  };
+  assert.equal(isValidPublishedEpisode(missingFallback), false);
+
+  // Unsafe URL must reject published episode
+  const unsafeUrl: VisualEpisodeItem = {
+    ...validPublished,
+    manifest: {
+      ...manifest,
+      assets: [
+        { ...manifest.assets[0], url: "http://insecure.example/still.webp" },
+        manifest.assets[1],
+      ],
+    },
+  };
+  assert.equal(isValidPublishedEpisode(unsafeUrl), false);
+});
+
+test("AnbiyaPreviewStage embeds zero text elements inside SVG frames (BR03)", () => {
+  const source = readFileSync(new URL("../app/components/AnbiyaPreviewStage.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /<text\b/i);
+  assert.doesNotMatch(source, /<tspan\b/i);
+});

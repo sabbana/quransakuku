@@ -37,11 +37,11 @@ import {
   upsertNoteItem,
 } from "../lib/user-library";
 import { Button } from "./Button";
-import { ContentAvailability } from "./ContentAvailability";
 import { Dialog } from "./Dialog";
 import { EmptyState } from "./EmptyState";
 import { ModeSwitch } from "./ModeSwitch";
 import { Skeleton } from "./Skeleton";
+import { WatchStage } from "./WatchStage";
 
 const MODE_OPTIONS = [
   { id: "read" as const, label: "Baca", panelId: "reader-panel-read" },
@@ -68,6 +68,7 @@ export function QuranReader() {
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [playbackProgress, setPlaybackProgress] = useState(0);
   const [audioStatus, setAudioStatus] = useState("");
   const [continueOnEnd, setContinueOnEnd] = useState(true);
   const userInitiatedPlayRef = useRef(false);
@@ -443,7 +444,16 @@ export function QuranReader() {
         preload="none"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        onEnded={handleAudioEnded}
+        onTimeUpdate={(event) => {
+          const el = event.currentTarget;
+          if (Number.isFinite(el.duration) && el.duration > 0) {
+            setPlaybackProgress(el.currentTime / el.duration);
+          }
+        }}
+        onEnded={() => {
+          setPlaybackProgress(0);
+          handleAudioEnded();
+        }}
         onError={() => {
           userInitiatedPlayRef.current = false;
           setIsPlaying(false);
@@ -717,36 +727,19 @@ export function QuranReader() {
           aria-label="Mode Tonton"
           className="qs-section"
         >
-          <div className="qs-watch-stage">
-            <div className="qs-watch-frame">
-              <ContentAvailability
-                title={`Visual ilustrasi ${surah.nomor}:${activeAyah} belum dipublikasikan`}
-                description="Panggung 16:9 ini disiapkan untuk video/gambar ilustrasi Qur’an Saku yang terpisah dari teks suci (tanpa teks tertanam di dalam frame, tanpa autoplay). Sementara itu Anda tetap bisa menyimak tilawah per ayat."
-                action={
-                  <div className="qs-button-row">
-                    <Button variant="primary" onClick={togglePlay} disabled={!activeAudioUrl}>
-                      {isPlaying ? "Jeda tilawah" : `Putar tilawah ${surah.nomor}:${activeAyah}`}
-                    </Button>
-                    <Button variant="secondary" onClick={() => handleModeChange("read")}>
-                      Kembali ke Baca
-                    </Button>
-                  </div>
-                }
-              />
-            </div>
-
-            <section className="qs-subtitle-panel" aria-label="Teks ayat dan terjemahan">
-              <p className="qs-verse-ref">
-                {surah.namaLatin} {surah.nomor}:{activeAyah} · Qari: {selectedQariName}
-              </p>
-              <p className="qs-arabic" lang="ar" dir="rtl">
-                {activeVerse.teksArab}
-              </p>
-              {activeVerse.teksIndonesia ? (
-                <p className="qs-translation">{activeVerse.teksIndonesia}</p>
-              ) : null}
-            </section>
-          </div>
+          <WatchStage
+            surahNumber={surah.nomor}
+            surahName={surah.namaLatin}
+            ayahNumber={activeAyah}
+            arabicText={activeVerse.teksArab}
+            translationText={activeVerse.teksIndonesia}
+            qariName={selectedQariName}
+            isPlaying={isPlaying}
+            canPlayAudio={Boolean(activeAudioUrl)}
+            playbackProgress={playbackProgress}
+            onTogglePlay={togglePlay}
+            onReturnToRead={() => handleModeChange("read")}
+          />
         </section>
       ) : null}
 

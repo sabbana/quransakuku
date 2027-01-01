@@ -22,7 +22,7 @@ test("static pages expose the Indonesian shell, routes and installable manifest"
   assert.match(html, /rel="manifest" href="\/manifest.webmanifest"/);
   for (const [route, file, heading] of [
     ["/quran", "quran.html", "Daftar 114 Surah"],
-    ["/explore", "explore.html", "Katalog terpublikasi"],
+    ["/explore", "explore.html", "Katalog visual ilustrasi"],
     ["/library", "library.html", "Ruang pribadi lokal"],
     ["/settings", "settings.html", "Tampilan &amp; preferensi"],
   ]) {

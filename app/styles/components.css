@@ -1092,6 +1092,53 @@
   background: var(--canvas);
 }
 
+.qs-media-figure {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.qs-media-aspect {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+}
+
+.qs-media-el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qs-media-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--ink-secondary);
+  font-size: var(--type-small);
+}
+
+.qs-storyboard-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.qs-storyboard-item {
+  display: grid;
+  gap: 0.125rem;
+  color: var(--ink);
+  font-size: var(--type-ui);
+  line-height: var(--leading-normal);
+}
+
 .qs-subtitle-panel {
   display: grid;
   gap: var(--space-3);
@@ -1243,6 +1290,169 @@
   }
 }
 
+/* ---------- Conceptual 5-Scene SVG Preview (BR03/BR06, Semantic Tokens Only) ---------- */
+
+@keyframes qs-calm-pulse {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes qs-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.qs-scene-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.qs-svg-sky {
+  fill: var(--canvas);
+}
+
+.qs-svg-star {
+  fill: var(--ink-secondary);
+  opacity: 0.4;
+}
+
+.qs-svg-star-bright {
+  fill: var(--ink);
+  opacity: 0.72;
+}
+
+.qs-svg-halo {
+  fill: var(--surface-muted);
+  opacity: 0.65;
+}
+
+.qs-svg-planet-dark {
+  fill: var(--border-strong);
+}
+
+.qs-svg-planet-lit {
+  fill: var(--primary);
+}
+
+.qs-svg-planet-rim {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.qs-svg-horizon {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.qs-svg-sun-ring-outer {
+  fill: var(--accent-bg);
+  opacity: 0.65;
+}
+
+.qs-svg-sun-ring-mid {
+  fill: var(--accent-border);
+  opacity: 0.5;
+}
+
+.qs-svg-sun-ring-inner {
+  fill: var(--accent-border);
+  opacity: 0.85;
+}
+
+.qs-svg-sun-core {
+  fill: var(--accent);
+}
+
+.qs-svg-moon-body {
+  fill: var(--ink-secondary);
+}
+
+.qs-svg-moon-crater {
+  fill: var(--surface-muted);
+  opacity: 0.55;
+}
+
+.qs-svg-orbit-path {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+}
+
+.qs-svg-moon-orbit {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+
+.qs-svg-axis-line {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.qs-svg-motion-arc {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.65;
+}
+
+.qs-svg-calm-ring {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.25;
+  opacity: 0.7;
+}
+
+.qs-svg-constellation {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+  opacity: 0.6;
+}
+
+.qs-scene-animated .qs-scene-pulse {
+  animation: qs-calm-pulse 5s var(--ease-out) infinite;
+}
+
+.qs-scene-animated .qs-svg-star-bright {
+  animation: qs-star-twinkle 4.2s var(--ease-out) infinite;
+}
+
+.qs-scene-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.qs-scene-detail {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
 /* ---------- Reduced Motion Safeguard ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1256,6 +1466,8 @@
   .qs-link-row,
   .qs-surah-row,
   .qs-verse-card,
+  .qs-scene-animated .qs-scene-pulse,
+  .qs-scene-animated .qs-svg-star-bright,
   .qs-dialog[open] {
     transition: none;
     animation: none;
