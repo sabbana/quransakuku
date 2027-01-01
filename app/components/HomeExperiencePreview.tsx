@@ -7,25 +7,31 @@ import { type ExperienceMode, ModeSwitch } from "./ModeSwitch";
 
 const MODE_COPY: Record<
   ExperienceMode,
-  { title: string; description: string; panelLabel: string }
+  { title: string; description: string; panelLabel: string; ctaLabel: string; href: string }
 > = {
   read: {
-    panelLabel: "Status mode Baca",
-    title: "Bacaan Al-Qur’an belum tersedia",
+    panelLabel: "Ringkasan mode Baca",
+    title: "Baca & simak 114 surah",
     description:
-      "Teks mushaf, terjemahan, dan tata letak halaman pada aplikasi publik menunggu verifikasi sumber resmi, peninjau berkualifikasi, serta izin tertulis.",
+      "Teks Arab, transliterasi opsional, terjemahan bahasa Indonesia, dan audio per ayat (6 qari) dimuat langsung dari EQuran.id API v2 dengan cache lokal sopan di browser.",
+    ctaLabel: "Buka daftar surah",
+    href: "/quran",
   },
   watch: {
-    panelLabel: "Status mode Tonton",
-    title: "Visual pendamping dan tilawah belum tersedia",
+    panelLabel: "Ringkasan mode Tonton",
+    title: "Ruang visual video ilustrasi (Watch)",
     description:
-      "Mode Tonton membutuhkan rekaman qari berizin, penanda waktu ayat terverifikasi, serta tinjauan konten sebelum dipublikasikan. Tidak ada pemutaran otomatis.",
+      "Visualisasi ilustrasi per ayat sedang disiapkan terpisah dari teks suci (tanpa teks tertanam di video, tanpa autoplay). Anda tetap dapat membuka panggung Tonton dan menyimak tilawah per ayat.",
+    ctaLabel: "Buka panggung Tonton (21:33)",
+    href: "/quran/baca?surah=21&ayah=33&mode=watch",
   },
   learn: {
-    panelLabel: "Status mode Pelajari",
-    title: "Tafsir dan materi pembelajaran belum tersedia",
+    panelLabel: "Ringkasan mode Pelajari",
+    title: "Tafsir terpisah dari teks ayat",
     description:
-      "Materi terjemahan, tafsir, konteks ilmiah, dan rujukan hanya ditampilkan setelah tinjauan manusia dan pencatatan lisensi selesai. Tidak ada tafsir otomatis.",
+      "Tafsir per ayat dimuat sesuai permintaan dari endpoint EQuran.id API v2 (sumber Kemenag RI) dan ditampilkan terpisah dari teks Arab dengan atribusi jelas.",
+    ctaLabel: "Buka tafsir (1:1)",
+    href: "/quran/baca?surah=1&ayah=1&mode=learn",
   },
 };
 
@@ -52,8 +58,8 @@ export function HomeExperiencePreview() {
           title={current.title}
           description={current.description}
           action={
-            <Link href="/settings" className="qs-btn">
-              Atur tema &amp; tampilan
+            <Link href={current.href} className="qs-btn qs-btn-primary">
+              {current.ctaLabel}
             </Link>
           }
         />

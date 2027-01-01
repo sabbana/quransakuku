@@ -4,16 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Logo } from "./Logo";
-import { ExploreIcon, HomeIcon, LibraryIcon, SettingsIcon } from "./NavIcons";
+import { ExploreIcon, HomeIcon, LibraryIcon, QuranIcon, SettingsIcon } from "./NavIcons";
 
 export type NavItem = {
-  href: "/" | "/explore" | "/library" | "/settings";
+  href: "/" | "/quran" | "/explore" | "/library" | "/settings";
   label: string;
   renderIcon: () => ReactNode;
 };
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/", label: "Beranda", renderIcon: () => <HomeIcon /> },
+  { href: "/quran", label: "Al-Qur’an", renderIcon: () => <QuranIcon /> },
   { href: "/explore", label: "Jelajahi", renderIcon: () => <ExploreIcon /> },
   { href: "/library", label: "Koleksi", renderIcon: () => <LibraryIcon /> },
   { href: "/settings", label: "Pengaturan", renderIcon: () => <SettingsIcon /> },

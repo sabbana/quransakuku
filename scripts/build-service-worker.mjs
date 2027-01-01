@@ -4,6 +4,8 @@ import { renderShellWorker } from "./render-shell-worker.mts";
 const output = new URL("../out/", import.meta.url);
 const routeFiles = new Map([
   ["/", "index.html"],
+  ["/quran", "quran.html"],
+  ["/quran/baca", "quran/baca.html"],
   ["/explore", "explore.html"],
   ["/library", "library.html"],
   ["/settings", "settings.html"],
@@ -14,6 +16,11 @@ const assets = [
   "/manifest.webmanifest",
   "/icon-192.png",
   "/icon-512.png",
+  ...globSync("fonts/*", { cwd: output })
+    .map((path) => path.replaceAll("\\", "/"))
+    .filter((path) => statSync(new URL(path, output)).isFile())
+    .map((path) => `/${path}`)
+    .sort(),
   ...globSync("_next/static/**/*", { cwd: output })
     .map((path) => path.replaceAll("\\", "/"))
     .filter((path) => statSync(new URL(path, output)).isFile())

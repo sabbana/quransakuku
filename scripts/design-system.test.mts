@@ -181,8 +181,8 @@ test("application styles, pages and components contain zero hardcoded colors", (
   const pageFiles = collectFiles(appDirUrl, [".tsx"]).filter((url) =>
     url.pathname.endsWith("/page.tsx"),
   );
-  assert.ok(componentFiles.length >= 11, "Expected shared UI components in app/components/");
-  assert.ok(pageFiles.length >= 4, "Expected /, /explore, /library, /settings pages");
+  assert.ok(componentFiles.length >= 13, "Expected shared UI components in app/components/");
+  assert.ok(pageFiles.length >= 6, "Expected /, /quran, /quran/baca, /explore, /library, /settings pages");
 
   const targets: readonly URL[] = [
     appStylesUrl,

@@ -8,6 +8,8 @@ const read = (file) => readFileSync(new URL(file, output));
 
 const routeFiles = new Map([
   ["/", "index.html"],
+  ["/quran", "quran.html"],
+  ["/quran/baca", "quran/baca.html"],
   ["/explore", "explore.html"],
   ["/library", "library.html"],
   ["/settings", "settings.html"],
@@ -19,6 +21,7 @@ test("static pages expose the Indonesian shell, routes and installable manifest"
   assert.match(html, /<h1[^>]*>Qur’an Saku<\/h1>/);
   assert.match(html, /rel="manifest" href="\/manifest.webmanifest"/);
   for (const [route, file, heading] of [
+    ["/quran", "quran.html", "Daftar 114 Surah"],
     ["/explore", "explore.html", "Katalog terpublikasi"],
     ["/library", "library.html", "Ruang pribadi lokal"],
     ["/settings", "settings.html", "Tampilan &amp; preferensi"],
@@ -28,6 +31,8 @@ test("static pages expose the Indonesian shell, routes and installable manifest"
     assert.match(pageHtml, new RegExp(`<h1[^>]*>${heading}<\\/h1>`), `Missing heading on ${route}`);
     assert.doesNotMatch(pageHtml, /DUMMY TEKS|dummy-edition|Prototipe Baca|tanzil-uthmani/);
   }
+  assert.match(read("quran/baca.html").toString(), /<html lang="id">/);
+  assert.doesNotMatch(read("quran/baca.html").toString(), /DUMMY TEKS|dummy-edition|Prototipe Baca|tanzil-uthmani/);
   assert.doesNotMatch(html, /DUMMY TEKS|dummy-edition|Prototipe Baca|tanzil-uthmani/);
   assert.equal(existsSync(new URL("reader-data.json", output)), false);
   assert.equal(existsSync(new URL("reader-sw.js", output)), false);
@@ -59,9 +64,14 @@ test("static pages expose the Indonesian shell, routes and installable manifest"
   assert.equal(existsSync(new URL("audio-manifest.json", output)), false);
   assert.equal(existsSync(new URL("audio/fixture-qari-a.wav", output)), false);
   assert.equal(existsSync(new URL("audio/fixture-qari-b.wav", output)), false);
-  assert.equal(existsSync(new URL("fonts/Amiri-Regular.ttf", output)), false);
-  assert.equal(existsSync(new URL("fonts/ScheherazadeNew-Regular.ttf", output)), false);
-  assert.equal(existsSync(new URL("fonts/NotoNaskhArabic.ttf", output)), false);
+  for (const [fontFile, licenseFile] of [
+    ["fonts/Amiri-Regular.ttf", "fonts/Amiri-OFL.txt"],
+    ["fonts/ScheherazadeNew-Regular.ttf", "fonts/ScheherazadeNew-OFL.txt"],
+    ["fonts/NotoNaskhArabic.ttf", "fonts/NotoNaskhArabic-OFL.txt"],
+  ]) {
+    assert.ok(read(fontFile).byteLength > 50_000, `Missing or invalid font ${fontFile}`);
+    assert.match(read(licenseFile).toString(), /SIL Open Font License, Version 1\.1/);
+  }
 
   const manifest = JSON.parse(read("manifest.webmanifest"));
   assert.equal(manifest.start_url, "/");
@@ -117,6 +127,8 @@ test("service worker precaches the shell and skips private and cross-origin requ
     return result;
   };
   assert.deepEqual(await fetch(`${origin}/`), read("index.html"));
+  assert.deepEqual(await fetch(`${origin}/quran`), read("quran.html"));
+  assert.deepEqual(await fetch(`${origin}/quran/baca`), read("quran/baca.html"));
   assert.deepEqual(await fetch(`${origin}/explore`), read("explore.html"));
   assert.deepEqual(await fetch(`${origin}/library`), read("library.html"));
   assert.deepEqual(await fetch(`${origin}/settings`), read("settings.html"));
@@ -172,7 +184,8 @@ test("Cloudflare Pages _headers defines security headers and detached cache rule
     "base-uri 'self'",
     "object-src 'none'",
     "frame-ancestors 'none'",
-    "connect-src 'self'",
+    "connect-src 'self' https://equran.id",
+    "media-src 'self' https://cdn.equran.id",
     "font-src 'self'",
     "worker-src 'self'",
   ]) {
@@ -184,6 +197,7 @@ test("Cloudflare Pages _headers defines security headers and detached cache rule
     ["/sw.js", "Cache-Control: no-cache, no-store, must-revalidate"],
     ["/manifest.webmanifest", "Cache-Control: public, max-age=3600, must-revalidate"],
     ["/_next/static/*", "Cache-Control: public, max-age=31536000, immutable"],
+    ["/fonts/*", "Cache-Control: public, max-age=604800, immutable"],
     ["/icon-*.png", "Cache-Control: public, max-age=86400"],
   ]) {
     const rule = byPath.get(path);

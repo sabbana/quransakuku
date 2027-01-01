@@ -13,6 +13,8 @@ export { Logo } from "./Logo";
 export type { LogoProps } from "./Logo";
 export { ModeSwitch } from "./ModeSwitch";
 export type { ExperienceMode, ModeOption, ModeSwitchProps } from "./ModeSwitch";
+export { QuranDirectory } from "./QuranDirectory";
+export { QuranReader } from "./QuranReader";
 export { Skeleton } from "./Skeleton";
 export type { SkeletonProps } from "./Skeleton";
 export { ThemePicker } from "./ThemePicker";

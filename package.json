@@ -10,7 +10,7 @@
     "lint": "biome lint --error-on-warnings app scripts next.config.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "build": "next build && node scripts/build-service-worker.mjs",
-    "test": "node --test scripts/shell.test.mjs scripts/design-system.test.mts scripts/f06/*.test.mts scripts/pre-f02/pack.test.mts scripts/local-corpus/*.test.mts scripts/local-reader/*.test.mts scripts/dummy-reader/*.test.mts",
+    "test": "node --test scripts/shell.test.mjs scripts/design-system.test.mts scripts/equran.test.mts scripts/f06/*.test.mts scripts/pre-f02/pack.test.mts scripts/local-corpus/*.test.mts scripts/local-reader/*.test.mts scripts/dummy-reader/*.test.mts",
     "pack:dummy": "node scripts/pre-f02/build-dummy-pack.mts",
     "corpus:verify": "node scripts/local-corpus/verify.mts",
     "corpus:pack": "node scripts/local-corpus/build-pack.mts",

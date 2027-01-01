@@ -23,6 +23,15 @@ export function HomeIcon({ className }: IconProps) {
   );
 }
 
+export function QuranIcon({ className }: IconProps) {
+  return (
+    <svg {...baseProps} aria-hidden="true" className={className}>
+      <path d="M2.5 6.5c3-1.2 6.5-1 9.5 1 3-2 6.5-2.2 9.5-1v11c-3-1.2-6.5-1-9.5 1-3-2-6.5-2.2-9.5-1z" />
+      <path d="M12 7.5v11" />
+    </svg>
+  );
+}
+
 export function ExploreIcon({ className }: IconProps) {
   return (
     <svg {...baseProps} aria-hidden="true" className={className}>
