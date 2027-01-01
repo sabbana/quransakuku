@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "content_id": "poc-mulk-67-3-4",
+  "content_version": "0.1.0-draft-partial-stills",
+  "status": "draft",
+  "verse_ranges": [{ "surah": 67, "start_ayah": 3, "end_ayah": 4 }],
+  "style": "cosmic-sky-documentary-illustrative",
+  "sound_policy": "recitation-only-no-music-pending-d06",
+  "label": "Ilustrasi — tidak berskala (3/5 adegan selesai; Adegan 2 & 4 menunggu reset kuota generator gambar)",
+  "generated_at": "2027-01-01",
+  "provenance": "Generated locally via project owner request using Antigravity image-generator (Nano Banana). Remaining 2 scenes paused due to HTTP 429 quota limit. Check provider terms before public redistribution (D07).",
+  "assets": [
+    {
+      "id": "scene-01-layered-atmosphere",
+      "kind": "still",
+      "file": "scene-01-layered-atmosphere.jpg",
+      "mime": "image/jpeg",
+      "bytes": 505082,
+      "sha256": "861836f3a93b0d29df928e3a894cfc5c35667e34ec701789c0a870ada82017ce",
+      "embedded_text": false,
+      "label": "Ilustrasi — lapisan atmosfer Bumi"
+    },
+    {
+      "id": "scene-03-ordered-starfield",
+      "kind": "still",
+      "file": "scene-03-ordered-starfield.jpg",
+      "mime": "image/jpeg",
+      "bytes": 985444,
+      "sha256": "2f025c9d5513af9ab4fa53d920e81dcfe79acd9c6a84bd81913d01187645921d",
+      "embedded_text": false,
+      "label": "Ilustrasi — keteraturan bintang di langit malam"
+    },
+    {
+      "id": "scene-05-quiet-night",
+      "kind": "still",
+      "file": "scene-05-quiet-night.jpg",
+      "mime": "image/jpeg",
+      "bytes": 420675,
+      "sha256": "47e7e294c63a7b8c07aedc38bf81725d2c642367563fbd31c98e995b64dfe63e",
+      "embedded_text": false,
+      "label": "Ilustrasi — keheningan langit malam"
+    }
+  ],
+  "pending_scenes": [
+    "scene-02-twilight-canopy (blocked by HTTP 429 quota reset)",
+    "scene-04-deep-cosmos-symmetry (blocked by HTTP 429 quota reset)"
+  ],
+  "review": {
+    "status": "draft",
+    "reviewer_id": null,
+    "reviewed_at": null,
+    "decision": null
+  }
+}

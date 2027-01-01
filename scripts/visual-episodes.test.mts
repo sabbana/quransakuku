@@ -14,22 +14,25 @@ import {
   resolveDisplayAsset,
 } from "../app/lib/visual-episodes.ts";
 
-test("default catalog keeps Al-Anbiya 21:33 and Ar-Rahman 55:19-20 as drafts with zero fake published media", () => {
+test("default catalog keeps pilot episodes as drafts with zero fake published media", () => {
   assert.equal(listPublishedEpisodes().length, 0);
   const drafts = listDraftEpisodes();
   assert.deepEqual(
     drafts.map((d) => d.id),
-    ["poc-anbiya-21-33", "poc-rahman-55-19-20"],
+    ["poc-anbiya-21-33", "poc-rahman-55-19-20", "poc-mulk-67-3-4"],
   );
   assert.equal(findPublishedEpisodeForVerse(21, 33), null);
   assert.equal(findPublishedEpisodeForVerse(55, 19), null);
+  assert.equal(findPublishedEpisodeForVerse(67, 3), null);
   assert.equal(findDraftEpisodeForVerse(21, 33)?.id, "poc-anbiya-21-33");
   assert.equal(findDraftEpisodeForVerse(55, 19)?.id, "poc-rahman-55-19-20");
   assert.equal(findDraftEpisodeForVerse(55, 20)?.id, "poc-rahman-55-19-20");
+  assert.equal(findDraftEpisodeForVerse(67, 3)?.id, "poc-mulk-67-3-4");
+  assert.equal(findDraftEpisodeForVerse(67, 4)?.id, "poc-mulk-67-3-4");
   assert.equal(findDraftEpisodeForVerse(2, 255), null);
   for (const episode of VISUAL_EPISODES) {
     assert.equal(episode.manifest, undefined);
-    assert.equal(episode.scenes.length, 5);
+    assert.ok(episode.scenes.length >= 3);
   }
 });
 
@@ -104,9 +107,10 @@ test("ScenePreviewStage embeds zero text elements inside SVG frames (BR03)", () 
 });
 
 test("all draft POC still manifests match SHA-256 and stay draft", () => {
-  for (const [folder, episode] of [
-    ["anbiya-21-33", VISUAL_EPISODES[0]],
-    ["rahman-55-19-20", VISUAL_EPISODES[1]],
+  for (const [folder, episode, expectedCount] of [
+    ["anbiya-21-33", VISUAL_EPISODES[0], 5],
+    ["rahman-55-19-20", VISUAL_EPISODES[1], 5],
+    ["mulk-67-3-4", VISUAL_EPISODES[2], 3],
   ] as const) {
     const manifestUrl = new URL(`../public/media/${folder}/manifest.json`, import.meta.url);
     const manifest = JSON.parse(readFileSync(manifestUrl, "utf8")) as {
@@ -114,7 +118,7 @@ test("all draft POC still manifests match SHA-256 and stay draft", () => {
       assets: Array<{ id: string; file: string; bytes: number; sha256: string; embedded_text: boolean }>;
     };
     assert.equal(manifest.status, "draft");
-    assert.equal(manifest.assets.length, 5);
+    assert.equal(manifest.assets.length, expectedCount);
     for (const asset of manifest.assets) {
       assert.equal(asset.embedded_text, false);
       const bytes = readFileSync(new URL(`../public/media/${folder}/${asset.file}`, import.meta.url));

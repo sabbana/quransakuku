@@ -34,6 +34,7 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | Product pivot — Visual Episodes & WatchStage (Phase 3) | Complete locally | `app/lib/visual-episodes.ts`, `ExploreCatalog` (`/explore`), `WatchStage` + interactive 5-scene conceptual SVG `AnbiyaPreviewStage` for `21:33` (semantic tokens, zero embedded text, `prefers-reduced-motion`), 88 tests, owner-reported Brave check passed | None |
 | F06 POC — Al-Anbiya `21:33` 16:9 still illustrations | Draft preview approved in Brave (D06/D07 review pending) | 5 generated calm documentary `16:9` JPEGs in `public/media/anbiya-21-33/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), wired into `ScenePreviewStage` with SVG diagram toggle, excluded from SW precache, `/media/*` cache rule, owner-reported Brave check passed | D06 independent review & D07 provider rights check before marking `published` |
 | F06 POC — `ScenePreviewStage` + Ar-Rahman `55:19–20` stills | Draft preview approved in Brave (D06/D07 review pending) | Generalized `AnbiyaPreviewStage` → reusable `ScenePreviewStage`; 5 calm `16:9` nature documentary JPEGs in `public/media/rahman-55-19-20/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), 90 tests, owner-reported Brave check passed | D06/D07 review before marking `published` |
+| F06 POC — Al-Mulk `67:3–4` stills (partial 3/5) | Draft partial wired (2 scenes await quota reset) | 3 calm `16:9` cosmic/sky JPEGs in `public/media/mulk-67-3-4/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), 90 tests | Image generator `HTTP 429` quota reset (~4h36m) for Scenes 2 & 4; owner Brave check & D06/D07 review |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
 
@@ -446,5 +447,17 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - On Node.js 26.13.1, `npm run lint` (103 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**90/90** tests), and `npm run corpus:verify -- --check` passed.
 - Owner verified `ScenePreviewStage` and all 5 `Ar-Rahman 55:19–20` stills in Brave on 2027-01-01. Committed and pushed to `origin/main`.
 - Next step: generate 5 draft `16:9` stills for #2 (`Al-Mulk 67:3–4`).
+
+## Al-Mulk `67:3–4` draft stills (partial 3/5 — quota 429) — 2027-01-01
+
+- Generated and visually inspected 3 calm `16:9` sky/cosmic documentary stills for **Al-Mulk `67:3–4`** (zero text, zero forbidden imagery, BR06-clean) and saved to `public/media/mulk-67-3-4/` with SHA-256 [manifest.json](../../public/media/mulk-67-3-4/manifest.json) (`status: "draft"`):
+  - `scene-01-layered-atmosphere.jpg` (`505,082 B`, `861836f3a93b0d29df928e3a894cfc5c35667e34ec701789c0a870ada82017ce`)
+  - `scene-03-ordered-starfield.jpg` (`985,444 B`, `2f025c9d5513af9ab4fa53d920e81dcfe79acd9c6a84bd81913d01187645921d`)
+  - `scene-05-quiet-night.jpg` (`420,675 B`, `47e7e294c63a7b8c07aedc38bf81725d2c642367563fbd31c98e995b64dfe63e`)
+- The remaining 2 requested scenes (`scene-02-twilight-canopy`, `scene-04-deep-cosmos-symmetry`) hit **`HTTP 429 RESOURCE_EXHAUSTED`** (generator quota resets after ~`4h 37m`). Not retried.
+- Wired the 3 completed scenes cleanly into [visual-episodes.ts](../../app/lib/visual-episodes.ts) (`poc-mulk-67-3-4`, covering `67:3` and `67:4`, zero broken images) and updated [scripts/visual-episodes.test.mts](../../scripts/visual-episodes.test.mts) to verify SHA-256 across all 13 stills (3 draft episodes).
+- On Node.js 26.13.1, `npm run lint` (103 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**90/90** tests), and `npm run corpus:verify -- --check` passed.
+- Committed and pushed to `origin/main` (3 completed stills; 2 scenes remain pending quota reset).
+- Next step: once image generator quota resets, generate the remaining 2 `Al-Mulk 67:3–4` scenes (`scene-02-twilight-canopy`, `scene-04-deep-cosmos-symmetry`), then continue to `An-Naba 78:6–13` and `Al-Baqarah 2:255`.
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.

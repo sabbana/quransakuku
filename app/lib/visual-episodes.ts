@@ -146,6 +146,42 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
       },
     ],
   },
+  {
+    id: "poc-mulk-67-3-4",
+    surah: 67,
+    startAyah: 3,
+    endAyah: 4,
+    surahName: "Al-Mulk",
+    title: "Lapisan atmosfer dan keteraturan langit malam",
+    styleLabel: "Ilustrasi langit & kosmos",
+    status: "draft",
+    summary:
+      "Draf parsial (3 dari 5 adegan selesai): lapisan atmosfer Bumi, hamparan bintang malam, dan langit hening reflektif. Dua adegan tambahan (senja berlapis & galaksi jauh) menunggu reset kuota generator gambar.",
+    illustrationLabel: "Ilustrasi — tidak berskala",
+    scenes: [
+      {
+        order: 1,
+        title: "Lapisan atmosfer Bumi",
+        focus: "Lengkungan Bumi dengan lapisan atmosfer bening yang memudar halus ke angkasa gelap.",
+        guard: "Bersifat ilustratif; bukan penggambaran literal alam gaib atau tujuh langit (BR06).",
+        previewImageUrl: "/media/mulk-67-3-4/scene-01-layered-atmosphere.jpg",
+      },
+      {
+        order: 2,
+        title: "Hamparan bintang malam",
+        focus: "Bentangan langit malam tenang dengan gugus bintang seimbang dan kontras alami.",
+        guard: "Tanpa teks, garis rasi buatan, atau warna neon berlebihan.",
+        previewImageUrl: "/media/mulk-67-3-4/scene-03-ordered-starfield.jpg",
+      },
+      {
+        order: 3,
+        title: "Keheningan langit malam",
+        focus: "Ruang langit gelap yang tenang memberi waktu perenungan bersama tilawah.",
+        guard: "Tanpa musik latar, tanpa teks tertanam, tanpa efek mencolok.",
+        previewImageUrl: "/media/mulk-67-3-4/scene-05-quiet-night.jpg",
+      },
+    ],
+  },
 ];
 
 export function isSafeMediaUrl(url: string): boolean {
