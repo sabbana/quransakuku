@@ -138,7 +138,7 @@ test("all draft POC still manifests match SHA-256 and stay draft", () => {
     ["rahman-55-19-20", VISUAL_EPISODES[1], 5],
     ["mulk-67-3-4", VISUAL_EPISODES[2], 5],
     ["naba-78-6-16", VISUAL_EPISODES[3], 6],
-    ["ghasyiyah-88-17-20", VISUAL_EPISODES[4], 3],
+    ["ghasyiyah-88-17-20", VISUAL_EPISODES[4], 4],
   ] as const) {
     const manifestUrl = new URL(`../public/media/${folder}/manifest.json`, import.meta.url);
     const manifest = JSON.parse(readFileSync(manifestUrl, "utf8")) as {
@@ -267,7 +267,8 @@ test("explore draft helpers resolve thumbnails, completeness and combined filter
   assert.equal(isDraftComplete(VISUAL_EPISODES[0]), true);
   assert.equal(isDraftComplete(VISUAL_EPISODES[2]), true);
   assert.equal(isDraftComplete(VISUAL_EPISODES[3]), true);
-  assert.equal(isDraftComplete(VISUAL_EPISODES[4]), false);
+  assert.equal(isDraftComplete(VISUAL_EPISODES[4]), true);
+  assert.equal(isDraftComplete({ scenes: VISUAL_EPISODES[4].scenes.slice(0, 3), expectedSceneCount: 4 }), false);
 
   assert.equal(filterDraftEpisodes(VISUAL_EPISODES, { category: "all", completeness: "all" }).length, 5);
   assert.deepEqual(
@@ -279,16 +280,23 @@ test("explore draft helpers resolve thumbnails, completeness and combined filter
     ["poc-rahman-55-19-20", "poc-naba-78-6-16"],
   );
   assert.deepEqual(
-    filterDraftEpisodes(VISUAL_EPISODES, { category: "all", completeness: "partial" }).map((e) => e.id),
+    filterDraftEpisodes(VISUAL_EPISODES, { category: "gurun", completeness: "all" }).map((e) => e.id),
     ["poc-ghasyiyah-88-17-20"],
   );
   assert.equal(
     filterDraftEpisodes(VISUAL_EPISODES, { category: "all", completeness: "complete" }).length,
-    4,
+    5,
   );
   assert.equal(
-    filterDraftEpisodes(VISUAL_EPISODES, { category: "kosmos", completeness: "partial" }).length,
+    filterDraftEpisodes(VISUAL_EPISODES, { category: "all", completeness: "partial" }).length,
     0,
+  );
+  assert.equal(
+    filterDraftEpisodes(
+      [{ ...VISUAL_EPISODES[4], scenes: VISUAL_EPISODES[4].scenes.slice(0, 3), expectedSceneCount: 4 }],
+      { category: "gurun", completeness: "partial" },
+    ).length,
+    1,
   );
 
   const sectionSource = readFileSync(

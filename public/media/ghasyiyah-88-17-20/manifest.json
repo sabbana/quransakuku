@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "content_id": "poc-ghasyiyah-88-17-20",
-  "content_version": "0.1.0-draft-partial-stills",
+  "content_version": "0.2.0-draft-stills",
   "status": "draft",
   "verse_ranges": [{ "surah": 88, "start_ayah": 17, "end_ayah": 20 }],
   "style": "desert-sky-documentary-illustrative",
   "sound_policy": "recitation-only-no-music-pending-d06",
-  "label": "Ilustrasi alam konseptual (3/4 adegan selesai; Adegan 2 menunggu reset kuota generator gambar)",
+  "label": "Ilustrasi alam konseptual (4/4 adegan draf selesai; belum ditinjau D06)",
   "generated_at": "2027-01-02",
-  "provenance": "Generated locally via project owner request using Antigravity image-generator (Nano Banana). Remaining 1 scene paused due to HTTP 429 quota limit. Check provider terms before public redistribution (D07).",
+  "provenance": "Generated locally via project owner request using Antigravity image-generator (Nano Banana). All 4/4 scenes created 2027-01-02. Check provider terms before public redistribution (D07).",
   "assets": [
     {
       "id": "scene-01-desert-camel",
@@ -19,6 +19,16 @@
       "sha256": "76cec96842d8db36f11541a5a624ea0caeda2945542a01417ae9fb2823a56e02",
       "embedded_text": false,
       "label": "Ilustrasi — padang pasir dan unta dari kejauhan"
+    },
+    {
+      "id": "scene-02-open-sky",
+      "kind": "still",
+      "file": "scene-02-open-sky.jpg",
+      "mime": "image/jpeg",
+      "bytes": 515461,
+      "sha256": "64bfa52e660f0121518e6b00392a2294be3f29e8844e4a3441b5b4425f62f012",
+      "embedded_text": false,
+      "label": "Ilustrasi — langit luas di atas cakrawala gurun"
     },
     {
       "id": "scene-03-firm-mountains",
@@ -40,9 +50,6 @@
       "embedded_text": false,
       "label": "Ilustrasi — hamparan dataran Bumi menuju cakrawala"
     }
-  ],
-  "pending_scenes": [
-    "scene-02-open-sky (blocked by HTTP 429 quota reset)"
   ],
   "review": {
     "status": "draft",

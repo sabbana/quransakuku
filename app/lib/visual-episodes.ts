@@ -278,10 +278,9 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
     title: "Unta di padang pasir, langit, gunung, dan hamparan Bumi",
     styleLabel: "Ilustrasi dokumenter alam gurun",
     category: "gurun",
-    expectedSceneCount: 4,
     status: "draft",
     summary:
-      "Draf parsial (3 dari 4 adegan selesai): padang pasir terbuka dengan unta dari kejauhan, pegunungan batu kokoh, dan hamparan dataran Bumi. Satu adegan sisa (langit luas) menunggu reset kuota generator gambar.",
+      "Draf episode passage-based lengkap (4/4 gambar diam 16:9 selesai): padang pasir dengan unta dari kejauhan, langit luas, pegunungan batu kokoh, dan hamparan dataran Bumi. Menunggu tinjauan independen (D06) dan verifikasi hak aset (D07).",
     illustrationLabel: "Ilustrasi alam konseptual",
     scenes: [
       {
@@ -293,13 +292,20 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
       },
       {
         order: 2,
+        title: "Langit luas",
+        focus: "Bentangan langit biru lembut dengan awan tipis tinggi di atas cakrawala gurun datar.",
+        guard: "Tanpa efek dramatis, tanpa pesawat, dan tanpa teks tertanam.",
+        previewImageUrl: "/media/ghasyiyah-88-17-20/scene-02-open-sky.jpg",
+      },
+      {
+        order: 3,
         title: "Pegunungan kokoh",
         focus: "Tebing dan punggung gunung batu di tepi dataran gurun berlatar cahaya pagi alami.",
         guard: "Bersifat ilustratif tanpa dramatisasi atau teks tertanam.",
         previewImageUrl: "/media/ghasyiyah-88-17-20/scene-03-firm-mountains.jpg",
       },
       {
-        order: 3,
+        order: 4,
         title: "Hamparan Bumi",
         focus: "Dataran pasir dan kerikil luas menuju garis cakrawala tenang sebagai penutup.",
         guard: "Tanpa musik latar, tanpa jejak kendaraan, tanpa teks tertanam.",
