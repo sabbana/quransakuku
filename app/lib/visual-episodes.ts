@@ -1,5 +1,15 @@
 export type VisualEpisodeStatus = "draft" | "in_review" | "approved" | "published" | "withdrawn";
 
+export type VisualEpisodeCategory = "kosmos" | "alam" | "gurun";
+
+export const VISUAL_CATEGORY_LABELS: Record<VisualEpisodeCategory, string> = {
+  kosmos: "Langit & Kosmos",
+  alam: "Alam & Bumi",
+  gurun: "Gurun & Cakrawala",
+};
+
+export type DraftCompletenessFilter = "all" | "complete" | "partial";
+
 export type VisualStoryboardScene = {
   order: number;
   title: string;
@@ -32,6 +42,8 @@ export type VisualEpisodeItem = {
   surahName: string;
   title: string;
   styleLabel: string;
+  category: VisualEpisodeCategory;
+  expectedSceneCount?: number;
   status: VisualEpisodeStatus;
   summary: string;
   illustrationLabel: string;
@@ -53,6 +65,7 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
     surahName: "Al-Anbiya",
     title: "Siang, malam, matahari, bulan, dan gerak orbit",
     styleLabel: "Ilustrasi kosmik dokumenter",
+    category: "kosmos",
     status: "draft",
     summary:
       "Kerangka storyboard 5 adegan netral dengan 5 gambar ilustrasi diam (still) 16:9 pratinjau POC. Belum berupa video gerak final, belum melalui tinjauan peninjau independen (D06), dan belum mengklaim tafsir apa pun.",
@@ -104,6 +117,7 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
     surahName: "Ar-Rahman",
     title: "Dua lautan yang bertemu dan batas alami",
     styleLabel: "Ilustrasi dokumenter alam",
+    category: "alam",
     status: "draft",
     summary:
       "Kerangka 5 adegan ilustratif alam dengan 5 foto/ilustrasi diam 16:9 pratinjau POC. Tidak mengklaim lokasi geografis spesifik maupun tafsir tambahan, dan menunggu tinjauan independen (D06).",
@@ -154,6 +168,7 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
     surahName: "Al-Mulk",
     title: "Lapisan atmosfer dan keteraturan langit malam",
     styleLabel: "Ilustrasi langit & kosmos",
+    category: "kosmos",
     status: "draft",
     summary:
       "Draf episode passage-based lengkap (5/5 gambar diam 16:9 selesai): lapisan atmosfer Bumi, langit senja berlapis, hamparan bintang malam, simetri kosmos jauh, dan keheningan langit malam. Menunggu tinjauan independen (D06) dan verifikasi hak aset (D07).",
@@ -204,6 +219,7 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
     surahName: "An-Naba",
     title: "Bumi, gunung, malam, siang, hujan, dan kehidupan alam",
     styleLabel: "Ilustrasi lanskap alam dokumenter",
+    category: "alam",
     status: "draft",
     summary:
       "Draf episode passage-based lengkap (6/6 gambar diam 16:9 selesai): hamparan Bumi, jajaran pegunungan, pergantian malam, cahaya siang, awan hujan, dan hamparan hijau dengan aliran air. Menunggu tinjauan independen (D06) dan verifikasi hak aset (D07).",
@@ -261,6 +277,8 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
     surahName: "Al-Ghasyiyah",
     title: "Unta di padang pasir, langit, gunung, dan hamparan Bumi",
     styleLabel: "Ilustrasi dokumenter alam gurun",
+    category: "gurun",
+    expectedSceneCount: 4,
     status: "draft",
     summary:
       "Draf parsial (3 dari 4 adegan selesai): padang pasir terbuka dengan unta dari kejauhan, pegunungan batu kokoh, dan hamparan dataran Bumi. Satu adegan sisa (langit luas) menunggu reset kuota generator gambar.",
@@ -419,4 +437,35 @@ export function computeEpisodeSceneIndex(
   if (episode.scenes.length <= 1) return 0;
   const progress = computeEpisodeProgress(episode, ayahNumber, ayahPlaybackProgress);
   return Math.min(episode.scenes.length - 1, Math.floor(progress * episode.scenes.length));
+}
+
+export function getEpisodeThumbnailUrl(episode: Pick<VisualEpisodeItem, "scenes">): string | null {
+  for (const scene of episode.scenes) {
+    if (scene.previewImageUrl && isSafeMediaUrl(scene.previewImageUrl)) {
+      return scene.previewImageUrl;
+    }
+  }
+  return null;
+}
+
+export function isDraftComplete(
+  episode: Pick<VisualEpisodeItem, "scenes" | "expectedSceneCount">,
+): boolean {
+  const expected = episode.expectedSceneCount ?? episode.scenes.length;
+  return episode.scenes.length >= expected;
+}
+
+export function filterDraftEpisodes(
+  episodes: readonly VisualEpisodeItem[],
+  options: {
+    category: "all" | VisualEpisodeCategory;
+    completeness: DraftCompletenessFilter;
+  },
+): VisualEpisodeItem[] {
+  return episodes.filter((episode) => {
+    if (options.category !== "all" && episode.category !== options.category) return false;
+    if (options.completeness === "complete" && !isDraftComplete(episode)) return false;
+    if (options.completeness === "partial" && isDraftComplete(episode)) return false;
+    return true;
+  });
 }

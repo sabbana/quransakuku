@@ -1,11 +1,8 @@
 import Link from "next/link";
 import { buildReaderHref } from "../lib/equran";
-import {
-  formatEpisodeRange,
-  listDraftEpisodes,
-  listPublishedEpisodes,
-} from "../lib/visual-episodes";
+import { formatEpisodeRange, listDraftEpisodes, listPublishedEpisodes } from "../lib/visual-episodes";
 import { EmptyState } from "./EmptyState";
+import { ExploreDraftSection } from "./ExploreDraftSection";
 
 const visualRules = [
   {
@@ -88,38 +85,7 @@ export function ExploreCatalog() {
         )}
       </section>
 
-      {drafts.length > 0 ? (
-        <section className="qs-section" aria-labelledby="draft-episodes-heading">
-          <h2 id="draft-episodes-heading" className="qs-section-title">
-            Draf konsep storyboard ({drafts.length})
-          </h2>
-          <ul className="qs-list">
-            {drafts.map((episode) => (
-              <li key={episode.id} className="qs-list-row">
-                <span className="qs-status-label">
-                  Draf konsep · belum ada aset video ({episode.illustrationLabel})
-                </span>
-                <h3>
-                  {episode.surahName} {formatEpisodeRange(episode)} — {episode.title}
-                </h3>
-                <p>{episode.summary}</p>
-                <div className="qs-button-row">
-                  <Link
-                    href={buildReaderHref({
-                      surah: episode.surah,
-                      ayah: episode.startAyah,
-                      mode: "watch",
-                    })}
-                    className="qs-btn"
-                  >
-                    Lihat storyboard di mode Tonton
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      {drafts.length > 0 ? <ExploreDraftSection episodes={drafts} /> : null}
 
       <section className="qs-section" aria-labelledby="visual-standards-heading">
         <h2 id="visual-standards-heading" className="qs-section-title">

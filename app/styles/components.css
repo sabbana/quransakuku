@@ -1680,6 +1680,103 @@
   gap: var(--space-2);
 }
 
+/* ---------- Explore Draft Catalog (Thumbnails & Filters) ---------- */
+
+.qs-section-head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.qs-filter-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.qs-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.qs-episode-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.qs-episode-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+.qs-episode-thumb:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.qs-episode-thumb-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--motion-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .qs-episode-thumb:hover .qs-episode-thumb-img {
+    transform: scale(1.03);
+  }
+}
+
+.qs-episode-thumb-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3);
+  color: var(--ink-secondary);
+  font-size: var(--type-small);
+  text-align: center;
+}
+
+.qs-episode-body {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.qs-episode-title {
+  margin: 0;
+  font-size: var(--type-heading);
+  line-height: var(--leading-snug);
+}
+
+.qs-episode-desc {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--type-ui);
+  line-height: var(--leading-normal);
+}
+
+@media (min-width: 640px) {
+  .qs-episode-card {
+    grid-template-columns: minmax(11rem, 13.5rem) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+  }
+}
+
 /* ---------- Reduced Motion Safeguard ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1697,6 +1794,7 @@
   .qs-scene-animated .qs-svg-star-bright,
   .qs-still-layer,
   .qs-passage-fill,
+  .qs-episode-thumb-img,
   .qs-kb-active,
   .qs-theater-dialog[open],
   .qs-dialog[open] {
@@ -1704,7 +1802,8 @@
     animation: none;
   }
 
-  .qs-kb-active {
+  .qs-kb-active,
+  .qs-episode-thumb:hover .qs-episode-thumb-img {
     transform: none;
   }
 

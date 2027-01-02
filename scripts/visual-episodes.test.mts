@@ -7,10 +7,13 @@ import {
   type VisualEpisodeItem,
   computeEpisodeProgress,
   computeEpisodeSceneIndex,
+  filterDraftEpisodes,
   findDraftEpisodeForVerse,
   findPublishedEpisodeForVerse,
   formatEpisodeRange,
+  getEpisodeThumbnailUrl,
   getEpisodeVersePosition,
+  isDraftComplete,
   isSafeMediaUrl,
   isValidPublishedEpisode,
   listDraftEpisodes,
@@ -242,4 +245,57 @@ test("passage-based helpers format ranges, track verse positions and map scenes 
     "utf8",
   );
   assert.match(exploreSource, /formatEpisodeRange\(episode\)/);
+});
+
+test("explore draft helpers resolve thumbnails, completeness and combined filters", () => {
+  assert.equal(
+    getEpisodeThumbnailUrl(VISUAL_EPISODES[0]),
+    "/media/anbiya-21-33/scene-01-earth-day-night.jpg",
+  );
+  assert.equal(
+    getEpisodeThumbnailUrl(VISUAL_EPISODES[4]),
+    "/media/ghasyiyah-88-17-20/scene-01-desert-camel.jpg",
+  );
+  assert.equal(getEpisodeThumbnailUrl({ scenes: [] }), null);
+  assert.equal(
+    getEpisodeThumbnailUrl({
+      scenes: [{ order: 1, title: "x", focus: "x", guard: "x", previewImageUrl: "http://bad.test/a.jpg" }],
+    }),
+    null,
+  );
+
+  assert.equal(isDraftComplete(VISUAL_EPISODES[0]), true);
+  assert.equal(isDraftComplete(VISUAL_EPISODES[2]), true);
+  assert.equal(isDraftComplete(VISUAL_EPISODES[3]), true);
+  assert.equal(isDraftComplete(VISUAL_EPISODES[4]), false);
+
+  assert.equal(filterDraftEpisodes(VISUAL_EPISODES, { category: "all", completeness: "all" }).length, 5);
+  assert.deepEqual(
+    filterDraftEpisodes(VISUAL_EPISODES, { category: "kosmos", completeness: "all" }).map((e) => e.id),
+    ["poc-anbiya-21-33", "poc-mulk-67-3-4"],
+  );
+  assert.deepEqual(
+    filterDraftEpisodes(VISUAL_EPISODES, { category: "alam", completeness: "all" }).map((e) => e.id),
+    ["poc-rahman-55-19-20", "poc-naba-78-6-16"],
+  );
+  assert.deepEqual(
+    filterDraftEpisodes(VISUAL_EPISODES, { category: "all", completeness: "partial" }).map((e) => e.id),
+    ["poc-ghasyiyah-88-17-20"],
+  );
+  assert.equal(
+    filterDraftEpisodes(VISUAL_EPISODES, { category: "all", completeness: "complete" }).length,
+    4,
+  );
+  assert.equal(
+    filterDraftEpisodes(VISUAL_EPISODES, { category: "kosmos", completeness: "partial" }).length,
+    0,
+  );
+
+  const sectionSource = readFileSync(
+    new URL("../app/components/ExploreDraftSection.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(sectionSource, /aria-pressed/);
+  assert.match(sectionSource, /loading="lazy"/);
+  assert.match(sectionSource, /formatEpisodeRange\(episode\)/);
 });

@@ -10,6 +10,7 @@ export type { DialogProps } from "./Dialog";
 export { EmptyState } from "./EmptyState";
 export type { EmptyStateProps } from "./EmptyState";
 export { ExploreCatalog } from "./ExploreCatalog";
+export { ExploreDraftSection } from "./ExploreDraftSection";
 export { HomeExperiencePreview } from "./HomeExperiencePreview";
 export { LibraryView } from "./LibraryView";
 export { Logo } from "./Logo";
