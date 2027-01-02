@@ -37,6 +37,7 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | F06 POC — Al-Mulk `67:3–4` stills (partial 3/5) | Draft partial wired (2 scenes await quota reset) | 3 calm `16:9` cosmic/sky JPEGs in `public/media/mulk-67-3-4/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), 90 tests | Image generator `HTTP 429` quota reset (~4h36m) for Scenes 2 & 4; owner Brave check & D06/D07 review |
 | Home `ContinueReadingCard` & `/quran` quick jump | Complete locally (Brave check passed) | `ContinueReadingCard.tsx`, `parseVerseJump`, `getLastReadEntry`, `QuranDirectory.tsx`, 92 tests (zero hardcoded colors, 180/180 WCAG pairs), owner-reported Brave check passed | None |
 | Passage-based visual episode architecture & continuity | Complete locally (Brave check passed) | [passage-based-visual-guidelines.md](passage-based-visual-guidelines.md), `formatEpisodeRange`, `getEpisodeVersePosition`, `computeEpisodeProgress`/`computeEpisodeSceneIndex`, `WatchStage.tsx` (`key={draft.id}` continuity), `ScenePreviewStage.tsx` progress bar, `ExploreCatalog.tsx`, 93 tests, owner-reported Brave check passed | None |
+| Passage-based visual episode roadmap (draft) | Complete (docs only; uncommitted) | [passage-based-episode-roadmap.md](passage-based-episode-roadmap.md) covering Waves 1–3 (`67:1–5`, `55:19–25`, `21:30–33`, `78:6–16`, `88:17–20`, `93:1–11`, `18:10–22`, `105:1–5`, `2:255`) + excluded categories; zero assets generated | D06/D07 review before producing new assets |
 | F02 | Not started | [Approved source route and scope](../adr/002-f02-sources-and-scope.md) and [draft LPMQ request](lpmq-offline-permission-request.md) | Source verification authority and applicable rights evidence |
 | F03–F11 | Not started | None | Dependencies |
 
@@ -482,5 +483,12 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - On Node.js 26.13.1, `npm run lint` (104 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**93/93** tests), and `npm run corpus:verify -- --check` passed. (No new images generated; `pnpm-lock.yaml` left untouched.)
 - Owner reported Brave check passed on 2027-01-01. Committing and pushing to `origin/main`.
 - Next step: resume the remaining 2 `Al-Mulk 67:3–4` scenes after image generator quota resets (~03:12 WIB, 2027-01-02), and consider expanding pilot episodes to fuller passage ranges (`67:1–5`, `21:30–33`).
+
+## Passage-based visual episode roadmap (draft) — 2027-01-01
+
+- Created [passage-based-episode-roadmap.md](passage-based-episode-roadmap.md) organizing 9 neutral *passage-based* storyboard skeletons across 3 waves (`Al-Mulk 67:1–5`, `Ar-Rahman 55:19–25`, `Al-Anbiya 21:30–33`, `An-Naba 78:6–16`, `Al-Ghasyiyah 88:17–20`, `Ad-Dhuha 93:1–11`, `Al-Kahfi 18:10–22`, `Al-Fiil 105:1–5`, and `Al-Baqarah 2:255`), explicit BR03/BR06 accuracy guards, and categories intentionally excluded from figurative imagery (e.g. `Al-Ikhlas 112:1–4`, literal unseen/akhirat, fiqih/law).
+- Cross-linked from [passage-based-visual-guidelines.md](passage-based-visual-guidelines.md).
+- Docs-only change: zero new images generated, zero application code modified, no tafsir/translation invented. Uncommitted.
+- Next step: commit & push roadmap docs if approved; after image generator quota resets (~03:12 WIB, 2027-01-02), finish the 2 remaining `Al-Mulk 67:3–4` stills (`scene-02-twilight-canopy`, `scene-04-deep-cosmos-symmetry`) and expand draft ranges once reviewed.
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.

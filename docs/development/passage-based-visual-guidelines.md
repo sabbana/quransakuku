@@ -41,6 +41,8 @@ Visualisasi mode **Tonton** di Qur’an Saku disusun berdasarkan **konteks cerit
 
 ## 5. Status Episode Draf Saat Ini
 
+Daftar rencana episode lanjutan dan kerangka adegan netralnya tersedia di [passage-based-episode-roadmap.md](passage-based-episode-roadmap.md).
+
 | ID Episode | Rentang saat ini | Status aset | Catatan menuju standar *passage-based* |
 |---|---|---|---|
 | `poc-anbiya-21-33` | `21:33` | 5/5 gambar diam draf | POC awal; kandidat diperluas ke `21:30–33` pada iterasi produksi berikutnya |
