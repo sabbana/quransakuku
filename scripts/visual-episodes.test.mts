@@ -31,8 +31,10 @@ test("default catalog keeps pilot episodes as drafts with zero fake published me
   assert.equal(findDraftEpisodeForVerse(21, 33)?.id, "poc-anbiya-21-33");
   assert.equal(findDraftEpisodeForVerse(55, 19)?.id, "poc-rahman-55-19-20");
   assert.equal(findDraftEpisodeForVerse(55, 20)?.id, "poc-rahman-55-19-20");
+  assert.equal(findDraftEpisodeForVerse(67, 1)?.id, "poc-mulk-67-3-4");
   assert.equal(findDraftEpisodeForVerse(67, 3)?.id, "poc-mulk-67-3-4");
-  assert.equal(findDraftEpisodeForVerse(67, 4)?.id, "poc-mulk-67-3-4");
+  assert.equal(findDraftEpisodeForVerse(67, 5)?.id, "poc-mulk-67-3-4");
+  assert.equal(findDraftEpisodeForVerse(67, 6), null);
   assert.equal(findDraftEpisodeForVerse(2, 255), null);
   for (const episode of VISUAL_EPISODES) {
     assert.equal(episode.manifest, undefined);
@@ -114,7 +116,7 @@ test("all draft POC still manifests match SHA-256 and stay draft", () => {
   for (const [folder, episode, expectedCount] of [
     ["anbiya-21-33", VISUAL_EPISODES[0], 5],
     ["rahman-55-19-20", VISUAL_EPISODES[1], 5],
-    ["mulk-67-3-4", VISUAL_EPISODES[2], 3],
+    ["mulk-67-3-4", VISUAL_EPISODES[2], 5],
   ] as const) {
     const manifestUrl = new URL(`../public/media/${folder}/manifest.json`, import.meta.url);
     const manifest = JSON.parse(readFileSync(manifestUrl, "utf8")) as {
@@ -165,7 +167,7 @@ test("Ken Burns, cross-fade and theater mode honor reduced motion and focus rest
 test("passage-based helpers format ranges, track verse positions and map scenes seamlessly", () => {
   assert.equal(formatEpisodeRange(VISUAL_EPISODES[0]), "21:33");
   assert.equal(formatEpisodeRange(VISUAL_EPISODES[1]), "55:19–20");
-  assert.equal(formatEpisodeRange(VISUAL_EPISODES[2]), "67:3–4");
+  assert.equal(formatEpisodeRange(VISUAL_EPISODES[2]), "67:1–5");
 
   assert.deepEqual(getEpisodeVersePosition(VISUAL_EPISODES[0], 33), {
     verseIndex: 1,
@@ -193,6 +195,14 @@ test("passage-based helpers format ranges, track verse positions and map scenes 
   assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[1], 20, 0), 2);
   assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[1], 20, 0.5), 3);
   assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[1], 20, 0.99), 4);
+
+  // Al-Mulk 67:1–5 (5 scenes across 5 verses) maps 1:1 per ayah cleanly
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[2], 1, 0), 0);
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[2], 2, 0), 1);
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[2], 3, 0), 2);
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[2], 4, 0), 3);
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[2], 5, 0), 4);
+  assert.equal(getEpisodeVersePosition(VISUAL_EPISODES[2], 3).label, "Ayat 3 · 3 dari 5 dalam episode");
 
   // WatchStage keeps ScenePreviewStage mounted across ayahs in the same episode via key={draft.id}
   const watchSource = readFileSync(new URL("../app/components/WatchStage.tsx", import.meta.url), "utf8");

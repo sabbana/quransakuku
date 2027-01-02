@@ -149,14 +149,14 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
   {
     id: "poc-mulk-67-3-4",
     surah: 67,
-    startAyah: 3,
-    endAyah: 4,
+    startAyah: 1,
+    endAyah: 5,
     surahName: "Al-Mulk",
     title: "Lapisan atmosfer dan keteraturan langit malam",
     styleLabel: "Ilustrasi langit & kosmos",
     status: "draft",
     summary:
-      "Draf parsial (3 dari 5 adegan selesai): lapisan atmosfer Bumi, hamparan bintang malam, dan langit hening reflektif. Dua adegan tambahan (senja berlapis & galaksi jauh) menunggu reset kuota generator gambar.",
+      "Draf episode passage-based lengkap (5/5 gambar diam 16:9 selesai): lapisan atmosfer Bumi, langit senja berlapis, hamparan bintang malam, simetri kosmos jauh, dan keheningan langit malam. Menunggu tinjauan independen (D06) dan verifikasi hak aset (D07).",
     illustrationLabel: "Ilustrasi — tidak berskala",
     scenes: [
       {
@@ -168,13 +168,27 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
       },
       {
         order: 2,
+        title: "Langit senja berlapis",
+        focus: "Transisi tenang cahaya senja lembut menuju lapisan langit biru tua dan malam.",
+        guard: "Tetap bersifat ilustratif; tanpa teks tertanam, tanpa dramatisasi berlebihan (BR03/BR06).",
+        previewImageUrl: "/media/mulk-67-3-4/scene-02-twilight-canopy.jpg",
+      },
+      {
+        order: 3,
         title: "Hamparan bintang malam",
         focus: "Bentangan langit malam tenang dengan gugus bintang seimbang dan kontras alami.",
         guard: "Tanpa teks, garis rasi buatan, atau warna neon berlebihan.",
         previewImageUrl: "/media/mulk-67-3-4/scene-03-ordered-starfield.jpg",
       },
       {
-        order: 3,
+        order: 4,
+        title: "Simetri kosmos jauh",
+        focus: "Ruang galaksi jauh dalam warna alami lembut untuk menonjolkan ketenangan dan keteraturan.",
+        guard: "Bersifat ilustratif, tidak berskala, dan tidak mengklaim tafsir sains spesifik.",
+        previewImageUrl: "/media/mulk-67-3-4/scene-04-deep-cosmos-symmetry.jpg",
+      },
+      {
+        order: 5,
         title: "Keheningan langit malam",
         focus: "Ruang langit gelap yang tenang memberi waktu perenungan bersama tilawah.",
         guard: "Tanpa musik latar, tanpa teks tertanam, tanpa efek mencolok.",

@@ -47,4 +47,4 @@ Daftar rencana episode lanjutan dan kerangka adegan netralnya tersedia di [passa
 |---|---|---|---|
 | `poc-anbiya-21-33` | `21:33` | 5/5 gambar diam draf | POC awal; kandidat diperluas ke `21:30–33` pada iterasi produksi berikutnya |
 | `poc-rahman-55-19-20` | `55:19–20` | 5/5 gambar diam draf | Multi-ayat; sudah menampilkan progres berkesinambungan antar ayat `19` ↔ `20` |
-| `poc-mulk-67-3-4` | `67:3–4` | 3/5 gambar diam draf | 2 adegan sisa menunggu reset kuota; kandidat diperluas ke `67:1–5` saat lengkap |
+| `poc-mulk-67-3-4` | `67:1–5` | 5/5 gambar diam draf | Diperluas dari `67:3–4` ke `67:1–5`; folder aset tetap `public/media/mulk-67-3-4/` |

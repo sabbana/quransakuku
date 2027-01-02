@@ -18,15 +18,15 @@
 
 ## 2. Gelombang 1 — Perluasan POC Alam & Kosmos
 
-### 1. `Al-Mulk 67:1–5` *(perluasan dari draf parsial `67:3–4`)*
-- **Status aset saat ini:** `3/5` gambar diam draf sudah tersedia di `public/media/mulk-67-3-4/`; 2 adegan sisa menunggu reset kuota generator gambar.
+### 1. `Al-Mulk 67:1–5` *(selesai 5/5 gambar diam draf)*
+- **Status aset saat ini:** `5/5` gambar diam draf lengkap di `public/media/mulk-67-3-4/` (menunggu tinjauan **D06** & **D07**).
 - **Gaya visual:** Ilustrasi langit & kosmos dokumenter tenang.
 - **Label wajib:** `Ilustrasi — tidak berskala`
 - **Kerangka 5 adegan netral:**
   1. **Lapisan atmosfer Bumi** *(tersedia)* — lengkungan Bumi dan gradasi atmosfer menuju gelap angkasa.
-  2. **Langit senja berlapis** *(menunggu kuota: `scene-02-twilight-canopy`)* — transisi tenang cahaya senja ke langit malam.
+  2. **Langit senja berlapis** *(tersedia: `scene-02-twilight-canopy`)* — transisi tenang cahaya senja ke langit malam.
   3. **Hamparan bintang malam** *(tersedia)* — gugus bintang seimbang tanpa garis rasi buatan.
-  4. **Simetri kosmos jauh** *(menunggu kuota: `scene-04-deep-cosmos-symmetry`)* — ruang galaksi tenang tanpa warna neon berlebihan.
+  4. **Simetri kosmos jauh** *(tersedia: `scene-04-deep-cosmos-symmetry`)* — ruang galaksi tenang tanpa warna neon berlebihan.
   5. **Keheningan langit malam** *(tersedia)* — penutup lapang untuk ruang refleksi bersama tilawah.
 - **Batas akurasi / BR06:** bukan penggambaran literal alam gaib atau bentuk fisik tujuh langit; tanpa teks tertanam.
 
@@ -144,6 +144,6 @@ Agar tetap patuh pada adab, akurasi, dan **BR06**, bagian berikut diprioritaskan
 
 ## 6. Urutan Langkah yang Disarankan
 
-1. Setelah kuota generator gambar reset, tuntaskan 2 adegan sisa `Al-Mulk 67:3–4` (`scene-02-twilight-canopy`, `scene-04-deep-cosmos-symmetry`), lalu putuskan apakah draf `67:3–4` langsung diperluas ke `67:1–5`.
-2. Susun & tinjau naskah/storyboard Gelombang 1 dan Gelombang 2 bersama peninjau independen (**D06**) sebelum memproduksi aset baru.
+1. **Al-Mulk `67:1–5` selesai 5/5 gambar diam draf** — siap diuji bersama di Brave sebelum tinjauan **D06**.
+2. Susun & tinjau naskah/storyboard Gelombang 1 dan Gelombang 2 bersama peninjau independen (**D06**) sebelum memproduksi aset baru (kandidat produksi berikutnya: `An-Naba 78:6–16`).
 3. Pastikan catatan penyedia & hak aset (**D07**) lengkap sebelum mengubah status episode mana pun dari `draft` ke `published`.
