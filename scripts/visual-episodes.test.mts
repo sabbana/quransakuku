@@ -23,11 +23,12 @@ test("default catalog keeps pilot episodes as drafts with zero fake published me
   const drafts = listDraftEpisodes();
   assert.deepEqual(
     drafts.map((d) => d.id),
-    ["poc-anbiya-21-33", "poc-rahman-55-19-20", "poc-mulk-67-3-4"],
+    ["poc-anbiya-21-33", "poc-rahman-55-19-20", "poc-mulk-67-3-4", "poc-naba-78-6-16"],
   );
   assert.equal(findPublishedEpisodeForVerse(21, 33), null);
   assert.equal(findPublishedEpisodeForVerse(55, 19), null);
   assert.equal(findPublishedEpisodeForVerse(67, 3), null);
+  assert.equal(findPublishedEpisodeForVerse(78, 6), null);
   assert.equal(findDraftEpisodeForVerse(21, 33)?.id, "poc-anbiya-21-33");
   assert.equal(findDraftEpisodeForVerse(55, 19)?.id, "poc-rahman-55-19-20");
   assert.equal(findDraftEpisodeForVerse(55, 20)?.id, "poc-rahman-55-19-20");
@@ -35,6 +36,11 @@ test("default catalog keeps pilot episodes as drafts with zero fake published me
   assert.equal(findDraftEpisodeForVerse(67, 3)?.id, "poc-mulk-67-3-4");
   assert.equal(findDraftEpisodeForVerse(67, 5)?.id, "poc-mulk-67-3-4");
   assert.equal(findDraftEpisodeForVerse(67, 6), null);
+  assert.equal(findDraftEpisodeForVerse(78, 5), null);
+  assert.equal(findDraftEpisodeForVerse(78, 6)?.id, "poc-naba-78-6-16");
+  assert.equal(findDraftEpisodeForVerse(78, 12)?.id, "poc-naba-78-6-16");
+  assert.equal(findDraftEpisodeForVerse(78, 16)?.id, "poc-naba-78-6-16");
+  assert.equal(findDraftEpisodeForVerse(78, 17), null);
   assert.equal(findDraftEpisodeForVerse(2, 255), null);
   for (const episode of VISUAL_EPISODES) {
     assert.equal(episode.manifest, undefined);
@@ -117,6 +123,7 @@ test("all draft POC still manifests match SHA-256 and stay draft", () => {
     ["anbiya-21-33", VISUAL_EPISODES[0], 5],
     ["rahman-55-19-20", VISUAL_EPISODES[1], 5],
     ["mulk-67-3-4", VISUAL_EPISODES[2], 5],
+    ["naba-78-6-16", VISUAL_EPISODES[3], 6],
   ] as const) {
     const manifestUrl = new URL(`../public/media/${folder}/manifest.json`, import.meta.url);
     const manifest = JSON.parse(readFileSync(manifestUrl, "utf8")) as {
@@ -168,6 +175,7 @@ test("passage-based helpers format ranges, track verse positions and map scenes 
   assert.equal(formatEpisodeRange(VISUAL_EPISODES[0]), "21:33");
   assert.equal(formatEpisodeRange(VISUAL_EPISODES[1]), "55:19–20");
   assert.equal(formatEpisodeRange(VISUAL_EPISODES[2]), "67:1–5");
+  assert.equal(formatEpisodeRange(VISUAL_EPISODES[3]), "78:6–16");
 
   assert.deepEqual(getEpisodeVersePosition(VISUAL_EPISODES[0], 33), {
     verseIndex: 1,
@@ -203,6 +211,12 @@ test("passage-based helpers format ranges, track verse positions and map scenes 
   assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[2], 4, 0), 3);
   assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[2], 5, 0), 4);
   assert.equal(getEpisodeVersePosition(VISUAL_EPISODES[2], 3).label, "Ayat 3 · 3 dari 5 dalam episode");
+
+  // An-Naba 78:6–16 (6 scenes across 11 verses) progresses monotonically from opening to closing
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[3], 6, 0), 0);
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[3], 11, 0), 2);
+  assert.equal(computeEpisodeSceneIndex(VISUAL_EPISODES[3], 16, 0.9), 5);
+  assert.equal(getEpisodeVersePosition(VISUAL_EPISODES[3], 6).label, "Ayat 6 · 1 dari 11 dalam episode");
 
   // WatchStage keeps ScenePreviewStage mounted across ayahs in the same episode via key={draft.id}
   const watchSource = readFileSync(new URL("../app/components/WatchStage.tsx", import.meta.url), "utf8");

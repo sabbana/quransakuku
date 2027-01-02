@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "content_id": "poc-naba-78-6-16",
+  "content_version": "0.1.0-draft-stills",
+  "status": "draft",
+  "verse_ranges": [{ "surah": 78, "start_ayah": 6, "end_ayah": 16 }],
+  "style": "nature-landscape-documentary-illustrative",
+  "sound_policy": "recitation-only-no-music-pending-d06",
+  "label": "Ilustrasi alam konseptual (6/6 adegan draf selesai; belum ditinjau D06)",
+  "generated_at": "2027-01-02",
+  "provenance": "Generated locally via project owner request using Antigravity image-generator (Nano Banana). Check provider terms before public redistribution (D07).",
+  "assets": [
+    {
+      "id": "scene-01-expansive-earth",
+      "kind": "still",
+      "file": "scene-01-expansive-earth.jpg",
+      "mime": "image/jpeg",
+      "bytes": 848054,
+      "sha256": "4d0e60b41c36d313cb9dd9762a1da8041f164b923fde175b2c66dae806e745d9",
+      "embedded_text": false,
+      "label": "Ilustrasi — hamparan Bumi"
+    },
+    {
+      "id": "scene-02-steady-mountains",
+      "kind": "still",
+      "file": "scene-02-steady-mountains.jpg",
+      "mime": "image/jpeg",
+      "bytes": 647284,
+      "sha256": "17671d4547b077b8868be4fb0fc857d4652ce2b67effd417372556ef99139922",
+      "embedded_text": false,
+      "label": "Ilustrasi — jajaran pegunungan"
+    },
+    {
+      "id": "scene-03-restful-night",
+      "kind": "still",
+      "file": "scene-03-restful-night.jpg",
+      "mime": "image/jpeg",
+      "bytes": 513174,
+      "sha256": "b3ebffb9949fd0d845a43200a80ac2c68bd3298b7987a1c9113619645e77586a",
+      "embedded_text": false,
+      "label": "Ilustrasi — pergantian malam tenang"
+    },
+    {
+      "id": "scene-04-morning-light",
+      "kind": "still",
+      "file": "scene-04-morning-light.jpg",
+      "mime": "image/jpeg",
+      "bytes": 840282,
+      "sha256": "0343d3b18e96a52880200643981870ab7eae772876a5ad046bc53066843c40d1",
+      "embedded_text": false,
+      "label": "Ilustrasi — cahaya siang lembut"
+    },
+    {
+      "id": "scene-05-rain-clouds",
+      "kind": "still",
+      "file": "scene-05-rain-clouds.jpg",
+      "mime": "image/jpeg",
+      "bytes": 609760,
+      "sha256": "f782324336aef3cf243b7be74f07e52d993b1744b0c93d6ab3b5ee1ecccc8b40",
+      "embedded_text": false,
+      "label": "Ilustrasi — awan dan turunnya hujan"
+    },
+    {
+      "id": "scene-06-living-valleys",
+      "kind": "still",
+      "file": "scene-06-living-valleys.jpg",
+      "mime": "image/jpeg",
+      "bytes": 1253953,
+      "sha256": "6f4f5db1b7135c5be0db43ef2d3b6bb3cc657952da4b1cce73a0e32b03e2bb5c",
+      "embedded_text": false,
+      "label": "Ilustrasi — hamparan hijau dan aliran air"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewer_id": null,
+    "reviewed_at": null,
+    "decision": null
+  }
+}

@@ -196,6 +196,63 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
       },
     ],
   },
+  {
+    id: "poc-naba-78-6-16",
+    surah: 78,
+    startAyah: 6,
+    endAyah: 16,
+    surahName: "An-Naba",
+    title: "Bumi, gunung, malam, siang, hujan, dan kehidupan alam",
+    styleLabel: "Ilustrasi lanskap alam dokumenter",
+    status: "draft",
+    summary:
+      "Draf episode passage-based lengkap (6/6 gambar diam 16:9 selesai): hamparan Bumi, jajaran pegunungan, pergantian malam, cahaya siang, awan hujan, dan hamparan hijau dengan aliran air. Menunggu tinjauan independen (D06) dan verifikasi hak aset (D07).",
+    illustrationLabel: "Ilustrasi alam konseptual",
+    scenes: [
+      {
+        order: 1,
+        title: "Hamparan Bumi",
+        focus: "Lanskap dataran dan lembah luas dari sudut pandang udara pagi yang tenang.",
+        guard: "Murni lanskap ilustratif tanpa klaim lokasi atau teks tertanam (BR03/BR06).",
+        previewImageUrl: "/media/naba-78-6-16/scene-01-expansive-earth.jpg",
+      },
+      {
+        order: 2,
+        title: "Jajaran pegunungan",
+        focus: "Puncak gunung kokoh berbalut kabut tipis dan cahaya pagi alami.",
+        guard: "Tidak menyertakan klaim geologi di luar lingkup ilustratif.",
+        previewImageUrl: "/media/naba-78-6-16/scene-02-steady-mountains.jpg",
+      },
+      {
+        order: 3,
+        title: "Pergantian malam",
+        focus: "Cakrawala senja meredup menjadi langit biru malam tenang di atas perbukitan.",
+        guard: "Tanpa lampu buatan, figur manusia, atau efek mencolok.",
+        previewImageUrl: "/media/naba-78-6-16/scene-03-restful-night.jpg",
+      },
+      {
+        order: 4,
+        title: "Cahaya siang",
+        focus: "Sinar matahari pagi lembut menyapu perbukitan hijau dan lembah berkabut.",
+        guard: "Tanpa lens flare berlebihan atau teks tertanam.",
+        previewImageUrl: "/media/naba-78-6-16/scene-04-morning-light.jpg",
+      },
+      {
+        order: 5,
+        title: "Awan & turunnya hujan",
+        focus: "Awan lembut berlapis menurunkan tirai hujan halus di atas lereng pegunungan.",
+        guard: "Tanpa petir dramatis atau suasana badai menakutkan.",
+        previewImageUrl: "/media/naba-78-6-16/scene-05-rain-clouds.jpg",
+      },
+      {
+        order: 6,
+        title: "Hamparan hijau & air",
+        focus: "Aliran sungai jernih melewati bebatuan dan pepohonan rimbun sebagai penutup tenang.",
+        guard: "Tanpa musik latar, tanpa teks tertanam, tanpa klaim tafsir tambahan.",
+        previewImageUrl: "/media/naba-78-6-16/scene-06-living-valleys.jpg",
+      },
+    ],
+  },
 ];
 
 export function isSafeMediaUrl(url: string): boolean {

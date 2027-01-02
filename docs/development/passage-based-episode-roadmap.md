@@ -58,8 +58,8 @@
 
 ## 3. Gelombang 2 — Refleksi Alam & Surah Pendek
 
-### 4. `An-Naba 78:6–16`
-- **Status aset saat ini:** Belum dimulai (menunggu tinjauan storyboard D06).
+### 4. `An-Naba 78:6–16` *(selesai 6/6 gambar diam draf)*
+- **Status aset saat ini:** `6/6` gambar diam draf lengkap di `public/media/naba-78-6-16/` (menunggu tinjauan **D06** & **D07**).
 - **Gaya visual:** Ilustrasi lanskap alam dokumenter.
 - **Label wajib:** `Ilustrasi alam konseptual`
 - **Kerangka 6 adegan netral:**

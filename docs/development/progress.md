@@ -35,6 +35,7 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 | F06 POC — Al-Anbiya `21:33` 16:9 still illustrations | Draft preview approved in Brave (D06/D07 review pending) | 5 generated calm documentary `16:9` JPEGs in `public/media/anbiya-21-33/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), wired into `ScenePreviewStage` with SVG diagram toggle, excluded from SW precache, `/media/*` cache rule, owner-reported Brave check passed | D06 independent review & D07 provider rights check before marking `published` |
 | F06 POC — `ScenePreviewStage` + Ar-Rahman `55:19–20` stills | Draft preview approved in Brave (D06/D07 review pending) | Generalized `AnbiyaPreviewStage` → reusable `ScenePreviewStage`; 5 calm `16:9` nature documentary JPEGs in `public/media/rahman-55-19-20/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), 90 tests, owner-reported Brave check passed | D06/D07 review before marking `published` |
 | F06 POC — Al-Mulk `67:1–5` stills (complete 5/5) | Draft preview approved in Brave (D06/D07 review pending) | 5 calm `16:9` cosmic/sky JPEGs in `public/media/mulk-67-3-4/` + SHA-256 `manifest.json` (`status: "draft"`), range expanded `67:3–4` → `67:1–5`, visually inspected (zero text, BR06-clean), 93 tests, owner-reported Brave check passed | D06/D07 review before marking `published` |
+| Passage-based Wave 2 — An-Naba `78:6–16` stills (6/6) | Draft preview approved in Brave (D06/D07 review pending) | 6 calm `16:9` nature documentary JPEGs in `public/media/naba-78-6-16/` + SHA-256 `manifest.json` (`status: "draft"`), visually inspected (zero text, BR06-clean), 93 tests (21 stills total across 4 draft episodes), owner-reported Brave check passed | D06/D07 review before marking `published` |
 | Home `ContinueReadingCard` & `/quran` quick jump | Complete locally (Brave check passed) | `ContinueReadingCard.tsx`, `parseVerseJump`, `getLastReadEntry`, `QuranDirectory.tsx`, 92 tests (zero hardcoded colors, 180/180 WCAG pairs), owner-reported Brave check passed | None |
 | Passage-based visual episode architecture & continuity | Complete locally (Brave check passed) | [passage-based-visual-guidelines.md](passage-based-visual-guidelines.md), `formatEpisodeRange`, `getEpisodeVersePosition`, `computeEpisodeProgress`/`computeEpisodeSceneIndex`, `WatchStage.tsx` (`key={draft.id}` continuity), `ScenePreviewStage.tsx` progress bar, `ExploreCatalog.tsx`, 93 tests, owner-reported Brave check passed | None |
 | Passage-based visual episode roadmap (draft) | Complete (docs only; uncommitted) | [passage-based-episode-roadmap.md](passage-based-episode-roadmap.md) covering Waves 1–3 (`67:1–5`, `55:19–25`, `21:30–33`, `78:6–16`, `88:17–20`, `93:1–11`, `18:10–22`, `105:1–5`, `2:255`) + excluded categories; zero assets generated | D06/D07 review before producing new assets |
@@ -501,5 +502,19 @@ The F01 PWA shell has been verified locally. Corpus validation, religious review
 - On Node.js 26.13.1, `npm run lint` (104 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**93/93** tests), and `npm run corpus:verify -- --check` passed. (`pnpm-lock.yaml` left untouched.)
 - Owner reported Brave check passed for `Al-Mulk 67:1–5` (5/5 scenes) on 2027-01-02. Committing and pushing to `origin/main`.
 - Next step: proceed to Wave 2 roadmap candidate (`An-Naba 78:6–16`) or review existing Wave 1 episodes under D06/D07.
+
+## Wave 2 — An-Naba `78:6–16` draft stills (6/6) — 2027-01-02
+
+- Generated and visually inspected 6 calm `16:9` nature documentary stills for **An-Naba `78:6–16`** (zero text, zero watermarks, zero people/animals/buildings, BR03/BR06-clean) and saved to `public/media/naba-78-6-16/` with SHA-256 [manifest.json](../../public/media/naba-78-6-16/manifest.json) (`status: "draft"`):
+  - `scene-01-expansive-earth.jpg` (`848,054 B`, `4d0e60b41c36d313cb9dd9762a1da8041f164b923fde175b2c66dae806e745d9`)
+  - `scene-02-steady-mountains.jpg` (`647,284 B`, `17671d4547b077b8868be4fb0fc857d4652ce2b67effd417372556ef99139922`)
+  - `scene-03-restful-night.jpg` (`513,174 B`, `b3ebffb9949fd0d845a43200a80ac2c68bd3298b7987a1c9113619645e77586a`)
+  - `scene-04-morning-light.jpg` (`840,282 B`, `0343d3b18e96a52880200643981870ab7eae772876a5ad046bc53066843c40d1`)
+  - `scene-05-rain-clouds.jpg` (`609,760 B`, `f782324336aef3cf243b7be74f07e52d993b1744b0c93d6ab3b5ee1ecccc8b40`)
+  - `scene-06-living-valleys.jpg` (`1,253,953 B`, `6f4f5db1b7135c5be0db43ef2d3b6bb3cc657952da4b1cce73a0e32b03e2bb5c`)
+- Wired `poc-naba-78-6-16` into [visual-episodes.ts](../../app/lib/visual-episodes.ts) and updated [passage-based-visual-guidelines.md](passage-based-visual-guidelines.md), [passage-based-episode-roadmap.md](passage-based-episode-roadmap.md), and [scripts/visual-episodes.test.mts](../../scripts/visual-episodes.test.mts) (`21` stills SHA-256 verified across 4 draft episodes).
+- On Node.js 26.13.1, `npm run lint` (104 files, 0 warnings), `npm run typecheck`, `npm run build`, `npm test` (**93/93** tests), and `npm run corpus:verify -- --check` passed. (`pnpm-lock.yaml` left untouched.)
+- Owner reported Brave check passed for `An-Naba 78:6–16` (6/6 scenes) on 2027-01-02. Committing and pushing to `origin/main`.
+- Next step: proceed to Wave 2 roadmap candidate (`Al-Ghasyiyah 88:17–20`).
 
 Update template: task ID; status; date; changed files; commands and actual results; decisions; blockers; next step.
