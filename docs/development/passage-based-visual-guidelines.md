@@ -49,3 +49,4 @@ Daftar rencana episode lanjutan dan kerangka adegan netralnya tersedia di [passa
 | `poc-rahman-55-19-20` | `55:19–20` | 5/5 gambar diam draf | Multi-ayat; sudah menampilkan progres berkesinambungan antar ayat `19` ↔ `20` |
 | `poc-mulk-67-3-4` | `67:1–5` | 5/5 gambar diam draf | Diperluas dari `67:3–4` ke `67:1–5`; folder aset tetap `public/media/mulk-67-3-4/` |
 | `poc-naba-78-6-16` | `78:6–16` | 6/6 gambar diam draf | Gelombang 2 selesai di `public/media/naba-78-6-16/`; menunggu tinjauan D06/D07 |
+| `poc-ghasyiyah-88-17-20` | `88:17–20` | 3/4 gambar diam draf (parsial) | `scene-02-open-sky` menunggu reset kuota generator gambar (`HTTP 429`) |

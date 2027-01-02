@@ -253,6 +253,42 @@ export const VISUAL_EPISODES: readonly VisualEpisodeItem[] = [
       },
     ],
   },
+  {
+    id: "poc-ghasyiyah-88-17-20",
+    surah: 88,
+    startAyah: 17,
+    endAyah: 20,
+    surahName: "Al-Ghasyiyah",
+    title: "Unta di padang pasir, langit, gunung, dan hamparan Bumi",
+    styleLabel: "Ilustrasi dokumenter alam gurun",
+    status: "draft",
+    summary:
+      "Draf parsial (3 dari 4 adegan selesai): padang pasir terbuka dengan unta dari kejauhan, pegunungan batu kokoh, dan hamparan dataran Bumi. Satu adegan sisa (langit luas) menunggu reset kuota generator gambar.",
+    illustrationLabel: "Ilustrasi alam konseptual",
+    scenes: [
+      {
+        order: 1,
+        title: "Padang pasir terbuka",
+        focus: "Tiga unta liar berjalan tenang di punggung bukit pasir dari kejauhan di cahaya pagi lembut.",
+        guard: "Tanpa pengendara, figur manusia, atau klaim anatomi di dalam gambar (BR03/BR06).",
+        previewImageUrl: "/media/ghasyiyah-88-17-20/scene-01-desert-camel.jpg",
+      },
+      {
+        order: 2,
+        title: "Pegunungan kokoh",
+        focus: "Tebing dan punggung gunung batu di tepi dataran gurun berlatar cahaya pagi alami.",
+        guard: "Bersifat ilustratif tanpa dramatisasi atau teks tertanam.",
+        previewImageUrl: "/media/ghasyiyah-88-17-20/scene-03-firm-mountains.jpg",
+      },
+      {
+        order: 3,
+        title: "Hamparan Bumi",
+        focus: "Dataran pasir dan kerikil luas menuju garis cakrawala tenang sebagai penutup.",
+        guard: "Tanpa musik latar, tanpa jejak kendaraan, tanpa teks tertanam.",
+        previewImageUrl: "/media/ghasyiyah-88-17-20/scene-04-spread-earth.jpg",
+      },
+    ],
+  },
 ];
 
 export function isSafeMediaUrl(url: string): boolean {

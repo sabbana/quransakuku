@@ -71,15 +71,15 @@
   6. **Hamparan hijau & air** — aliran sungai jernih dan pepohonan rimbun sebagai penutup tenang.
 - **Batas akurasi / BR06:** murni lanskap ilustratif; tidak menyertakan klaim geologi spesifik di luar konteks ilustratif; tanpa teks tertanam.
 
-### 5. `Al-Ghasyiyah 88:17–20`
-- **Status aset saat ini:** Belum dimulai (menunggu tinjauan storyboard D06).
+### 5. `Al-Ghasyiyah 88:17–20` *(parsial 3/4 gambar diam draf)*
+- **Status aset saat ini:** `3/4` gambar diam draf tersimpan di `public/media/ghasyiyah-88-17-20/`; `scene-02-open-sky` menunggu reset kuota generator gambar (`HTTP 429`).
 - **Gaya visual:** Fotorealisme dokumenter alam gurun & langit.
 - **Label wajib:** `Ilustrasi alam konseptual`
 - **Kerangka 4 adegan netral:**
-  1. **Padang pasir terbuka** — siluet jauh unta berjalan tenang melintasi bukit pasir (tanpa fokus dramatis).
-  2. **Langit luas** — bentangan langit biru lembut dan awan tinggi yang jernih.
-  3. **Pegunungan kokoh** — tebing dan punggung gunung batu berlatar cahaya alami.
-  4. **Hamparan Bumi** — dataran luas menuju garis cakrawala tenang sebagai penutup.
+  1. **Padang pasir terbuka** *(tersedia: `scene-01-desert-camel`)* — siluet jauh unta berjalan tenang melintasi bukit pasir (tanpa fokus dramatis).
+  2. **Langit luas** *(menunggu kuota: `scene-02-open-sky`)* — bentangan langit biru lembut dan awan tinggi yang jernih.
+  3. **Pegunungan kokoh** *(tersedia: `scene-03-firm-mountains`)* — tebing dan punggung gunung batu berlatar cahaya alami.
+  4. **Hamparan Bumi** *(tersedia: `scene-04-spread-earth`)* — dataran luas menuju garis cakrawala tenang sebagai penutup.
 - **Batas akurasi / BR06:** tanpa figur manusia, tanpa klaim sains anatomi di dalam gambar, tanpa teks tertanam.
 
 ### 6. `Ad-Dhuha 93:1–11` *(suasana alam & waktu saja)*

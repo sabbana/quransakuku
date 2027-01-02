@@ -23,12 +23,19 @@ test("default catalog keeps pilot episodes as drafts with zero fake published me
   const drafts = listDraftEpisodes();
   assert.deepEqual(
     drafts.map((d) => d.id),
-    ["poc-anbiya-21-33", "poc-rahman-55-19-20", "poc-mulk-67-3-4", "poc-naba-78-6-16"],
+    [
+      "poc-anbiya-21-33",
+      "poc-rahman-55-19-20",
+      "poc-mulk-67-3-4",
+      "poc-naba-78-6-16",
+      "poc-ghasyiyah-88-17-20",
+    ],
   );
   assert.equal(findPublishedEpisodeForVerse(21, 33), null);
   assert.equal(findPublishedEpisodeForVerse(55, 19), null);
   assert.equal(findPublishedEpisodeForVerse(67, 3), null);
   assert.equal(findPublishedEpisodeForVerse(78, 6), null);
+  assert.equal(findPublishedEpisodeForVerse(88, 17), null);
   assert.equal(findDraftEpisodeForVerse(21, 33)?.id, "poc-anbiya-21-33");
   assert.equal(findDraftEpisodeForVerse(55, 19)?.id, "poc-rahman-55-19-20");
   assert.equal(findDraftEpisodeForVerse(55, 20)?.id, "poc-rahman-55-19-20");
@@ -41,6 +48,10 @@ test("default catalog keeps pilot episodes as drafts with zero fake published me
   assert.equal(findDraftEpisodeForVerse(78, 12)?.id, "poc-naba-78-6-16");
   assert.equal(findDraftEpisodeForVerse(78, 16)?.id, "poc-naba-78-6-16");
   assert.equal(findDraftEpisodeForVerse(78, 17), null);
+  assert.equal(findDraftEpisodeForVerse(88, 16), null);
+  assert.equal(findDraftEpisodeForVerse(88, 17)?.id, "poc-ghasyiyah-88-17-20");
+  assert.equal(findDraftEpisodeForVerse(88, 20)?.id, "poc-ghasyiyah-88-17-20");
+  assert.equal(findDraftEpisodeForVerse(88, 21), null);
   assert.equal(findDraftEpisodeForVerse(2, 255), null);
   for (const episode of VISUAL_EPISODES) {
     assert.equal(episode.manifest, undefined);
@@ -124,6 +135,7 @@ test("all draft POC still manifests match SHA-256 and stay draft", () => {
     ["rahman-55-19-20", VISUAL_EPISODES[1], 5],
     ["mulk-67-3-4", VISUAL_EPISODES[2], 5],
     ["naba-78-6-16", VISUAL_EPISODES[3], 6],
+    ["ghasyiyah-88-17-20", VISUAL_EPISODES[4], 3],
   ] as const) {
     const manifestUrl = new URL(`../public/media/${folder}/manifest.json`, import.meta.url);
     const manifest = JSON.parse(readFileSync(manifestUrl, "utf8")) as {
@@ -176,6 +188,7 @@ test("passage-based helpers format ranges, track verse positions and map scenes 
   assert.equal(formatEpisodeRange(VISUAL_EPISODES[1]), "55:19–20");
   assert.equal(formatEpisodeRange(VISUAL_EPISODES[2]), "67:1–5");
   assert.equal(formatEpisodeRange(VISUAL_EPISODES[3]), "78:6–16");
+  assert.equal(formatEpisodeRange(VISUAL_EPISODES[4]), "88:17–20");
 
   assert.deepEqual(getEpisodeVersePosition(VISUAL_EPISODES[0], 33), {
     verseIndex: 1,
